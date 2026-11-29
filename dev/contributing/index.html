@@ -591,6 +591,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#github-actions-workflow-linting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub Actions workflow linting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation preview
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1203,6 +1225,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#github-actions-workflow-linting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub Actions workflow linting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation preview
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1368,10 +1412,22 @@
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>pytest
 </code></pre></div>
 <p>The above commands (<code>black</code>, <code>pylint</code>, <code>pyrefly</code>, <code>pytest</code>) should all be run before submitting a pull request.</p>
+<h4 id="github-actions-workflow-linting">GitHub Actions workflow linting<a class="headerlink" href="#github-actions-workflow-linting" title="Permanent link">🔗</a></h4>
+<p>Pull-request CI checks every workflow in <code>.github/workflows</code> with <code>actionlint</code>.
+To run the same check locally, download the archive for your platform from the
+<a href="https://github.com/rhysd/actionlint/releases/tag/v1.7.12">actionlint v1.7.12 release</a>.
+Verify its SHA-256 digest against the release's <code>actionlint_1.7.12_checksums.txt</code>
+file, then extract the binary and add it to your <code>PATH</code>.</p>
+<p>Run this command from the repository root.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>actionlint<span class="w"> </span>-shellcheck<span class="o">=</span><span class="w"> </span>-pyflakes<span class="o">=</span>
+</code></pre></div>
+<p>These flags disable the optional ShellCheck and Pyflakes integrations in both
+local runs and CI.</p>
+<h4 id="documentation-preview">Documentation preview<a class="headerlink" href="#documentation-preview" title="Permanent link">🔗</a></h4>
 <p>If making changes to the documentation you can preview the changes locally using <code>mkdocs</code>. Changes to the <code>README.md</code> can be previewed using a tool like <a href="https://github.com/joeyespo/grip"><code>grip</code></a> (installable via <code>pip install grip</code>).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>mkdocs<span class="w"> </span>serve
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1"># For README preview (after installing grip):</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># grip</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>mkdocs<span class="w"> </span>serve
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c1"># For README preview (after installing grip):</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># grip</span>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
