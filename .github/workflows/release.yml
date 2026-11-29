@@ -23,7 +23,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
   ci:
     needs: preflight
-    uses: ./.github/workflows/test-suite.yml
+    uses: ./.github/workflows/ci.yml
   build:
     needs: [preflight, ci]
     runs-on: ubuntu-latest
