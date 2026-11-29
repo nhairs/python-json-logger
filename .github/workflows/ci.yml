@@ -1,4 +1,4 @@
-name: Test python-json-logger
+name: CI
 
 on:
   workflow_call:
@@ -11,7 +11,7 @@ on:
       - main
 
 jobs:
-  lint:
+  python-lint:
     name: "Python Lint"
     runs-on: ubuntu-latest
     steps:
@@ -49,7 +49,7 @@ jobs:
 
   test:
     name: "Python Test ${{ matrix.os }}"
-    needs: [lint]
+    needs: [python-lint]
     runs-on: "${{ matrix.os }}"
     strategy:
       fail-fast: false  # allow tests to run on all platforms
