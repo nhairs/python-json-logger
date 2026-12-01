@@ -195,7 +195,7 @@ JSON preserves the measurements used by this page.
 
 ## Baseline results
 
-These measurements come from [workflow run 40619767654](https://github.com/nhairs-bot/python-json-logger/actions/runs/40619767654).
+These measurements come from [workflow run 46599585718](https://github.com/nhairs-bot/python-json-logger/actions/runs/46599585718).
 Each table records its measured source revision, exact dependency versions, and environment.
 Some PyPy rounds take milliseconds despite microsecond medians; these outliers
 are retained and can make SD exceed the mean. These measurements do not identify
@@ -203,23 +203,23 @@ the cause of the pauses.
 
 <!-- benchmark-results:start -->
 
-Observed repetitions: 8,500–199,721 rounds per case, with 1–100 iterations per round. Warmup and calibration calls are additional.
+Observed repetitions: 12,060–199,442 rounds per case, with 1–100 iterations per round. Warmup and calibration calls are additional.
 
-Within-run SD/mean: 3.9%–5.6e+02% across cases, including outliers. This does not measure between-run variation.
+Within-run SD/mean: 4.4%–3.7e+02% across cases, including outliers. This does not measure between-run variation.
 
 ### Python 3.10
 
-**CPython 3.10.22**. Measured: 2026-10-28T02:16:20.354127+00:00. Revision: `3a26fc4e64acfc167d24623c96ccd72802f834d0`.
+**CPython 3.10.22**. Measured: 2026-12-01T07:37:03.945896+00:00. Revision: `121649794d18b083f3f800cfbdc572b04d85fff4`.
 
-Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor.
+Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C.
 
-Dependencies: `msgspec==0.22.0`, `orjson==3.13.0`, `pytest==9.1.1`, `pytest-benchmark==5.3.0`, `python-json-logger==4.3.0.dev1`.
+Dependencies: `msgspec==0.23.0`, `orjson==3.13.0`, `pytest==9.1.1`, `pytest-benchmark==5.3.1`, `python-json-logger==4.3.0.dev4`.
 
-**PyPy 3.10.16**. Measured: 2026-10-28T02:24:54.543640+00:00. Revision: `3a26fc4e64acfc167d24623c96ccd72802f834d0`.
+**PyPy 3.10.16**. Measured: 2026-12-01T07:44:46.165693+00:00. Revision: `121649794d18b083f3f800cfbdc572b04d85fff4`.
 
-Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor. PyPy release: 7.3.19.
+Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C. PyPy release: 7.3.19.
 
-Dependencies: `pytest==9.1.1`, `pytest-benchmark==5.3.0`, `python-json-logger==4.3.0.dev1`.
+Dependencies: `pytest==9.1.1`, `pytest-benchmark==5.3.1`, `python-json-logger==4.3.0.dev4`.
 
 #### Times and variation
 
@@ -229,54 +229,54 @@ Dependencies: `pytest==9.1.1`, `pytest-benchmark==5.3.0`, `python-json-logger==4
 
     | Layer | Workload | Encoder | Median (µs) | IQR (µs) | Mean ± SD (µs) | Rounds × iterations |
     | --- | --- | --- | ---: | ---: | ---: | ---: |
-    | serialization | simple | json (CPython) | 2.53 | 0.042 | 2.56 ± 0.19 | 41,176 × 10 |
-    | serialization | simple | orjson (CPython) | 0.38 | 0.0086 | 0.389 ± 0.068 | 199,323 × 14 |
-    | serialization | simple | msgspec (CPython) | 0.218 | 0.0024 | 0.223 ± 0.029 | 47,502 × 100 |
-    | serialization | simple | json (PyPy) | 0.373 | 0.013 | 0.384 ± 0.088 | 195,389 × 15 |
-    | serialization | structured | json (CPython) | 3.57 | 0.08 | 3.64 ± 0.54 | 146,822 × 2 |
-    | serialization | structured | orjson (CPython) | 0.601 | 0.018 | 0.611 ± 0.16 | 176,119 × 10 |
-    | serialization | structured | msgspec (CPython) | 0.489 | 0.011 | 0.496 ± 0.077 | 195,389 × 11 |
-    | serialization | structured | json (PyPy) | 0.965 | 0.021 | 1.01 ± 4 | 110,828 × 10 |
-    | serialization | nested | json (CPython) | 97.1 | 0.97 | 98.5 ± 6.2 | 10,460 × 1 |
-    | serialization | nested | orjson (CPython) | 21.7 | 0.2 | 21.9 ± 1.6 | 46,835 × 1 |
-    | serialization | nested | msgspec (CPython) | 14.5 | 0.19 | 14.7 ± 2.4 | 71,271 × 1 |
-    | serialization | nested | json (PyPy) | 58.2 | 1.1 | 61.2 ± 98 | 17,936 × 1 |
-    | serialization | unicode | json (CPython) | 4.11 | 0.066 | 4.2 ± 0.62 | 127,195 × 2 |
-    | serialization | unicode | orjson (CPython) | 1.24 | 0.014 | 1.26 ± 0.15 | 83,907 × 10 |
-    | serialization | unicode | msgspec (CPython) | 1.17 | 0.013 | 1.19 ± 0.12 | 87,131 × 10 |
-    | serialization | unicode | json (PyPy) | 1.79 | 0.024 | 1.84 ± 0.26 | 57,614 × 10 |
-    | serialization | rich | json (CPython) | 22.8 | 0.29 | 23.2 ± 2.1 | 45,202 × 1 |
-    | serialization | rich | orjson (CPython) | 5.34 | 0.11 | 5.42 ± 0.8 | 196,967 × 1 |
-    | serialization | rich | msgspec (CPython) | 3.51 | 0.065 | 3.56 ± 0.46 | 153,847 × 2 |
-    | serialization | rich | json (PyPy) | 11.3 | 0.2 | 11.7 ± 29 | 94,823 × 1 |
-    | serialization | exception | json (CPython) | 3.28 | 0.065 | 3.35 ± 0.52 | 158,756 × 2 |
-    | serialization | exception | orjson (CPython) | 0.486 | 0.015 | 0.494 ± 0.074 | 197,356 × 11 |
-    | serialization | exception | msgspec (CPython) | 0.41 | 0.0093 | 0.417 ± 0.066 | 186,290 × 14 |
-    | serialization | exception | json (PyPy) | 0.969 | 0.02 | 0.991 ± 0.15 | 109,602 × 10 |
-    | formatting | simple | json (CPython) | 5.25 | 0.1 | 5.35 ± 0.68 | 100,960 × 2 |
-    | formatting | simple | orjson (CPython) | 3.09 | 0.075 | 3.15 ± 0.46 | 170,970 × 2 |
-    | formatting | simple | msgspec (CPython) | 2.82 | 0.065 | 2.86 ± 0.41 | 185,598 × 2 |
-    | formatting | simple | json (PyPy) | 2.55 | 0.038 | 2.64 ± 0.82 | 40,606 × 10 |
-    | formatting | structured | json (CPython) | 7.54 | 0.16 | 7.67 ± 1 | 140,430 × 1 |
-    | formatting | structured | orjson (CPython) | 4.49 | 0.086 | 4.56 ± 0.55 | 115,701 × 2 |
-    | formatting | structured | msgspec (CPython) | 4.2 | 0.099 | 4.25 ± 0.49 | 122,820 × 2 |
-    | formatting | structured | json (PyPy) | 4.38 | 0.07 | 4.5 ± 2.3 | 121,922 × 2 |
-    | formatting | nested | json (CPython) | 99.6 | 1 | 101 ± 4.4 | 10,048 × 1 |
-    | formatting | nested | orjson (CPython) | 24.9 | 0.28 | 25.3 ± 1.8 | 41,518 × 1 |
-    | formatting | nested | msgspec (CPython) | 17.3 | 0.22 | 17.5 ± 1.5 | 59,720 × 1 |
-    | formatting | nested | json (PyPy) | 60 | 1.8 | 64.1 ± 1e+02 | 17,314 × 1 |
-    | formatting | unicode | json (CPython) | 7.03 | 0.13 | 7.16 ± 1.1 | 149,254 × 1 |
-    | formatting | unicode | orjson (CPython) | 4.17 | 0.07 | 4.24 ± 0.54 | 125,597 × 2 |
-    | formatting | unicode | msgspec (CPython) | 4.05 | 0.13 | 4.09 ± 0.52 | 129,333 × 2 |
-    | formatting | unicode | json (PyPy) | 4.21 | 0.07 | 4.45 ± 20 | 122,971 × 2 |
-    | formatting | rich | json (CPython) | 26.6 | 0.32 | 27 ± 2 | 39,034 × 1 |
-    | formatting | rich | orjson (CPython) | 9.06 | 0.14 | 9.19 ± 1.1 | 114,640 × 1 |
-    | formatting | rich | msgspec (CPython) | 7.19 | 0.13 | 7.31 ± 0.96 | 144,928 × 1 |
-    | formatting | rich | json (PyPy) | 16 | 0.28 | 16.5 ± 3.3 | 66,038 × 1 |
-    | formatting | exception | json (CPython) | 26 | 0.36 | 26.5 ± 2.3 | 39,608 × 1 |
-    | formatting | exception | orjson (CPython) | 23.5 | 0.31 | 23.9 ± 1.9 | 44,201 × 1 |
-    | formatting | exception | msgspec (CPython) | 23.2 | 0.3 | 23.6 ± 2.1 | 44,457 × 1 |
-    | formatting | exception | json (PyPy) | 9.77 | 0.17 | 10.7 ± 47 | 106,338 × 1 |
+    | serialization | simple | json (CPython) | 1.79 | 0.12 | 1.82 ± 0.22 | 64,654 × 10 |
+    | serialization | simple | orjson (CPython) | 0.234 | 0.0078 | 0.239 ± 0.019 | 43,831 × 100 |
+    | serialization | simple | msgspec (CPython) | 0.127 | 0.0028 | 0.13 ± 0.016 | 80,985 × 100 |
+    | serialization | simple | json (PyPy) | 0.323 | 0.019 | 0.334 ± 0.068 | 33,879 × 100 |
+    | serialization | structured | json (CPython) | 2.77 | 0.17 | 2.82 ± 0.27 | 41,532 × 10 |
+    | serialization | structured | orjson (CPython) | 0.366 | 0.03 | 0.378 ± 0.064 | 197,551 × 15 |
+    | serialization | structured | msgspec (CPython) | 0.273 | 0.011 | 0.278 ± 0.036 | 193,051 × 20 |
+    | serialization | structured | json (PyPy) | 0.679 | 0.04 | 0.702 ± 0.19 | 167,673 × 10 |
+    | serialization | nested | json (CPython) | 68.4 | 1.9 | 69.5 ± 3.5 | 15,040 × 1 |
+    | serialization | nested | orjson (CPython) | 13.1 | 0.32 | 13.3 ± 1.2 | 80,724 × 1 |
+    | serialization | nested | msgspec (CPython) | 8.85 | 0.37 | 8.97 ± 0.95 | 124,798 × 1 |
+    | serialization | nested | json (PyPy) | 57.6 | 3.9 | 59 ± 8.5 | 20,538 × 1 |
+    | serialization | unicode | json (CPython) | 2.97 | 0.2 | 3.03 ± 0.44 | 193,275 × 2 |
+    | serialization | unicode | orjson (CPython) | 0.88 | 0.014 | 0.894 ± 0.094 | 117,939 × 10 |
+    | serialization | unicode | msgspec (CPython) | 0.918 | 0.01 | 0.931 ± 0.093 | 112,931 × 10 |
+    | serialization | unicode | json (PyPy) | 1.72 | 0.057 | 1.76 ± 0.27 | 65,859 × 10 |
+    | serialization | rich | json (CPython) | 17.8 | 0.86 | 18.2 ± 1.9 | 62,213 × 1 |
+    | serialization | rich | orjson (CPython) | 3.94 | 0.22 | 4 ± 0.49 | 142,026 × 2 |
+    | serialization | rich | msgspec (CPython) | 2.35 | 0.12 | 2.39 ± 0.25 | 47,552 × 10 |
+    | serialization | rich | json (PyPy) | 8.62 | 0.46 | 8.99 ± 12 | 132,328 × 1 |
+    | serialization | exception | json (CPython) | 2.45 | 0.13 | 2.48 ± 0.22 | 48,251 × 10 |
+    | serialization | exception | orjson (CPython) | 0.313 | 0.017 | 0.32 ± 0.044 | 196,117 × 17 |
+    | serialization | exception | msgspec (CPython) | 0.259 | 0.0068 | 0.263 ± 0.034 | 192,123 × 21 |
+    | serialization | exception | json (PyPy) | 0.766 | 0.047 | 0.792 ± 0.21 | 146,650 × 10 |
+    | formatting | simple | json (CPython) | 3.74 | 0.3 | 3.81 ± 0.51 | 158,958 × 2 |
+    | formatting | simple | orjson (CPython) | 1.86 | 0.08 | 1.88 ± 0.16 | 60,209 × 10 |
+    | formatting | simple | msgspec (CPython) | 1.62 | 0.082 | 1.64 ± 0.15 | 69,455 × 10 |
+    | formatting | simple | json (PyPy) | 2.08 | 0.077 | 2.15 ± 1.1 | 51,862 × 10 |
+    | formatting | structured | json (CPython) | 5.76 | 0.37 | 5.84 ± 0.64 | 104,987 × 2 |
+    | formatting | structured | orjson (CPython) | 3 | 0.2 | 3.05 ± 0.43 | 196,541 × 2 |
+    | formatting | structured | msgspec (CPython) | 2.75 | 0.14 | 2.78 ± 0.2 | 42,143 × 10 |
+    | formatting | structured | json (PyPy) | 3.32 | 0.15 | 3.42 ± 3.1 | 166,224 × 2 |
+    | formatting | nested | json (CPython) | 69.7 | 2.2 | 70.7 ± 3.2 | 14,888 × 1 |
+    | formatting | nested | orjson (CPython) | 15.4 | 0.49 | 15.7 ± 1.3 | 69,171 × 1 |
+    | formatting | nested | msgspec (CPython) | 10.9 | 0.49 | 11.1 ± 1.1 | 102,020 × 1 |
+    | formatting | nested | json (PyPy) | 60 | 3.5 | 61.6 ± 12 | 19,231 × 1 |
+    | formatting | unicode | json (CPython) | 4.99 | 0.32 | 5.09 ± 0.61 | 116,551 × 2 |
+    | formatting | unicode | orjson (CPython) | 2.61 | 0.098 | 2.65 ± 0.18 | 42,445 × 10 |
+    | formatting | unicode | msgspec (CPython) | 2.62 | 0.097 | 2.65 ± 0.18 | 43,678 × 10 |
+    | formatting | unicode | json (PyPy) | 3.51 | 0.16 | 3.63 ± 3 | 159,949 × 2 |
+    | formatting | rich | json (CPython) | 21.5 | 1.2 | 21.9 ± 2 | 54,116 × 1 |
+    | formatting | rich | orjson (CPython) | 6.7 | 0.37 | 6.83 ± 0.9 | 165,563 × 1 |
+    | formatting | rich | msgspec (CPython) | 5.15 | 0.31 | 5.24 ± 0.6 | 109,818 × 2 |
+    | formatting | rich | json (PyPy) | 12.5 | 0.53 | 12.9 ± 7.5 | 87,101 × 1 |
+    | formatting | exception | json (CPython) | 24 | 1.2 | 24.4 ± 2.1 | 47,941 × 1 |
+    | formatting | exception | orjson (CPython) | 20.6 | 1.1 | 20.9 ± 1.9 | 56,313 × 1 |
+    | formatting | exception | msgspec (CPython) | 20.1 | 1.1 | 20.5 ± 2 | 58,511 × 1 |
+    | formatting | exception | json (PyPy) | 6.86 | 0.4 | 7.46 ± 28 | 166,890 × 1 |
 
 #### Speedup
 
@@ -288,32 +288,32 @@ Reference: json (CPython) (1×).
 
     | Layer | Workload | json (CPython) | orjson (CPython) | msgspec (CPython) | json (PyPy) |
     | --- | --- | ---: | ---: | ---: | ---: |
-    | serialization | simple | 1× | 6.7× | 12× | 6.8× |
-    | serialization | structured | 1× | 5.9× | 7.3× | 3.7× |
-    | serialization | nested | 1× | 4.5× | 6.7× | 1.7× |
-    | serialization | unicode | 1× | 3.3× | 3.5× | 2.3× |
-    | serialization | rich | 1× | 4.3× | 6.5× | 2× |
-    | serialization | exception | 1× | 6.8× | 8× | 3.4× |
-    | formatting | simple | 1× | 1.7× | 1.9× | 2.1× |
-    | formatting | structured | 1× | 1.7× | 1.8× | 1.7× |
-    | formatting | nested | 1× | 4× | 5.8× | 1.7× |
-    | formatting | unicode | 1× | 1.7× | 1.7× | 1.7× |
-    | formatting | rich | 1× | 2.9× | 3.7× | 1.7× |
-    | formatting | exception | 1× | 1.1× | 1.1× | 2.7× |
+    | serialization | simple | 1× | 7.7× | 14× | 5.5× |
+    | serialization | structured | 1× | 7.6× | 10× | 4.1× |
+    | serialization | nested | 1× | 5.2× | 7.7× | 1.2× |
+    | serialization | unicode | 1× | 3.4× | 3.2× | 1.7× |
+    | serialization | rich | 1× | 4.5× | 7.6× | 2.1× |
+    | serialization | exception | 1× | 7.8× | 9.5× | 3.2× |
+    | formatting | simple | 1× | 2× | 2.3× | 1.8× |
+    | formatting | structured | 1× | 1.9× | 2.1× | 1.7× |
+    | formatting | nested | 1× | 4.5× | 6.4× | 1.2× |
+    | formatting | unicode | 1× | 1.9× | 1.9× | 1.4× |
+    | formatting | rich | 1× | 3.2× | 4.2× | 1.7× |
+    | formatting | exception | 1× | 1.2× | 1.2× | 3.5× |
 
 ### Python 3.11
 
-**CPython 3.11.18**. Measured: 2026-10-28T02:18:00.061021+00:00. Revision: `3a26fc4e64acfc167d24623c96ccd72802f834d0`.
+**CPython 3.11.18**. Measured: 2026-12-01T07:38:35.336014+00:00. Revision: `121649794d18b083f3f800cfbdc572b04d85fff4`.
 
-Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor.
+Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C.
 
-Dependencies: `msgspec==0.22.0`, `orjson==3.13.0`, `pytest==9.1.1`, `pytest-benchmark==5.3.0`, `python-json-logger==4.3.0.dev1`.
+Dependencies: `msgspec==0.23.0`, `orjson==3.13.0`, `pytest==9.1.1`, `pytest-benchmark==5.3.1`, `python-json-logger==4.3.0.dev4`.
 
-**PyPy 3.11.17**. Measured: 2026-10-28T02:25:31.091341+00:00. Revision: `3a26fc4e64acfc167d24623c96ccd72802f834d0`.
+**PyPy 3.11.17**. Measured: 2026-12-01T07:45:21.407527+00:00. Revision: `121649794d18b083f3f800cfbdc572b04d85fff4`.
 
-Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor. PyPy release: 8.0.1.
+Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C. PyPy release: 8.0.1.
 
-Dependencies: `pytest==9.1.1`, `pytest-benchmark==5.3.0`, `python-json-logger==4.3.0.dev1`.
+Dependencies: `pytest==9.1.1`, `pytest-benchmark==5.3.1`, `python-json-logger==4.3.0.dev4`.
 
 #### Times and variation
 
@@ -323,54 +323,54 @@ Dependencies: `pytest==9.1.1`, `pytest-benchmark==5.3.0`, `python-json-logger==4
 
     | Layer | Workload | Encoder | Median (µs) | IQR (µs) | Mean ± SD (µs) | Rounds × iterations |
     | --- | --- | --- | ---: | ---: | ---: | ---: |
-    | serialization | simple | json (CPython) | 2.12 | 0.04 | 2.18 ± 0.29 | 48,755 × 10 |
-    | serialization | simple | orjson (CPython) | 0.276 | 0.0085 | 0.287 ± 0.098 | 191,278 × 20 |
-    | serialization | simple | msgspec (CPython) | 0.165 | 0.002 | 0.169 ± 0.021 | 62,132 × 100 |
-    | serialization | simple | json (PyPy) | 0.486 | 0.013 | 0.5 ± 0.31 | 182,183 × 12 |
-    | serialization | structured | json (CPython) | 3.25 | 0.07 | 3.34 ± 0.75 | 165,317 × 2 |
-    | serialization | structured | orjson (CPython) | 0.477 | 0.012 | 0.486 ± 0.076 | 182,516 × 12 |
-    | serialization | structured | msgspec (CPython) | 0.401 | 0.0086 | 0.407 ± 0.058 | 186,986 × 14 |
-    | serialization | structured | json (PyPy) | 1.39 | 0.025 | 1.42 ± 0.17 | 75,132 × 10 |
-    | serialization | nested | json (CPython) | 104 | 1.2 | 106 ± 4.9 | 9,796 × 1 |
-    | serialization | nested | orjson (CPython) | 21.1 | 0.18 | 21.4 ± 1.6 | 48,305 × 1 |
-    | serialization | nested | msgspec (CPython) | 14.4 | 0.2 | 14.5 ± 1.3 | 72,569 × 1 |
-    | serialization | nested | json (PyPy) | 112 | 1.7 | 117 ± 1.4e+02 | 9,107 × 1 |
-    | serialization | unicode | json (CPython) | 3.94 | 0.06 | 4.01 ± 0.57 | 131,909 × 2 |
-    | serialization | unicode | orjson (CPython) | 1.29 | 0.017 | 1.31 ± 0.13 | 80,071 × 10 |
-    | serialization | unicode | msgspec (CPython) | 1.19 | 0.01 | 1.2 ± 0.12 | 85,347 × 10 |
-    | serialization | unicode | json (PyPy) | 1.97 | 0.031 | 2.05 ± 0.48 | 54,804 × 10 |
-    | serialization | rich | json (CPython) | 16.7 | 0.23 | 17 ± 1.5 | 61,558 × 1 |
-    | serialization | rich | orjson (CPython) | 3.88 | 0.07 | 3.93 ± 0.48 | 134,935 × 2 |
-    | serialization | rich | msgspec (CPython) | 2.54 | 0.033 | 2.57 ± 0.19 | 40,706 × 10 |
-    | serialization | rich | json (PyPy) | 13.3 | 0.26 | 13.6 ± 1.9 | 78,685 × 1 |
-    | serialization | exception | json (CPython) | 2.84 | 0.055 | 2.9 ± 0.49 | 183,554 × 2 |
-    | serialization | exception | orjson (CPython) | 0.345 | 0.006 | 0.35 ± 0.052 | 198,492 × 15 |
-    | serialization | exception | msgspec (CPython) | 0.343 | 0.0063 | 0.348 ± 0.051 | 188,751 × 16 |
-    | serialization | exception | json (PyPy) | 1.07 | 0.06 | 1.09 ± 2.4 | 102,512 × 10 |
-    | formatting | simple | json (CPython) | 4.03 | 0.09 | 4.09 ± 0.54 | 132,258 × 2 |
-    | formatting | simple | orjson (CPython) | 2.14 | 0.037 | 2.17 ± 0.2 | 51,099 × 10 |
-    | formatting | simple | msgspec (CPython) | 1.92 | 0.038 | 1.94 ± 0.16 | 54,148 × 10 |
-    | formatting | simple | json (PyPy) | 3 | 0.07 | 3.12 ± 10 | 184,230 × 2 |
-    | formatting | structured | json (CPython) | 6.08 | 0.13 | 6.18 ± 0.91 | 173,041 × 1 |
-    | formatting | structured | orjson (CPython) | 3.36 | 0.08 | 3.4 ± 0.45 | 157,011 × 2 |
-    | formatting | structured | msgspec (CPython) | 3.23 | 0.066 | 3.28 ± 0.47 | 163,693 × 2 |
-    | formatting | structured | json (PyPy) | 4.94 | 0.25 | 5.07 ± 13 | 109,963 × 2 |
-    | formatting | nested | json (CPython) | 106 | 1.4 | 109 ± 8.6 | 9,697 × 1 |
-    | formatting | nested | orjson (CPython) | 24 | 0.23 | 24.4 ± 2 | 42,561 × 1 |
-    | formatting | nested | msgspec (CPython) | 16.6 | 0.22 | 16.8 ± 1.3 | 63,156 × 1 |
-    | formatting | nested | json (PyPy) | 115 | 2.6 | 121 ± 1.6e+02 | 8,852 × 1 |
-    | formatting | unicode | json (CPython) | 6.06 | 0.12 | 6.17 ± 1 | 174,277 × 1 |
-    | formatting | unicode | orjson (CPython) | 3.33 | 0.07 | 3.39 ± 0.51 | 157,754 × 2 |
-    | formatting | unicode | msgspec (CPython) | 3.26 | 0.06 | 3.31 ± 0.44 | 160,257 × 2 |
-    | formatting | unicode | json (PyPy) | 4.43 | 0.091 | 4.53 ± 0.67 | 118,864 × 2 |
-    | formatting | rich | json (CPython) | 19.8 | 0.27 | 20.1 ± 1.7 | 53,110 × 1 |
-    | formatting | rich | orjson (CPython) | 6.57 | 0.13 | 6.66 ± 0.87 | 160,540 × 1 |
-    | formatting | rich | msgspec (CPython) | 5.24 | 0.095 | 5.31 ± 0.57 | 99,553 × 2 |
-    | formatting | rich | json (PyPy) | 17.9 | 0.31 | 18.4 ± 2.5 | 58,391 × 1 |
-    | formatting | exception | json (CPython) | 31.7 | 0.44 | 32.3 ± 2.6 | 32,409 × 1 |
-    | formatting | exception | orjson (CPython) | 28.7 | 0.42 | 29.3 ± 2.8 | 35,813 × 1 |
-    | formatting | exception | msgspec (CPython) | 28.5 | 0.41 | 28.9 ± 2.3 | 36,192 × 1 |
-    | formatting | exception | json (PyPy) | 20.9 | 0.4 | 22.8 ± 63 | 49,213 × 1 |
+    | serialization | simple | json (CPython) | 1.41 | 0.14 | 1.46 ± 0.22 | 79,165 × 10 |
+    | serialization | simple | orjson (CPython) | 0.182 | 0.007 | 0.186 ± 0.015 | 56,732 × 100 |
+    | serialization | simple | msgspec (CPython) | 0.102 | 0.0021 | 0.104 ± 0.01 | 101,062 × 100 |
+    | serialization | simple | json (PyPy) | 0.363 | 0.026 | 0.378 ± 0.18 | 195,313 × 16 |
+    | serialization | structured | json (CPython) | 2.15 | 0.15 | 2.19 ± 0.21 | 51,335 × 10 |
+    | serialization | structured | orjson (CPython) | 0.3 | 0.023 | 0.308 ± 0.044 | 197,942 × 18 |
+    | serialization | structured | msgspec (CPython) | 0.233 | 0.011 | 0.238 ± 0.018 | 44,975 × 100 |
+    | serialization | structured | json (PyPy) | 0.912 | 0.06 | 0.94 ± 0.2 | 123,717 × 10 |
+    | serialization | nested | json (CPython) | 71.9 | 2.3 | 72.9 ± 4.5 | 14,522 × 1 |
+    | serialization | nested | orjson (CPython) | 13 | 0.41 | 13.2 ± 1.2 | 81,847 × 1 |
+    | serialization | nested | msgspec (CPython) | 8.89 | 0.38 | 9 ± 1 | 124,782 × 1 |
+    | serialization | nested | json (PyPy) | 82.9 | 2.7 | 84.9 ± 20 | 12,479 × 1 |
+    | serialization | unicode | json (CPython) | 2.66 | 0.14 | 2.7 ± 0.21 | 40,833 × 10 |
+    | serialization | unicode | orjson (CPython) | 0.82 | 0.012 | 0.836 ± 0.092 | 124,596 × 10 |
+    | serialization | unicode | msgspec (CPython) | 0.871 | 0.0073 | 0.883 ± 0.09 | 116,564 × 10 |
+    | serialization | unicode | json (PyPy) | 1.53 | 0.79 | 1.79 ± 0.45 | 77,233 × 10 |
+    | serialization | rich | json (CPython) | 14.1 | 0.79 | 14.4 ± 1.5 | 83,119 × 1 |
+    | serialization | rich | orjson (CPython) | 2.71 | 0.14 | 2.74 ± 0.21 | 40,740 × 10 |
+    | serialization | rich | msgspec (CPython) | 1.69 | 0.083 | 1.71 ± 0.15 | 65,211 × 10 |
+    | serialization | rich | json (PyPy) | 10.5 | 0.52 | 10.8 ± 4.6 | 107,666 × 1 |
+    | serialization | exception | json (CPython) | 1.92 | 0.13 | 1.96 ± 0.19 | 55,835 × 10 |
+    | serialization | exception | orjson (CPython) | 0.254 | 0.012 | 0.26 ± 0.019 | 40,606 × 100 |
+    | serialization | exception | msgspec (CPython) | 0.219 | 0.0028 | 0.223 ± 0.016 | 48,068 × 100 |
+    | serialization | exception | json (PyPy) | 0.8 | 0.061 | 0.827 ± 0.19 | 141,243 × 10 |
+    | formatting | simple | json (CPython) | 2.92 | 0.17 | 2.95 ± 0.23 | 40,904 × 10 |
+    | formatting | simple | orjson (CPython) | 1.36 | 0.082 | 1.38 ± 0.15 | 87,238 × 10 |
+    | formatting | simple | msgspec (CPython) | 1.2 | 0.062 | 1.22 ± 0.13 | 93,076 × 10 |
+    | formatting | simple | json (PyPy) | 2.05 | 0.082 | 2.11 ± 1.4 | 53,209 × 10 |
+    | formatting | structured | json (CPython) | 4.68 | 0.41 | 4.75 ± 0.61 | 129,585 × 2 |
+    | formatting | structured | orjson (CPython) | 2.1 | 0.1 | 2.13 ± 0.18 | 53,271 × 10 |
+    | formatting | structured | msgspec (CPython) | 1.96 | 0.077 | 1.99 ± 0.17 | 55,021 × 10 |
+    | formatting | structured | json (PyPy) | 3.4 | 0.16 | 3.51 ± 3.9 | 161,213 × 2 |
+    | formatting | nested | json (CPython) | 73.5 | 2.5 | 74.5 ± 3.3 | 14,315 × 1 |
+    | formatting | nested | orjson (CPython) | 14.9 | 0.58 | 15.2 ± 1.3 | 72,010 × 1 |
+    | formatting | nested | msgspec (CPython) | 10.6 | 0.55 | 10.8 ± 1.1 | 104,822 × 1 |
+    | formatting | nested | json (PyPy) | 86.4 | 3.4 | 88.1 ± 21 | 12,143 × 1 |
+    | formatting | unicode | json (CPython) | 4.47 | 0.35 | 4.56 ± 0.63 | 132,503 × 2 |
+    | formatting | unicode | orjson (CPython) | 2.16 | 0.14 | 2.19 ± 0.19 | 52,657 × 10 |
+    | formatting | unicode | msgspec (CPython) | 2.1 | 0.11 | 2.13 ± 0.18 | 51,760 × 10 |
+    | formatting | unicode | json (PyPy) | 3.45 | 0.75 | 3.7 ± 2.7 | 169,722 × 2 |
+    | formatting | rich | json (CPython) | 16.6 | 1 | 16.9 ± 1.8 | 70,642 × 1 |
+    | formatting | rich | orjson (CPython) | 5.07 | 0.42 | 5.16 ± 0.64 | 117,110 × 2 |
+    | formatting | rich | msgspec (CPython) | 4.02 | 0.4 | 4.09 ± 0.55 | 154,107 × 2 |
+    | formatting | rich | json (PyPy) | 13.9 | 0.58 | 14.4 ± 4.3 | 78,413 × 1 |
+    | formatting | exception | json (CPython) | 31.3 | 1.5 | 31.9 ± 2.5 | 36,299 × 1 |
+    | formatting | exception | orjson (CPython) | 28 | 1.5 | 28.5 ± 2.4 | 41,441 × 1 |
+    | formatting | exception | msgspec (CPython) | 27.8 | 1.5 | 28.2 ± 2.4 | 41,302 × 1 |
+    | formatting | exception | json (PyPy) | 14.3 | 0.56 | 15.4 ± 36 | 76,395 × 1 |
 
 #### Speedup
 
@@ -382,32 +382,32 @@ Reference: json (CPython) (1×).
 
     | Layer | Workload | json (CPython) | orjson (CPython) | msgspec (CPython) | json (PyPy) |
     | --- | --- | ---: | ---: | ---: | ---: |
-    | serialization | simple | 1× | 7.7× | 13× | 4.3× |
-    | serialization | structured | 1× | 6.8× | 8.1× | 2.3× |
-    | serialization | nested | 1× | 4.9× | 7.3× | 0.93× |
-    | serialization | unicode | 1× | 3× | 3.3× | 2× |
-    | serialization | rich | 1× | 4.3× | 6.6× | 1.3× |
-    | serialization | exception | 1× | 8.2× | 8.3× | 2.6× |
-    | formatting | simple | 1× | 1.9× | 2.1× | 1.3× |
-    | formatting | structured | 1× | 1.8× | 1.9× | 1.2× |
-    | formatting | nested | 1× | 4.4× | 6.4× | 0.93× |
-    | formatting | unicode | 1× | 1.8× | 1.9× | 1.4× |
-    | formatting | rich | 1× | 3× | 3.8× | 1.1× |
-    | formatting | exception | 1× | 1.1× | 1.1× | 1.5× |
+    | serialization | simple | 1× | 7.7× | 14× | 3.9× |
+    | serialization | structured | 1× | 7.2× | 9.2× | 2.4× |
+    | serialization | nested | 1× | 5.5× | 8.1× | 0.87× |
+    | serialization | unicode | 1× | 3.2× | 3.1× | 1.7× |
+    | serialization | rich | 1× | 5.2× | 8.4× | 1.4× |
+    | serialization | exception | 1× | 7.6× | 8.8× | 2.4× |
+    | formatting | simple | 1× | 2.2× | 2.4× | 1.4× |
+    | formatting | structured | 1× | 2.2× | 2.4× | 1.4× |
+    | formatting | nested | 1× | 4.9× | 6.9× | 0.85× |
+    | formatting | unicode | 1× | 2.1× | 2.1× | 1.3× |
+    | formatting | rich | 1× | 3.3× | 4.1× | 1.2× |
+    | formatting | exception | 1× | 1.1× | 1.1× | 2.2× |
 
 ### Python 3.12
 
-**CPython 3.12.3**. Measured: 2026-10-28T02:19:33.887630+00:00. Revision: `3a26fc4e64acfc167d24623c96ccd72802f834d0`.
+**CPython 3.12.16**. Measured: 2026-12-01T07:39:59.256726+00:00. Revision: `121649794d18b083f3f800cfbdc572b04d85fff4`.
 
-Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor.
+Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C.
 
-Dependencies: `msgspec==0.22.0`, `orjson==3.13.0`, `pytest==9.1.1`, `pytest-benchmark==5.3.0`, `python-json-logger==4.3.0.dev1`.
+Dependencies: `msgspec==0.23.0`, `orjson==3.13.0`, `pytest==9.1.1`, `pytest-benchmark==5.3.1`, `python-json-logger==4.3.0.dev4`.
 
-**PyPy 3.12.15**. Measured: 2026-10-28T02:26:07.723934+00:00. Revision: `3a26fc4e64acfc167d24623c96ccd72802f834d0`.
+**PyPy 3.12.15**. Measured: 2026-12-01T07:45:56.632679+00:00. Revision: `121649794d18b083f3f800cfbdc572b04d85fff4`.
 
-Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor. PyPy release: 8.0.1.
+Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C. PyPy release: 8.0.1.
 
-Dependencies: `pytest==9.1.1`, `pytest-benchmark==5.3.0`, `python-json-logger==4.3.0.dev1`.
+Dependencies: `pytest==9.1.1`, `pytest-benchmark==5.3.1`, `python-json-logger==4.3.0.dev4`.
 
 #### Times and variation
 
@@ -417,54 +417,54 @@ Dependencies: `pytest==9.1.1`, `pytest-benchmark==5.3.0`, `python-json-logger==4
 
     | Layer | Workload | Encoder | Median (µs) | IQR (µs) | Mean ± SD (µs) | Rounds × iterations |
     | --- | --- | --- | ---: | ---: | ---: | ---: |
-    | serialization | simple | json (CPython) | 2.25 | 0.024 | 2.28 ± 0.19 | 45,282 × 10 |
-    | serialization | simple | orjson (CPython) | 0.283 | 0.012 | 0.292 ± 0.062 | 198,099 × 17 |
-    | serialization | simple | msgspec (CPython) | 0.191 | 0.0026 | 0.194 ± 0.017 | 54,031 × 100 |
-    | serialization | simple | json (PyPy) | 0.513 | 0.015 | 0.533 ± 2.1 | 189,108 × 11 |
-    | serialization | structured | json (CPython) | 3.18 | 0.044 | 3.25 ± 1.1 | 162,629 × 2 |
-    | serialization | structured | orjson (CPython) | 0.521 | 0.011 | 0.528 ± 0.096 | 199,323 × 10 |
-    | serialization | structured | msgspec (CPython) | 0.427 | 0.0099 | 0.433 ± 0.075 | 189,108 × 13 |
-    | serialization | structured | json (PyPy) | 1.39 | 0.024 | 1.41 ± 0.16 | 74,683 × 10 |
-    | serialization | nested | json (CPython) | 81.7 | 0.69 | 82.8 ± 4.4 | 12,510 × 1 |
-    | serialization | nested | orjson (CPython) | 22.7 | 0.17 | 23 ± 1.9 | 44,755 × 1 |
-    | serialization | nested | msgspec (CPython) | 14.6 | 0.17 | 14.8 ± 1.6 | 70,867 × 1 |
-    | serialization | nested | json (PyPy) | 120 | 2.2 | 123 ± 12 | 8,688 × 1 |
-    | serialization | unicode | json (CPython) | 3.89 | 0.045 | 3.95 ± 0.55 | 132,767 × 2 |
-    | serialization | unicode | orjson (CPython) | 1.24 | 0.016 | 1.26 ± 0.17 | 81,847 × 10 |
-    | serialization | unicode | msgspec (CPython) | 1.13 | 0.012 | 1.15 ± 0.14 | 89,630 × 10 |
-    | serialization | unicode | json (PyPy) | 2.01 | 0.1 | 2.02 ± 0.21 | 53,511 × 10 |
-    | serialization | rich | json (CPython) | 15.3 | 0.2 | 15.5 ± 1.9 | 67,834 × 1 |
-    | serialization | rich | orjson (CPython) | 3.45 | 0.054 | 3.5 ± 0.52 | 149,701 × 2 |
-    | serialization | rich | msgspec (CPython) | 2.15 | 0.027 | 2.18 ± 0.21 | 47,706 × 10 |
-    | serialization | rich | json (PyPy) | 13.1 | 0.23 | 13.6 ± 33 | 80,007 × 1 |
-    | serialization | exception | json (CPython) | 2.83 | 0.039 | 2.88 ± 0.44 | 181,885 × 2 |
-    | serialization | exception | orjson (CPython) | 0.41 | 0.0085 | 0.416 ± 0.065 | 195,008 × 13 |
-    | serialization | exception | msgspec (CPython) | 0.361 | 0.006 | 0.366 ± 0.053 | 190,187 × 15 |
-    | serialization | exception | json (PyPy) | 1.17 | 0.016 | 1.19 ± 0.16 | 87,658 × 10 |
-    | formatting | simple | json (CPython) | 4.23 | 0.07 | 4.29 ± 0.53 | 120,584 × 2 |
-    | formatting | simple | orjson (CPython) | 2.22 | 0.027 | 2.25 ± 0.18 | 46,551 × 10 |
-    | formatting | simple | msgspec (CPython) | 1.99 | 0.026 | 2.05 ± 0.45 | 51,285 × 10 |
-    | formatting | simple | json (PyPy) | 3.14 | 0.05 | 3.3 ± 19 | 166,141 × 2 |
-    | formatting | structured | json (CPython) | 6.36 | 0.1 | 6.49 ± 1.2 | 161,839 × 1 |
-    | formatting | structured | orjson (CPython) | 3.59 | 0.066 | 3.63 ± 0.45 | 146,413 × 2 |
-    | formatting | structured | msgspec (CPython) | 3.41 | 0.061 | 3.46 ± 0.44 | 153,870 × 2 |
-    | formatting | structured | json (PyPy) | 5.2 | 0.081 | 5.43 ± 22 | 198,138 × 1 |
-    | formatting | nested | json (CPython) | 83.2 | 0.8 | 84.1 ± 3.3 | 12,369 × 1 |
-    | formatting | nested | orjson (CPython) | 24.5 | 0.2 | 24.8 ± 1.7 | 41,467 × 1 |
-    | formatting | nested | msgspec (CPython) | 16.4 | 0.18 | 16.6 ± 1.3 | 62,720 × 1 |
-    | formatting | nested | json (PyPy) | 122 | 2.9 | 125 ± 37 | 8,500 × 1 |
-    | formatting | unicode | json (CPython) | 5.87 | 0.08 | 5.95 ± 0.81 | 173,974 × 1 |
-    | formatting | unicode | orjson (CPython) | 3.28 | 0.06 | 3.38 ± 1.3 | 161,031 × 2 |
-    | formatting | unicode | msgspec (CPython) | 3.25 | 0.056 | 3.29 ± 0.41 | 159,745 × 2 |
-    | formatting | unicode | json (PyPy) | 4.71 | 0.09 | 4.88 ± 13 | 111,434 × 2 |
-    | formatting | rich | json (CPython) | 17.8 | 0.23 | 18.1 ± 1.9 | 57,684 × 1 |
-    | formatting | rich | orjson (CPython) | 6.13 | 0.12 | 6.33 ± 1.2 | 169,521 × 1 |
-    | formatting | rich | msgspec (CPython) | 4.68 | 0.09 | 4.74 ± 0.51 | 108,296 × 2 |
-    | formatting | rich | json (PyPy) | 18 | 0.3 | 18.9 ± 59 | 57,817 × 1 |
-    | formatting | exception | json (CPython) | 34.2 | 0.53 | 35.4 ± 6.8 | 29,950 × 1 |
-    | formatting | exception | orjson (CPython) | 30.1 | 0.45 | 30.7 ± 3 | 34,887 × 1 |
-    | formatting | exception | msgspec (CPython) | 30.5 | 0.49 | 31.1 ± 3.1 | 33,882 × 1 |
-    | formatting | exception | json (PyPy) | 23.1 | 0.43 | 25.8 ± 90 | 45,223 × 1 |
+    | serialization | simple | json (CPython) | 1.17 | 0.034 | 1.18 ± 0.11 | 89,526 × 10 |
+    | serialization | simple | orjson (CPython) | 0.176 | 0.0053 | 0.179 ± 0.015 | 58,347 × 100 |
+    | serialization | simple | msgspec (CPython) | 0.111 | 0.0019 | 0.112 ± 0.012 | 92,022 × 100 |
+    | serialization | simple | json (PyPy) | 0.387 | 0.031 | 0.404 ± 0.2 | 196,079 × 15 |
+    | serialization | structured | json (CPython) | 1.73 | 0.058 | 1.78 ± 0.22 | 61,069 × 10 |
+    | serialization | structured | orjson (CPython) | 0.291 | 0.021 | 0.301 ± 0.043 | 198,926 × 18 |
+    | serialization | structured | msgspec (CPython) | 0.249 | 0.0055 | 0.253 ± 0.016 | 41,277 × 100 |
+    | serialization | structured | json (PyPy) | 0.914 | 0.055 | 0.94 ± 0.16 | 121,611 × 10 |
+    | serialization | nested | json (CPython) | 44.4 | 0.84 | 45.1 ± 3 | 23,102 × 1 |
+    | serialization | nested | orjson (CPython) | 13 | 0.26 | 13.1 ± 1.1 | 80,698 × 1 |
+    | serialization | nested | msgspec (CPython) | 9.33 | 0.37 | 9.44 ± 0.94 | 120,773 × 1 |
+    | serialization | nested | json (PyPy) | 82.7 | 2.5 | 84.4 ± 4.6 | 12,544 × 1 |
+    | serialization | unicode | json (CPython) | 2.64 | 0.069 | 2.68 ± 0.19 | 39,876 × 10 |
+    | serialization | unicode | orjson (CPython) | 0.877 | 0.011 | 0.893 ± 0.11 | 115,996 × 10 |
+    | serialization | unicode | msgspec (CPython) | 0.933 | 0.0091 | 0.948 ± 0.12 | 109,135 × 10 |
+    | serialization | unicode | json (PyPy) | 1.49 | 0.75 | 1.71 ± 0.41 | 73,390 × 10 |
+    | serialization | rich | json (CPython) | 9.69 | 0.45 | 9.86 ± 1.5 | 115,768 × 1 |
+    | serialization | rich | orjson (CPython) | 2.09 | 0.13 | 2.13 ± 0.22 | 52,765 × 10 |
+    | serialization | rich | msgspec (CPython) | 1.29 | 0.069 | 1.32 ± 0.15 | 83,964 × 10 |
+    | serialization | rich | json (PyPy) | 10.5 | 0.49 | 10.8 ± 4.3 | 107,713 × 1 |
+    | serialization | exception | json (CPython) | 1.67 | 0.04 | 1.7 ± 0.18 | 62,182 × 10 |
+    | serialization | exception | orjson (CPython) | 0.248 | 0.0077 | 0.252 ± 0.019 | 41,458 × 100 |
+    | serialization | exception | msgspec (CPython) | 0.217 | 0.0028 | 0.221 ± 0.016 | 46,679 × 100 |
+    | serialization | exception | json (PyPy) | 0.82 | 0.074 | 0.846 ± 0.17 | 140,410 × 10 |
+    | formatting | simple | json (CPython) | 2.22 | 0.072 | 2.25 ± 0.18 | 48,963 × 10 |
+    | formatting | simple | orjson (CPython) | 1.15 | 0.048 | 1.16 ± 0.12 | 97,248 × 10 |
+    | formatting | simple | msgspec (CPython) | 1.05 | 0.039 | 1.06 ± 0.1 | 105,877 × 10 |
+    | formatting | simple | json (PyPy) | 2.12 | 0.079 | 2.2 ± 1.5 | 50,956 × 10 |
+    | formatting | structured | json (CPython) | 3.51 | 0.18 | 3.58 ± 0.49 | 154,727 × 2 |
+    | formatting | structured | orjson (CPython) | 1.84 | 0.07 | 1.87 ± 0.16 | 59,877 × 10 |
+    | formatting | structured | msgspec (CPython) | 1.8 | 0.056 | 1.82 ± 0.15 | 60,079 × 10 |
+    | formatting | structured | json (PyPy) | 3.45 | 0.14 | 3.57 ± 4.2 | 157,431 × 2 |
+    | formatting | nested | json (CPython) | 46 | 0.93 | 46.7 ± 2.4 | 22,420 × 1 |
+    | formatting | nested | orjson (CPython) | 14.2 | 0.33 | 14.4 ± 1.2 | 74,086 × 1 |
+    | formatting | nested | msgspec (CPython) | 10.5 | 0.43 | 10.7 ± 1 | 104,756 × 1 |
+    | formatting | nested | json (PyPy) | 86.4 | 3 | 88.3 ± 22 | 12,060 × 1 |
+    | formatting | unicode | json (CPython) | 3.82 | 0.14 | 3.89 ± 0.45 | 140,727 × 2 |
+    | formatting | unicode | orjson (CPython) | 1.91 | 0.064 | 1.93 ± 0.16 | 55,982 × 10 |
+    | formatting | unicode | msgspec (CPython) | 1.95 | 0.061 | 1.98 ± 0.15 | 54,636 × 10 |
+    | formatting | unicode | json (PyPy) | 3.43 | 0.22 | 3.61 ± 2.8 | 162,549 × 2 |
+    | formatting | rich | json (CPython) | 11.4 | 0.55 | 11.6 ± 1.3 | 97,428 × 1 |
+    | formatting | rich | orjson (CPython) | 3.89 | 0.22 | 3.96 ± 0.5 | 144,467 × 2 |
+    | formatting | rich | msgspec (CPython) | 3.11 | 0.22 | 3.16 ± 0.42 | 188,360 × 2 |
+    | formatting | rich | json (PyPy) | 14.1 | 0.55 | 14.6 ± 8 | 77,900 × 1 |
+    | formatting | exception | json (CPython) | 22.6 | 1.1 | 23.1 ± 2.5 | 50,181 × 1 |
+    | formatting | exception | orjson (CPython) | 20 | 1.1 | 20.4 ± 2.2 | 57,921 × 1 |
+    | formatting | exception | msgspec (CPython) | 20.2 | 1.1 | 20.6 ± 2.4 | 57,784 × 1 |
+    | formatting | exception | json (PyPy) | 15.1 | 0.59 | 16.3 ± 38 | 72,807 × 1 |
 
 #### Speedup
 
@@ -476,26 +476,26 @@ Reference: json (CPython) (1×).
 
     | Layer | Workload | json (CPython) | orjson (CPython) | msgspec (CPython) | json (PyPy) |
     | --- | --- | ---: | ---: | ---: | ---: |
-    | serialization | simple | 1× | 7.9× | 12× | 4.4× |
-    | serialization | structured | 1× | 6.1× | 7.4× | 2.3× |
-    | serialization | nested | 1× | 3.6× | 5.6× | 0.68× |
-    | serialization | unicode | 1× | 3.1× | 3.4× | 1.9× |
-    | serialization | rich | 1× | 4.4× | 7.1× | 1.2× |
-    | serialization | exception | 1× | 6.9× | 7.9× | 2.4× |
-    | formatting | simple | 1× | 1.9× | 2.1× | 1.3× |
-    | formatting | structured | 1× | 1.8× | 1.9× | 1.2× |
-    | formatting | nested | 1× | 3.4× | 5.1× | 0.68× |
-    | formatting | unicode | 1× | 1.8× | 1.8× | 1.2× |
-    | formatting | rich | 1× | 2.9× | 3.8× | 0.99× |
+    | serialization | simple | 1× | 6.6× | 11× | 3× |
+    | serialization | structured | 1× | 5.9× | 6.9× | 1.9× |
+    | serialization | nested | 1× | 3.4× | 4.8× | 0.54× |
+    | serialization | unicode | 1× | 3× | 2.8× | 1.8× |
+    | serialization | rich | 1× | 4.6× | 7.5× | 0.93× |
+    | serialization | exception | 1× | 6.7× | 7.7× | 2× |
+    | formatting | simple | 1× | 1.9× | 2.1× | 1× |
+    | formatting | structured | 1× | 1.9× | 2× | 1× |
+    | formatting | nested | 1× | 3.2× | 4.4× | 0.53× |
+    | formatting | unicode | 1× | 2× | 2× | 1.1× |
+    | formatting | rich | 1× | 2.9× | 3.7× | 0.81× |
     | formatting | exception | 1× | 1.1× | 1.1× | 1.5× |
 
 ### Python 3.13
 
-**CPython 3.13.18**. Measured: 2026-10-28T02:21:07.877875+00:00. Revision: `3a26fc4e64acfc167d24623c96ccd72802f834d0`.
+**CPython 3.13.18**. Measured: 2026-12-01T07:41:25.547272+00:00. Revision: `121649794d18b083f3f800cfbdc572b04d85fff4`.
 
-Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor.
+Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C.
 
-Dependencies: `msgspec==0.22.0`, `orjson==3.13.0`, `pytest==9.1.1`, `pytest-benchmark==5.3.0`, `python-json-logger==4.3.0.dev1`.
+Dependencies: `msgspec==0.23.0`, `orjson==3.13.0`, `pytest==9.1.1`, `pytest-benchmark==5.3.1`, `python-json-logger==4.3.0.dev4`.
 
 #### Times and variation
 
@@ -505,42 +505,42 @@ Dependencies: `msgspec==0.22.0`, `orjson==3.13.0`, `pytest==9.1.1`, `pytest-benc
 
     | Layer | Workload | Encoder | Median (µs) | IQR (µs) | Mean ± SD (µs) | Rounds × iterations |
     | --- | --- | --- | ---: | ---: | ---: | ---: |
-    | serialization | simple | json (CPython) | 1.9 | 0.024 | 1.94 ± 0.23 | 55,136 × 10 |
-    | serialization | simple | orjson (CPython) | 0.283 | 0.0043 | 0.288 ± 0.047 | 191,315 × 19 |
-    | serialization | simple | msgspec (CPython) | 0.185 | 0.0027 | 0.191 ± 0.038 | 53,283 × 100 |
-    | serialization | structured | json (CPython) | 2.74 | 0.056 | 2.84 ± 0.58 | 190,913 × 2 |
-    | serialization | structured | orjson (CPython) | 0.495 | 0.0092 | 0.504 ± 0.12 | 187,688 × 11 |
-    | serialization | structured | msgspec (CPython) | 0.411 | 0.0085 | 0.417 ± 0.058 | 192,753 × 13 |
-    | serialization | nested | json (CPython) | 67 | 0.71 | 68 ± 3.2 | 15,233 × 1 |
-    | serialization | nested | orjson (CPython) | 21.4 | 0.13 | 21.8 ± 1.9 | 47,345 × 1 |
-    | serialization | nested | msgspec (CPython) | 14.6 | 0.18 | 14.8 ± 1.3 | 70,867 × 1 |
-    | serialization | unicode | json (CPython) | 3.73 | 0.045 | 3.78 ± 0.46 | 140,430 × 2 |
-    | serialization | unicode | orjson (CPython) | 1.33 | 0.021 | 1.35 ± 0.15 | 77,767 × 10 |
-    | serialization | unicode | msgspec (CPython) | 1.21 | 0.013 | 1.23 ± 0.12 | 84,761 × 10 |
-    | serialization | rich | json (CPython) | 13.4 | 0.18 | 13.7 ± 1.7 | 77,227 × 1 |
-    | serialization | rich | orjson (CPython) | 3.35 | 0.065 | 3.4 ± 0.42 | 155,280 × 2 |
-    | serialization | rich | msgspec (CPython) | 2.11 | 0.03 | 2.13 ± 0.15 | 50,000 × 10 |
-    | serialization | exception | json (CPython) | 2.6 | 0.049 | 2.63 ± 0.36 | 199,721 × 2 |
-    | serialization | exception | orjson (CPython) | 0.409 | 0.0085 | 0.414 ± 0.058 | 199,323 × 13 |
-    | serialization | exception | msgspec (CPython) | 0.362 | 0.008 | 0.366 ± 0.05 | 188,751 × 15 |
-    | formatting | simple | json (CPython) | 3.68 | 0.065 | 3.72 ± 0.45 | 142,634 × 2 |
-    | formatting | simple | orjson (CPython) | 2.02 | 0.029 | 2.05 ± 0.21 | 51,154 × 10 |
-    | formatting | simple | msgspec (CPython) | 1.81 | 0.024 | 1.83 ± 0.15 | 57,817 × 10 |
-    | formatting | structured | json (CPython) | 5.64 | 0.11 | 5.75 ± 1.2 | 187,688 × 1 |
-    | formatting | structured | orjson (CPython) | 3.35 | 0.065 | 3.39 ± 0.42 | 156,740 × 2 |
-    | formatting | structured | msgspec (CPython) | 3.2 | 0.065 | 3.25 ± 0.46 | 164,231 × 2 |
-    | formatting | nested | json (CPython) | 68.5 | 0.64 | 69.4 ± 3.4 | 14,892 × 1 |
-    | formatting | nested | orjson (CPython) | 23.2 | 0.18 | 23.5 ± 1.7 | 43,930 × 1 |
-    | formatting | nested | msgspec (CPython) | 16.3 | 0.19 | 16.5 ± 1.3 | 63,400 × 1 |
-    | formatting | unicode | json (CPython) | 5.6 | 0.1 | 5.67 ± 0.82 | 189,466 × 1 |
-    | formatting | unicode | orjson (CPython) | 3.23 | 0.055 | 3.28 ± 0.46 | 162,101 × 2 |
-    | formatting | unicode | msgspec (CPython) | 3.2 | 0.06 | 3.25 ± 0.44 | 160,798 × 2 |
-    | formatting | rich | json (CPython) | 15.9 | 0.25 | 16.2 ± 1.5 | 65,390 × 1 |
-    | formatting | rich | orjson (CPython) | 5.97 | 0.14 | 6.06 ± 0.86 | 177,684 × 1 |
-    | formatting | rich | msgspec (CPython) | 4.78 | 0.08 | 4.84 ± 0.53 | 112,196 × 2 |
-    | formatting | exception | json (CPython) | 48.8 | 1 | 50.9 ± 9.4 | 21,119 × 1 |
-    | formatting | exception | orjson (CPython) | 46 | 0.77 | 47.1 ± 4.2 | 22,469 × 1 |
-    | formatting | exception | msgspec (CPython) | 45.6 | 0.76 | 46.7 ± 4.3 | 22,540 × 1 |
+    | serialization | simple | json (CPython) | 1.23 | 0.08 | 1.25 ± 0.13 | 88,153 × 10 |
+    | serialization | simple | orjson (CPython) | 0.189 | 0.0062 | 0.197 ± 0.028 | 55,191 × 100 |
+    | serialization | simple | msgspec (CPython) | 0.106 | 0.003 | 0.108 ± 0.011 | 97,925 × 100 |
+    | serialization | structured | json (CPython) | 1.77 | 0.077 | 1.8 ± 0.16 | 60,783 × 10 |
+    | serialization | structured | orjson (CPython) | 0.306 | 0.02 | 0.312 ± 0.04 | 193,987 × 18 |
+    | serialization | structured | msgspec (CPython) | 0.236 | 0.0066 | 0.242 ± 0.022 | 43,505 × 100 |
+    | serialization | nested | json (CPython) | 49.4 | 0.86 | 50.1 ± 3 | 20,954 × 1 |
+    | serialization | nested | orjson (CPython) | 12.5 | 0.34 | 12.7 ± 1.3 | 85,129 × 1 |
+    | serialization | nested | msgspec (CPython) | 9.14 | 0.31 | 9.25 ± 1.3 | 120,788 × 1 |
+    | serialization | unicode | json (CPython) | 2.66 | 0.08 | 2.69 ± 0.22 | 40,174 × 10 |
+    | serialization | unicode | orjson (CPython) | 0.876 | 0.011 | 0.889 ± 0.11 | 116,523 × 10 |
+    | serialization | unicode | msgspec (CPython) | 0.917 | 0.0085 | 0.93 ± 0.1 | 110,730 × 10 |
+    | serialization | rich | json (CPython) | 11.4 | 0.68 | 11.5 ± 1.3 | 105,553 × 1 |
+    | serialization | rich | orjson (CPython) | 2.31 | 0.15 | 2.33 ± 0.19 | 50,508 × 10 |
+    | serialization | rich | msgspec (CPython) | 1.34 | 0.09 | 1.37 ± 0.14 | 81,767 × 10 |
+    | serialization | exception | json (CPython) | 1.7 | 0.065 | 1.72 ± 0.14 | 62,989 × 10 |
+    | serialization | exception | orjson (CPython) | 0.267 | 0.011 | 0.272 ± 0.036 | 199,442 × 20 |
+    | serialization | exception | msgspec (CPython) | 0.223 | 0.0057 | 0.228 ± 0.017 | 46,030 × 100 |
+    | formatting | simple | json (CPython) | 2.48 | 0.12 | 2.5 ± 0.19 | 45,803 × 10 |
+    | formatting | simple | orjson (CPython) | 1.29 | 0.066 | 1.3 ± 0.13 | 92,124 × 10 |
+    | formatting | simple | msgspec (CPython) | 1.13 | 0.064 | 1.15 ± 0.14 | 102,146 × 10 |
+    | formatting | structured | json (CPython) | 3.81 | 0.31 | 3.86 ± 0.5 | 156,593 × 2 |
+    | formatting | structured | orjson (CPython) | 1.85 | 0.085 | 1.87 ± 0.15 | 62,512 × 10 |
+    | formatting | structured | msgspec (CPython) | 1.69 | 0.077 | 1.71 ± 0.15 | 67,065 × 10 |
+    | formatting | nested | json (CPython) | 49.5 | 1 | 50.4 ± 2.9 | 20,942 × 1 |
+    | formatting | nested | orjson (CPython) | 13.5 | 0.37 | 13.7 ± 1.2 | 78,187 × 1 |
+    | formatting | nested | msgspec (CPython) | 10.4 | 0.44 | 10.6 ± 1 | 106,237 × 1 |
+    | formatting | unicode | json (CPython) | 4.06 | 0.25 | 4.14 ± 0.48 | 137,439 × 2 |
+    | formatting | unicode | orjson (CPython) | 2.05 | 0.073 | 2.08 ± 0.15 | 54,762 × 10 |
+    | formatting | unicode | msgspec (CPython) | 2.04 | 0.064 | 2.07 ± 0.15 | 53,342 × 10 |
+    | formatting | rich | json (CPython) | 13.2 | 0.82 | 13.4 ± 1.4 | 90,229 × 1 |
+    | formatting | rich | orjson (CPython) | 4.36 | 0.44 | 4.44 ± 0.58 | 139,393 × 2 |
+    | formatting | rich | msgspec (CPython) | 3.36 | 0.33 | 3.41 ± 0.46 | 181,324 × 2 |
+    | formatting | exception | json (CPython) | 40.4 | 1.3 | 41.2 ± 3.2 | 26,535 × 1 |
+    | formatting | exception | orjson (CPython) | 38 | 1.3 | 38.7 ± 3 | 28,269 × 1 |
+    | formatting | exception | msgspec (CPython) | 37.5 | 1.3 | 38.3 ± 2.9 | 28,852 × 1 |
 
 #### Speedup
 
@@ -552,26 +552,26 @@ Reference: json (CPython) (1×).
 
     | Layer | Workload | json (CPython) | orjson (CPython) | msgspec (CPython) |
     | --- | --- | ---: | ---: | ---: |
-    | serialization | simple | 1× | 6.7× | 10× |
-    | serialization | structured | 1× | 5.5× | 6.7× |
-    | serialization | nested | 1× | 3.1× | 4.6× |
-    | serialization | unicode | 1× | 2.8× | 3.1× |
-    | serialization | rich | 1× | 4× | 6.4× |
-    | serialization | exception | 1× | 6.4× | 7.2× |
-    | formatting | simple | 1× | 1.8× | 2× |
-    | formatting | structured | 1× | 1.7× | 1.8× |
-    | formatting | nested | 1× | 3× | 4.2× |
-    | formatting | unicode | 1× | 1.7× | 1.7× |
-    | formatting | rich | 1× | 2.7× | 3.3× |
+    | serialization | simple | 1× | 6.5× | 12× |
+    | serialization | structured | 1× | 5.8× | 7.5× |
+    | serialization | nested | 1× | 3.9× | 5.4× |
+    | serialization | unicode | 1× | 3× | 2.9× |
+    | serialization | rich | 1× | 4.9× | 8.5× |
+    | serialization | exception | 1× | 6.3× | 7.6× |
+    | formatting | simple | 1× | 1.9× | 2.2× |
+    | formatting | structured | 1× | 2.1× | 2.3× |
+    | formatting | nested | 1× | 3.7× | 4.7× |
+    | formatting | unicode | 1× | 2× | 2× |
+    | formatting | rich | 1× | 3× | 3.9× |
     | formatting | exception | 1× | 1.1× | 1.1× |
 
 ### Python 3.14
 
-**CPython 3.14.10**. Measured: 2026-10-28T02:22:40.796372+00:00. Revision: `3a26fc4e64acfc167d24623c96ccd72802f834d0`.
+**CPython 3.14.4**. Measured: 2026-12-01T07:42:47.169165+00:00. Revision: `121649794d18b083f3f800cfbdc572b04d85fff4`.
 
-Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor.
+Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C.
 
-Dependencies: `msgspec==0.22.0`, `orjson==3.13.0`, `pytest==9.1.1`, `pytest-benchmark==5.3.0`, `python-json-logger==4.3.0.dev1`.
+Dependencies: `msgspec==0.23.0`, `orjson==3.13.0`, `pytest==9.1.1`, `pytest-benchmark==5.3.1`, `python-json-logger==4.3.0.dev4`.
 
 #### Times and variation
 
@@ -581,42 +581,42 @@ Dependencies: `msgspec==0.22.0`, `orjson==3.13.0`, `pytest==9.1.1`, `pytest-benc
 
     | Layer | Workload | Encoder | Median (µs) | IQR (µs) | Mean ± SD (µs) | Rounds × iterations |
     | --- | --- | --- | ---: | ---: | ---: | ---: |
-    | serialization | simple | json (CPython) | 1.9 | 0.02 | 1.94 ± 0.21 | 53,857 × 10 |
-    | serialization | simple | orjson (CPython) | 0.311 | 0.0054 | 0.32 ± 0.071 | 196,541 × 17 |
-    | serialization | simple | msgspec (CPython) | 0.191 | 0.0015 | 0.194 ± 0.018 | 52,888 × 100 |
-    | serialization | structured | json (CPython) | 2.76 | 0.035 | 2.82 ± 0.44 | 188,395 × 2 |
-    | serialization | structured | orjson (CPython) | 0.497 | 0.0074 | 0.505 ± 0.076 | 190,549 × 11 |
-    | serialization | structured | msgspec (CPython) | 0.418 | 0.0085 | 0.424 ± 0.07 | 192,790 × 13 |
-    | serialization | nested | json (CPython) | 68.1 | 0.5 | 69.1 ± 3.6 | 14,930 × 1 |
-    | serialization | nested | orjson (CPython) | 21.6 | 0.14 | 21.8 ± 1.6 | 47,144 × 1 |
-    | serialization | nested | msgspec (CPython) | 14.4 | 0.18 | 14.6 ± 1.3 | 71,526 × 1 |
-    | serialization | unicode | json (CPython) | 3.87 | 0.035 | 3.93 ± 0.52 | 132,609 × 2 |
-    | serialization | unicode | orjson (CPython) | 1.32 | 0.016 | 1.37 ± 0.32 | 77,221 × 10 |
-    | serialization | unicode | msgspec (CPython) | 1.2 | 0.014 | 1.23 ± 0.2 | 84,126 × 10 |
-    | serialization | rich | json (CPython) | 13.3 | 0.16 | 13.5 ± 1.4 | 76,983 × 1 |
-    | serialization | rich | orjson (CPython) | 3.32 | 0.065 | 3.38 ± 0.5 | 161,839 × 2 |
-    | serialization | rich | msgspec (CPython) | 1.99 | 0.031 | 2.02 ± 0.16 | 52,223 × 10 |
-    | serialization | exception | json (CPython) | 2.56 | 0.033 | 2.61 ± 0.41 | 134,031 × 3 |
-    | serialization | exception | orjson (CPython) | 0.392 | 0.0056 | 0.397 ± 0.055 | 187,688 × 14 |
-    | serialization | exception | msgspec (CPython) | 0.363 | 0.0054 | 0.367 ± 0.049 | 189,108 × 15 |
-    | formatting | simple | json (CPython) | 3.74 | 0.06 | 3.8 ± 0.5 | 138,505 × 2 |
-    | formatting | simple | orjson (CPython) | 2.03 | 0.046 | 2.05 ± 0.15 | 51,707 × 10 |
-    | formatting | simple | msgspec (CPython) | 1.8 | 0.027 | 1.82 ± 0.14 | 57,851 × 10 |
-    | formatting | structured | json (CPython) | 5.34 | 0.1 | 5.43 ± 0.91 | 195,772 × 1 |
-    | formatting | structured | orjson (CPython) | 3.11 | 0.07 | 3.15 ± 0.41 | 170,678 × 2 |
-    | formatting | structured | msgspec (CPython) | 2.88 | 0.055 | 2.93 ± 0.39 | 181,226 × 2 |
-    | formatting | nested | json (CPython) | 68.3 | 0.5 | 69.2 ± 3.3 | 14,802 × 1 |
-    | formatting | nested | orjson (CPython) | 23.2 | 0.15 | 23.5 ± 1.8 | 43,814 × 1 |
-    | formatting | nested | msgspec (CPython) | 16.1 | 0.19 | 16.3 ± 1.4 | 64,169 × 1 |
-    | formatting | unicode | json (CPython) | 5.62 | 0.071 | 5.72 ± 0.87 | 183,520 × 1 |
-    | formatting | unicode | orjson (CPython) | 3.31 | 0.05 | 3.37 ± 0.47 | 157,729 × 2 |
-    | formatting | unicode | msgspec (CPython) | 3.11 | 0.049 | 3.16 ± 1.4 | 165,317 × 2 |
-    | formatting | rich | json (CPython) | 15.4 | 0.19 | 15.6 ± 1.8 | 67,377 × 1 |
-    | formatting | rich | orjson (CPython) | 5.69 | 0.1 | 5.8 ± 1 | 187,337 × 1 |
-    | formatting | rich | msgspec (CPython) | 4.46 | 0.075 | 4.53 ± 0.54 | 118,456 × 2 |
-    | formatting | exception | json (CPython) | 46.8 | 1 | 48.1 ± 4.7 | 22,194 × 1 |
-    | formatting | exception | orjson (CPython) | 44 | 0.89 | 45.3 ± 4.6 | 23,589 × 1 |
-    | formatting | exception | msgspec (CPython) | 44 | 0.9 | 45.3 ± 4.8 | 23,656 × 1 |
+    | serialization | simple | json (CPython) | 1.25 | 0.03 | 1.26 ± 0.12 | 83,872 × 10 |
+    | serialization | simple | orjson (CPython) | 0.187 | 0.0024 | 0.19 ± 0.014 | 54,681 × 100 |
+    | serialization | simple | msgspec (CPython) | 0.116 | 0.0018 | 0.118 ± 0.011 | 88,724 × 100 |
+    | serialization | structured | json (CPython) | 1.83 | 0.049 | 1.86 ± 0.18 | 58,069 × 10 |
+    | serialization | structured | orjson (CPython) | 0.296 | 0.0085 | 0.301 ± 0.041 | 196,503 × 18 |
+    | serialization | structured | msgspec (CPython) | 0.257 | 0.0096 | 0.261 ± 0.017 | 40,765 × 100 |
+    | serialization | nested | json (CPython) | 50 | 1.4 | 50.9 ± 2.5 | 20,798 × 1 |
+    | serialization | nested | orjson (CPython) | 12 | 0.39 | 12.2 ± 1.1 | 88,246 × 1 |
+    | serialization | nested | msgspec (CPython) | 9.06 | 0.23 | 9.15 ± 0.87 | 119,020 × 1 |
+    | serialization | unicode | json (CPython) | 2.2 | 0.048 | 2.22 ± 0.16 | 47,410 × 10 |
+    | serialization | unicode | orjson (CPython) | 0.725 | 0.015 | 0.736 ± 0.11 | 145,794 × 10 |
+    | serialization | unicode | msgspec (CPython) | 0.752 | 0.013 | 0.762 ± 0.084 | 138,832 × 10 |
+    | serialization | rich | json (CPython) | 9.74 | 0.47 | 9.91 ± 1.2 | 113,495 × 1 |
+    | serialization | rich | orjson (CPython) | 2 | 0.099 | 2.02 ± 0.19 | 55,430 × 10 |
+    | serialization | rich | msgspec (CPython) | 1.25 | 0.066 | 1.27 ± 0.16 | 86,170 × 10 |
+    | serialization | exception | json (CPython) | 1.72 | 0.036 | 1.75 ± 0.15 | 60,519 × 10 |
+    | serialization | exception | orjson (CPython) | 0.252 | 0.0041 | 0.257 ± 0.025 | 41,055 × 100 |
+    | serialization | exception | msgspec (CPython) | 0.239 | 0.0052 | 0.244 ± 0.018 | 43,594 × 100 |
+    | formatting | simple | json (CPython) | 2.29 | 0.059 | 2.33 ± 0.18 | 46,288 × 10 |
+    | formatting | simple | orjson (CPython) | 1.13 | 0.032 | 1.15 ± 0.12 | 95,703 × 10 |
+    | formatting | simple | msgspec (CPython) | 1.02 | 0.032 | 1.03 ± 0.11 | 104,570 × 10 |
+    | formatting | structured | json (CPython) | 3.39 | 0.13 | 3.46 ± 0.48 | 161,604 × 2 |
+    | formatting | structured | orjson (CPython) | 1.66 | 0.061 | 1.69 ± 0.17 | 65,916 × 10 |
+    | formatting | structured | msgspec (CPython) | 1.61 | 0.064 | 1.63 ± 0.16 | 67,264 × 10 |
+    | formatting | nested | json (CPython) | 51 | 1.3 | 51.9 ± 2.9 | 20,291 × 1 |
+    | formatting | nested | orjson (CPython) | 13.5 | 0.4 | 13.7 ± 1.2 | 78,983 × 1 |
+    | formatting | nested | msgspec (CPython) | 10.4 | 0.27 | 10.5 ± 0.97 | 104,921 × 1 |
+    | formatting | unicode | json (CPython) | 3.42 | 0.11 | 3.5 ± 0.5 | 158,630 × 2 |
+    | formatting | unicode | orjson (CPython) | 1.75 | 0.047 | 1.79 ± 0.17 | 62,054 × 10 |
+    | formatting | unicode | msgspec (CPython) | 1.75 | 0.046 | 1.78 ± 0.15 | 60,118 × 10 |
+    | formatting | rich | json (CPython) | 11.5 | 0.5 | 11.7 ± 1.4 | 94,527 × 1 |
+    | formatting | rich | orjson (CPython) | 3.82 | 0.19 | 3.89 ± 0.51 | 149,679 × 2 |
+    | formatting | rich | msgspec (CPython) | 3.02 | 0.19 | 3.08 ± 0.48 | 192,679 × 2 |
+    | formatting | exception | json (CPython) | 44.6 | 1.4 | 45.5 ± 3.2 | 24,174 × 1 |
+    | formatting | exception | orjson (CPython) | 41.7 | 1.3 | 42.5 ± 3.1 | 25,975 × 1 |
+    | formatting | exception | msgspec (CPython) | 41.5 | 1.3 | 42.3 ± 3.1 | 26,206 × 1 |
 
 #### Speedup
 
@@ -628,26 +628,26 @@ Reference: json (CPython) (1×).
 
     | Layer | Workload | json (CPython) | orjson (CPython) | msgspec (CPython) |
     | --- | --- | ---: | ---: | ---: |
-    | serialization | simple | 1× | 6.1× | 10× |
-    | serialization | structured | 1× | 5.6× | 6.6× |
-    | serialization | nested | 1× | 3.2× | 4.7× |
-    | serialization | unicode | 1× | 2.9× | 3.2× |
-    | serialization | rich | 1× | 4× | 6.7× |
-    | serialization | exception | 1× | 6.5× | 7.1× |
-    | formatting | simple | 1× | 1.8× | 2.1× |
-    | formatting | structured | 1× | 1.7× | 1.9× |
-    | formatting | nested | 1× | 2.9× | 4.3× |
-    | formatting | unicode | 1× | 1.7× | 1.8× |
-    | formatting | rich | 1× | 2.7× | 3.5× |
+    | serialization | simple | 1× | 6.7× | 11× |
+    | serialization | structured | 1× | 6.2× | 7.1× |
+    | serialization | nested | 1× | 4.2× | 5.5× |
+    | serialization | unicode | 1× | 3× | 2.9× |
+    | serialization | rich | 1× | 4.9× | 7.8× |
+    | serialization | exception | 1× | 6.8× | 7.2× |
+    | formatting | simple | 1× | 2× | 2.3× |
+    | formatting | structured | 1× | 2× | 2.1× |
+    | formatting | nested | 1× | 3.8× | 4.9× |
+    | formatting | unicode | 1× | 2× | 2× |
+    | formatting | rich | 1× | 3× | 3.8× |
     | formatting | exception | 1× | 1.1× | 1.1× |
 
 ### Python 3.15
 
-**CPython 3.15.2**. Measured: 2026-10-28T02:24:12.733828+00:00. Revision: `3a26fc4e64acfc167d24623c96ccd72802f834d0`.
+**CPython 3.15.2**. Measured: 2026-12-01T07:44:08.829000+00:00. Revision: `121649794d18b083f3f800cfbdc572b04d85fff4`.
 
-Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor.
+Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C.
 
-Dependencies: `msgspec==0.22.0`, `orjson==3.13.0`, `pytest==9.1.1`, `pytest-benchmark==5.3.0`, `python-json-logger==4.3.0.dev1`.
+Dependencies: `msgspec==0.23.0`, `orjson==3.13.0`, `pytest==9.1.1`, `pytest-benchmark==5.3.1`, `python-json-logger==4.3.0.dev4`.
 
 #### Times and variation
 
@@ -657,42 +657,42 @@ Dependencies: `msgspec==0.22.0`, `orjson==3.13.0`, `pytest==9.1.1`, `pytest-benc
 
     | Layer | Workload | Encoder | Median (µs) | IQR (µs) | Mean ± SD (µs) | Rounds × iterations |
     | --- | --- | --- | ---: | ---: | ---: | ---: |
-    | serialization | simple | json (CPython) | 1.86 | 0.022 | 1.9 ± 0.58 | 55,289 × 10 |
-    | serialization | simple | orjson (CPython) | 0.309 | 0.0077 | 0.315 ± 0.067 | 198,531 × 17 |
-    | serialization | simple | msgspec (CPython) | 0.191 | 0.0016 | 0.193 ± 0.015 | 53,368 × 100 |
-    | serialization | structured | json (CPython) | 2.67 | 0.046 | 2.72 ± 0.53 | 195,389 × 2 |
-    | serialization | structured | orjson (CPython) | 0.504 | 0.0083 | 0.512 ± 0.071 | 186,290 × 11 |
-    | serialization | structured | msgspec (CPython) | 0.45 | 0.013 | 0.456 ± 0.066 | 198,887 × 12 |
-    | serialization | nested | json (CPython) | 55.5 | 0.6 | 56.5 ± 9.4 | 18,474 × 1 |
-    | serialization | nested | orjson (CPython) | 21 | 0.13 | 21.2 ± 1.6 | 48,401 × 1 |
-    | serialization | nested | msgspec (CPython) | 14.9 | 0.17 | 15.1 ± 1.4 | 69,195 × 1 |
-    | serialization | unicode | json (CPython) | 3.68 | 0.04 | 3.74 ± 0.61 | 138,870 × 2 |
-    | serialization | unicode | orjson (CPython) | 1.08 | 0.015 | 1.1 ± 0.13 | 96,099 × 10 |
-    | serialization | unicode | msgspec (CPython) | 1.07 | 0.01 | 1.09 ± 0.12 | 94,287 × 10 |
-    | serialization | rich | json (CPython) | 12.4 | 0.19 | 12.6 ± 1.3 | 83,140 × 1 |
-    | serialization | rich | orjson (CPython) | 3.19 | 0.055 | 3.25 ± 0.51 | 163,962 × 2 |
-    | serialization | rich | msgspec (CPython) | 1.95 | 0.027 | 1.98 ± 0.16 | 53,000 × 10 |
-    | serialization | exception | json (CPython) | 2.45 | 0.022 | 2.48 ± 0.18 | 41,674 × 10 |
-    | serialization | exception | orjson (CPython) | 0.395 | 0.0064 | 0.4 ± 0.057 | 186,255 × 14 |
-    | serialization | exception | msgspec (CPython) | 0.371 | 0.0071 | 0.377 ± 0.055 | 198,531 × 14 |
-    | formatting | simple | json (CPython) | 3.58 | 0.06 | 3.65 ± 0.54 | 145,561 × 2 |
-    | formatting | simple | orjson (CPython) | 1.96 | 0.026 | 1.99 ± 0.16 | 52,387 × 10 |
-    | formatting | simple | msgspec (CPython) | 1.75 | 0.024 | 1.77 ± 0.16 | 58,597 × 10 |
-    | formatting | structured | json (CPython) | 5.08 | 0.08 | 5.16 ± 0.54 | 102,733 × 2 |
-    | formatting | structured | orjson (CPython) | 3 | 0.055 | 3.04 ± 0.4 | 174,551 × 2 |
-    | formatting | structured | msgspec (CPython) | 2.85 | 0.05 | 2.89 ± 0.41 | 182,883 × 2 |
-    | formatting | nested | json (CPython) | 58.9 | 0.79 | 60 ± 4.9 | 17,417 × 1 |
-    | formatting | nested | orjson (CPython) | 23.2 | 0.22 | 23.5 ± 1.8 | 43,987 × 1 |
-    | formatting | nested | msgspec (CPython) | 16.5 | 0.19 | 16.7 ± 1.4 | 62,251 × 1 |
-    | formatting | unicode | json (CPython) | 5.42 | 0.08 | 5.52 ± 0.89 | 189,826 × 1 |
-    | formatting | unicode | orjson (CPython) | 2.94 | 0.05 | 3 ± 0.46 | 176,741 × 2 |
-    | formatting | unicode | msgspec (CPython) | 2.9 | 0.045 | 2.94 ± 0.4 | 178,955 × 2 |
-    | formatting | rich | json (CPython) | 14.8 | 0.21 | 15.1 ± 1.4 | 69,877 × 1 |
-    | formatting | rich | orjson (CPython) | 5.55 | 0.1 | 5.65 ± 0.84 | 189,826 × 1 |
-    | formatting | rich | msgspec (CPython) | 4.38 | 0.07 | 4.44 ± 0.53 | 119,575 × 2 |
-    | formatting | exception | json (CPython) | 50.4 | 1.1 | 51.9 ± 4.9 | 20,419 × 1 |
-    | formatting | exception | orjson (CPython) | 47.1 | 0.92 | 48.3 ± 4.6 | 21,878 × 1 |
-    | formatting | exception | msgspec (CPython) | 47.2 | 0.95 | 48.5 ± 4.7 | 21,840 × 1 |
+    | serialization | simple | json (CPython) | 1.2 | 0.039 | 1.22 ± 0.12 | 88,394 × 10 |
+    | serialization | simple | orjson (CPython) | 0.19 | 0.0056 | 0.194 ± 0.015 | 53,996 × 100 |
+    | serialization | simple | msgspec (CPython) | 0.114 | 0.0014 | 0.116 ± 0.011 | 89,230 × 100 |
+    | serialization | structured | json (CPython) | 1.74 | 0.063 | 1.8 ± 0.28 | 61,283 × 10 |
+    | serialization | structured | orjson (CPython) | 0.306 | 0.027 | 0.316 ± 0.052 | 195,542 × 18 |
+    | serialization | structured | msgspec (CPython) | 0.256 | 0.0089 | 0.26 ± 0.023 | 40,767 × 100 |
+    | serialization | nested | json (CPython) | 41.1 | 0.72 | 41.7 ± 3 | 25,266 × 1 |
+    | serialization | nested | orjson (CPython) | 12.7 | 0.37 | 12.9 ± 12 | 83,914 × 1 |
+    | serialization | nested | msgspec (CPython) | 8.99 | 0.25 | 9.11 ± 1.4 | 118,765 × 1 |
+    | serialization | unicode | json (CPython) | 2.52 | 0.047 | 2.56 ± 0.53 | 41,176 × 10 |
+    | serialization | unicode | orjson (CPython) | 0.752 | 0.014 | 0.764 ± 0.095 | 138,466 × 10 |
+    | serialization | unicode | msgspec (CPython) | 0.798 | 0.011 | 0.81 ± 0.1 | 128,916 × 10 |
+    | serialization | rich | json (CPython) | 8.91 | 0.4 | 9.06 ± 1.3 | 125,644 × 1 |
+    | serialization | rich | orjson (CPython) | 1.82 | 0.083 | 1.85 ± 0.16 | 60,585 × 10 |
+    | serialization | rich | msgspec (CPython) | 1.2 | 0.056 | 1.22 ± 0.14 | 88,992 × 10 |
+    | serialization | exception | json (CPython) | 1.62 | 0.039 | 1.65 ± 0.14 | 63,980 × 10 |
+    | serialization | exception | orjson (CPython) | 0.246 | 0.011 | 0.251 ± 0.018 | 41,970 × 100 |
+    | serialization | exception | msgspec (CPython) | 0.217 | 0.0023 | 0.22 ± 0.016 | 47,097 × 100 |
+    | formatting | simple | json (CPython) | 2.2 | 0.069 | 2.23 ± 0.18 | 48,910 × 10 |
+    | formatting | simple | orjson (CPython) | 1.08 | 0.042 | 1.1 ± 0.12 | 98,513 × 10 |
+    | formatting | simple | msgspec (CPython) | 0.967 | 0.029 | 0.98 ± 0.1 | 108,826 × 10 |
+    | formatting | structured | json (CPython) | 3.27 | 0.16 | 3.33 ± 1.1 | 170,853 × 2 |
+    | formatting | structured | orjson (CPython) | 1.65 | 0.057 | 1.67 ± 0.16 | 66,410 × 10 |
+    | formatting | structured | msgspec (CPython) | 1.55 | 0.047 | 1.57 ± 0.13 | 68,232 × 10 |
+    | formatting | nested | json (CPython) | 42.6 | 0.82 | 43.3 ± 2.7 | 24,356 × 1 |
+    | formatting | nested | orjson (CPython) | 13.9 | 0.45 | 14.2 ± 1.3 | 75,621 × 1 |
+    | formatting | nested | msgspec (CPython) | 10.2 | 0.31 | 10.3 ± 1 | 105,631 × 1 |
+    | formatting | unicode | json (CPython) | 3.65 | 0.12 | 3.71 ± 0.6 | 148,127 × 2 |
+    | formatting | unicode | orjson (CPython) | 1.82 | 0.071 | 1.85 ± 0.16 | 59,358 × 10 |
+    | formatting | unicode | msgspec (CPython) | 1.77 | 0.045 | 1.8 ± 0.15 | 59,475 × 10 |
+    | formatting | rich | json (CPython) | 10.5 | 0.45 | 10.7 ± 1.5 | 104,910 × 1 |
+    | formatting | rich | orjson (CPython) | 3.57 | 0.18 | 3.64 ± 0.63 | 158,756 × 2 |
+    | formatting | rich | msgspec (CPython) | 2.82 | 0.15 | 2.87 ± 0.43 | 198,650 × 2 |
+    | formatting | exception | json (CPython) | 44.6 | 1.2 | 45.6 ± 3.8 | 24,119 × 1 |
+    | formatting | exception | orjson (CPython) | 41.9 | 1.2 | 42.8 ± 3.3 | 25,881 × 1 |
+    | formatting | exception | msgspec (CPython) | 41.6 | 1.2 | 42.5 ± 3.3 | 25,715 × 1 |
 
 #### Speedup
 
@@ -704,17 +704,17 @@ Reference: json (CPython) (1×).
 
     | Layer | Workload | json (CPython) | orjson (CPython) | msgspec (CPython) |
     | --- | --- | ---: | ---: | ---: |
-    | serialization | simple | 1× | 6× | 9.7× |
-    | serialization | structured | 1× | 5.3× | 5.9× |
-    | serialization | nested | 1× | 2.6× | 3.7× |
-    | serialization | unicode | 1× | 3.4× | 3.4× |
-    | serialization | rich | 1× | 3.9× | 6.3× |
-    | serialization | exception | 1× | 6.2× | 6.6× |
-    | formatting | simple | 1× | 1.8× | 2× |
-    | formatting | structured | 1× | 1.7× | 1.8× |
-    | formatting | nested | 1× | 2.5× | 3.6× |
-    | formatting | unicode | 1× | 1.8× | 1.9× |
-    | formatting | rich | 1× | 2.7× | 3.4× |
+    | serialization | simple | 1× | 6.3× | 11× |
+    | serialization | structured | 1× | 5.7× | 6.8× |
+    | serialization | nested | 1× | 3.2× | 4.6× |
+    | serialization | unicode | 1× | 3.4× | 3.2× |
+    | serialization | rich | 1× | 4.9× | 7.4× |
+    | serialization | exception | 1× | 6.6× | 7.5× |
+    | formatting | simple | 1× | 2× | 2.3× |
+    | formatting | structured | 1× | 2× | 2.1× |
+    | formatting | nested | 1× | 3.1× | 4.2× |
+    | formatting | unicode | 1× | 2× | 2.1× |
+    | formatting | rich | 1× | 2.9× | 3.7× |
     | formatting | exception | 1× | 1.1× | 1.1× |
 
 <!-- benchmark-results:end -->
