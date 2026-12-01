@@ -1766,22 +1766,22 @@ revision, dependency versions, measurement settings, and variability before
 committing refreshed data. Artifact retention is finite; the committed curated
 JSON preserves the measurements used by this page.</p>
 <h2 id="baseline-results">Baseline results<a class="headerlink" href="#baseline-results" title="Permanent link">🔗</a></h2>
-<p>These measurements come from <a href="https://github.com/nhairs-bot/python-json-logger/actions/runs/40619767654">workflow run 40619767654</a>.
+<p>These measurements come from <a href="https://github.com/nhairs-bot/python-json-logger/actions/runs/46599585718">workflow run 46599585718</a>.
 Each table records its measured source revision, exact dependency versions, and environment.
 Some PyPy rounds take milliseconds despite microsecond medians; these outliers
 are retained and can make SD exceed the mean. These measurements do not identify
 the cause of the pauses.</p>
 <!-- benchmark-results:start -->
 
-<p>Observed repetitions: 8,500–199,721 rounds per case, with 1–100 iterations per round. Warmup and calibration calls are additional.</p>
-<p>Within-run SD/mean: 3.9%–5.6e+02% across cases, including outliers. This does not measure between-run variation.</p>
+<p>Observed repetitions: 12,060–199,442 rounds per case, with 1–100 iterations per round. Warmup and calibration calls are additional.</p>
+<p>Within-run SD/mean: 4.4%–3.7e+02% across cases, including outliers. This does not measure between-run variation.</p>
 <h3 id="python-310">Python 3.10<a class="headerlink" href="#python-310" title="Permanent link">🔗</a></h3>
-<p><strong>CPython 3.10.22</strong>. Measured: 2026-10-28T02:16:20.354127+00:00. Revision: <code>3a26fc4e64acfc167d24623c96ccd72802f834d0</code>.</p>
-<p>Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor.</p>
-<p>Dependencies: <code>msgspec==0.22.0</code>, <code>orjson==3.13.0</code>, <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.0</code>, <code>python-json-logger==4.3.0.dev1</code>.</p>
-<p><strong>PyPy 3.10.16</strong>. Measured: 2026-10-28T02:24:54.543640+00:00. Revision: <code>3a26fc4e64acfc167d24623c96ccd72802f834d0</code>.</p>
-<p>Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor. PyPy release: 7.3.19.</p>
-<p>Dependencies: <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.0</code>, <code>python-json-logger==4.3.0.dev1</code>.</p>
+<p><strong>CPython 3.10.22</strong>. Measured: 2026-12-01T07:37:03.945896+00:00. Revision: <code>121649794d18b083f3f800cfbdc572b04d85fff4</code>.</p>
+<p>Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C.</p>
+<p>Dependencies: <code>msgspec==0.23.0</code>, <code>orjson==3.13.0</code>, <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.1</code>, <code>python-json-logger==4.3.0.dev4</code>.</p>
+<p><strong>PyPy 3.10.16</strong>. Measured: 2026-12-01T07:44:46.165693+00:00. Revision: <code>121649794d18b083f3f800cfbdc572b04d85fff4</code>.</p>
+<p>Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C. PyPy release: 7.3.19.</p>
+<p>Dependencies: <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.1</code>, <code>python-json-logger==4.3.0.dev4</code>.</p>
 <h4 id="times-and-variation">Times and variation<a class="headerlink" href="#times-and-variation" title="Permanent link">🔗</a></h4>
 <p><img alt="Median operation times for Python 3.10" src="../assets/benchmarking/python-3.10-times.svg" /></p>
 <details class="note">
@@ -1803,433 +1803,433 @@ the cause of the pauses.</p>
 <td>serialization</td>
 <td>simple</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">2.53</td>
-<td style="text-align: right;">0.042</td>
-<td style="text-align: right;">2.56 ± 0.19</td>
-<td style="text-align: right;">41,176 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>simple</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">0.38</td>
-<td style="text-align: right;">0.0086</td>
-<td style="text-align: right;">0.389 ± 0.068</td>
-<td style="text-align: right;">199,323 × 14</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>simple</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">0.218</td>
-<td style="text-align: right;">0.0024</td>
-<td style="text-align: right;">0.223 ± 0.029</td>
-<td style="text-align: right;">47,502 × 100</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>simple</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">0.373</td>
-<td style="text-align: right;">0.013</td>
-<td style="text-align: right;">0.384 ± 0.088</td>
-<td style="text-align: right;">195,389 × 15</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>structured</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">3.57</td>
-<td style="text-align: right;">0.08</td>
-<td style="text-align: right;">3.64 ± 0.54</td>
-<td style="text-align: right;">146,822 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>structured</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">0.601</td>
-<td style="text-align: right;">0.018</td>
-<td style="text-align: right;">0.611 ± 0.16</td>
-<td style="text-align: right;">176,119 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>structured</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">0.489</td>
-<td style="text-align: right;">0.011</td>
-<td style="text-align: right;">0.496 ± 0.077</td>
-<td style="text-align: right;">195,389 × 11</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>structured</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">0.965</td>
-<td style="text-align: right;">0.021</td>
-<td style="text-align: right;">1.01 ± 4</td>
-<td style="text-align: right;">110,828 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">97.1</td>
-<td style="text-align: right;">0.97</td>
-<td style="text-align: right;">98.5 ± 6.2</td>
-<td style="text-align: right;">10,460 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">21.7</td>
-<td style="text-align: right;">0.2</td>
-<td style="text-align: right;">21.9 ± 1.6</td>
-<td style="text-align: right;">46,835 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">14.5</td>
-<td style="text-align: right;">0.19</td>
-<td style="text-align: right;">14.7 ± 2.4</td>
-<td style="text-align: right;">71,271 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">58.2</td>
-<td style="text-align: right;">1.1</td>
-<td style="text-align: right;">61.2 ± 98</td>
-<td style="text-align: right;">17,936 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">4.11</td>
-<td style="text-align: right;">0.066</td>
-<td style="text-align: right;">4.2 ± 0.62</td>
-<td style="text-align: right;">127,195 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">1.24</td>
-<td style="text-align: right;">0.014</td>
-<td style="text-align: right;">1.26 ± 0.15</td>
-<td style="text-align: right;">83,907 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">1.17</td>
-<td style="text-align: right;">0.013</td>
-<td style="text-align: right;">1.19 ± 0.12</td>
-<td style="text-align: right;">87,131 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>json (PyPy)</td>
 <td style="text-align: right;">1.79</td>
-<td style="text-align: right;">0.024</td>
-<td style="text-align: right;">1.84 ± 0.26</td>
-<td style="text-align: right;">57,614 × 10</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">1.82 ± 0.22</td>
+<td style="text-align: right;">64,654 × 10</td>
 </tr>
 <tr>
 <td>serialization</td>
-<td>rich</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">22.8</td>
-<td style="text-align: right;">0.29</td>
-<td style="text-align: right;">23.2 ± 2.1</td>
-<td style="text-align: right;">45,202 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
+<td>simple</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">5.34</td>
-<td style="text-align: right;">0.11</td>
-<td style="text-align: right;">5.42 ± 0.8</td>
-<td style="text-align: right;">196,967 × 1</td>
+<td style="text-align: right;">0.234</td>
+<td style="text-align: right;">0.0078</td>
+<td style="text-align: right;">0.239 ± 0.019</td>
+<td style="text-align: right;">43,831 × 100</td>
 </tr>
 <tr>
 <td>serialization</td>
-<td>rich</td>
+<td>simple</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">3.51</td>
-<td style="text-align: right;">0.065</td>
-<td style="text-align: right;">3.56 ± 0.46</td>
-<td style="text-align: right;">153,847 × 2</td>
+<td style="text-align: right;">0.127</td>
+<td style="text-align: right;">0.0028</td>
+<td style="text-align: right;">0.13 ± 0.016</td>
+<td style="text-align: right;">80,985 × 100</td>
 </tr>
 <tr>
 <td>serialization</td>
-<td>rich</td>
+<td>simple</td>
 <td>json (PyPy)</td>
-<td style="text-align: right;">11.3</td>
+<td style="text-align: right;">0.323</td>
+<td style="text-align: right;">0.019</td>
+<td style="text-align: right;">0.334 ± 0.068</td>
+<td style="text-align: right;">33,879 × 100</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>structured</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">2.77</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">2.82 ± 0.27</td>
+<td style="text-align: right;">41,532 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>structured</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">0.366</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">0.378 ± 0.064</td>
+<td style="text-align: right;">197,551 × 15</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>structured</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">0.273</td>
+<td style="text-align: right;">0.011</td>
+<td style="text-align: right;">0.278 ± 0.036</td>
+<td style="text-align: right;">193,051 × 20</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>structured</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">0.679</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.702 ± 0.19</td>
+<td style="text-align: right;">167,673 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>nested</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">68.4</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">69.5 ± 3.5</td>
+<td style="text-align: right;">15,040 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>nested</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">13.1</td>
+<td style="text-align: right;">0.32</td>
+<td style="text-align: right;">13.3 ± 1.2</td>
+<td style="text-align: right;">80,724 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>nested</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">8.85</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">8.97 ± 0.95</td>
+<td style="text-align: right;">124,798 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>nested</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">57.6</td>
+<td style="text-align: right;">3.9</td>
+<td style="text-align: right;">59 ± 8.5</td>
+<td style="text-align: right;">20,538 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>unicode</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">2.97</td>
 <td style="text-align: right;">0.2</td>
-<td style="text-align: right;">11.7 ± 29</td>
-<td style="text-align: right;">94,823 × 1</td>
+<td style="text-align: right;">3.03 ± 0.44</td>
+<td style="text-align: right;">193,275 × 2</td>
 </tr>
 <tr>
 <td>serialization</td>
-<td>exception</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">3.28</td>
-<td style="text-align: right;">0.065</td>
-<td style="text-align: right;">3.35 ± 0.52</td>
-<td style="text-align: right;">158,756 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
+<td>unicode</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">0.486</td>
-<td style="text-align: right;">0.015</td>
-<td style="text-align: right;">0.494 ± 0.074</td>
-<td style="text-align: right;">197,356 × 11</td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">0.014</td>
+<td style="text-align: right;">0.894 ± 0.094</td>
+<td style="text-align: right;">117,939 × 10</td>
 </tr>
 <tr>
 <td>serialization</td>
-<td>exception</td>
+<td>unicode</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">0.41</td>
-<td style="text-align: right;">0.0093</td>
-<td style="text-align: right;">0.417 ± 0.066</td>
-<td style="text-align: right;">186,290 × 14</td>
+<td style="text-align: right;">0.918</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.931 ± 0.093</td>
+<td style="text-align: right;">112,931 × 10</td>
 </tr>
 <tr>
 <td>serialization</td>
-<td>exception</td>
+<td>unicode</td>
 <td>json (PyPy)</td>
-<td style="text-align: right;">0.969</td>
-<td style="text-align: right;">0.02</td>
-<td style="text-align: right;">0.991 ± 0.15</td>
-<td style="text-align: right;">109,602 × 10</td>
+<td style="text-align: right;">1.72</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">1.76 ± 0.27</td>
+<td style="text-align: right;">65,859 × 10</td>
 </tr>
 <tr>
-<td>formatting</td>
-<td>simple</td>
+<td>serialization</td>
+<td>rich</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">5.25</td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">5.35 ± 0.68</td>
-<td style="text-align: right;">100,960 × 2</td>
+<td style="text-align: right;">17.8</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">18.2 ± 1.9</td>
+<td style="text-align: right;">62,213 × 1</td>
 </tr>
 <tr>
-<td>formatting</td>
-<td>simple</td>
+<td>serialization</td>
+<td>rich</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">3.09</td>
-<td style="text-align: right;">0.075</td>
-<td style="text-align: right;">3.15 ± 0.46</td>
-<td style="text-align: right;">170,970 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>simple</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">2.82</td>
-<td style="text-align: right;">0.065</td>
-<td style="text-align: right;">2.86 ± 0.41</td>
-<td style="text-align: right;">185,598 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>simple</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">2.55</td>
-<td style="text-align: right;">0.038</td>
-<td style="text-align: right;">2.64 ± 0.82</td>
-<td style="text-align: right;">40,606 × 10</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>structured</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">7.54</td>
-<td style="text-align: right;">0.16</td>
-<td style="text-align: right;">7.67 ± 1</td>
-<td style="text-align: right;">140,430 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>structured</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">4.49</td>
-<td style="text-align: right;">0.086</td>
-<td style="text-align: right;">4.56 ± 0.55</td>
-<td style="text-align: right;">115,701 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>structured</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">4.2</td>
-<td style="text-align: right;">0.099</td>
-<td style="text-align: right;">4.25 ± 0.49</td>
-<td style="text-align: right;">122,820 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>structured</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">4.38</td>
-<td style="text-align: right;">0.07</td>
-<td style="text-align: right;">4.5 ± 2.3</td>
-<td style="text-align: right;">121,922 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>nested</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">99.6</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">101 ± 4.4</td>
-<td style="text-align: right;">10,048 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>nested</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">24.9</td>
-<td style="text-align: right;">0.28</td>
-<td style="text-align: right;">25.3 ± 1.8</td>
-<td style="text-align: right;">41,518 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>nested</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">17.3</td>
+<td style="text-align: right;">3.94</td>
 <td style="text-align: right;">0.22</td>
-<td style="text-align: right;">17.5 ± 1.5</td>
-<td style="text-align: right;">59,720 × 1</td>
+<td style="text-align: right;">4 ± 0.49</td>
+<td style="text-align: right;">142,026 × 2</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">2.35</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">2.39 ± 0.25</td>
+<td style="text-align: right;">47,552 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">8.62</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">8.99 ± 12</td>
+<td style="text-align: right;">132,328 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">2.45</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">2.48 ± 0.22</td>
+<td style="text-align: right;">48,251 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">0.313</td>
+<td style="text-align: right;">0.017</td>
+<td style="text-align: right;">0.32 ± 0.044</td>
+<td style="text-align: right;">196,117 × 17</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">0.259</td>
+<td style="text-align: right;">0.0068</td>
+<td style="text-align: right;">0.263 ± 0.034</td>
+<td style="text-align: right;">192,123 × 21</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">0.766</td>
+<td style="text-align: right;">0.047</td>
+<td style="text-align: right;">0.792 ± 0.21</td>
+<td style="text-align: right;">146,650 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">3.74</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">3.81 ± 0.51</td>
+<td style="text-align: right;">158,958 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">1.86</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">1.88 ± 0.16</td>
+<td style="text-align: right;">60,209 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">1.62</td>
+<td style="text-align: right;">0.082</td>
+<td style="text-align: right;">1.64 ± 0.15</td>
+<td style="text-align: right;">69,455 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">2.08</td>
+<td style="text-align: right;">0.077</td>
+<td style="text-align: right;">2.15 ± 1.1</td>
+<td style="text-align: right;">51,862 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">5.76</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">5.84 ± 0.64</td>
+<td style="text-align: right;">104,987 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">3.05 ± 0.43</td>
+<td style="text-align: right;">196,541 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">2.75</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">2.78 ± 0.2</td>
+<td style="text-align: right;">42,143 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">3.32</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">3.42 ± 3.1</td>
+<td style="text-align: right;">166,224 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">69.7</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">70.7 ± 3.2</td>
+<td style="text-align: right;">14,888 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">15.4</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">15.7 ± 1.3</td>
+<td style="text-align: right;">69,171 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">10.9</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">11.1 ± 1.1</td>
+<td style="text-align: right;">102,020 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>nested</td>
 <td>json (PyPy)</td>
 <td style="text-align: right;">60</td>
-<td style="text-align: right;">1.8</td>
-<td style="text-align: right;">64.1 ± 1e+02</td>
-<td style="text-align: right;">17,314 × 1</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">61.6 ± 12</td>
+<td style="text-align: right;">19,231 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>unicode</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">7.03</td>
-<td style="text-align: right;">0.13</td>
-<td style="text-align: right;">7.16 ± 1.1</td>
-<td style="text-align: right;">149,254 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>unicode</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">4.17</td>
-<td style="text-align: right;">0.07</td>
-<td style="text-align: right;">4.24 ± 0.54</td>
-<td style="text-align: right;">125,597 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>unicode</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">4.05</td>
-<td style="text-align: right;">0.13</td>
-<td style="text-align: right;">4.09 ± 0.52</td>
-<td style="text-align: right;">129,333 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>unicode</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">4.21</td>
-<td style="text-align: right;">0.07</td>
-<td style="text-align: right;">4.45 ± 20</td>
-<td style="text-align: right;">122,971 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>rich</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">26.6</td>
+<td style="text-align: right;">4.99</td>
 <td style="text-align: right;">0.32</td>
-<td style="text-align: right;">27 ± 2</td>
-<td style="text-align: right;">39,034 × 1</td>
+<td style="text-align: right;">5.09 ± 0.61</td>
+<td style="text-align: right;">116,551 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">2.61</td>
+<td style="text-align: right;">0.098</td>
+<td style="text-align: right;">2.65 ± 0.18</td>
+<td style="text-align: right;">42,445 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">2.62</td>
+<td style="text-align: right;">0.097</td>
+<td style="text-align: right;">2.65 ± 0.18</td>
+<td style="text-align: right;">43,678 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">3.51</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">3.63 ± 3</td>
+<td style="text-align: right;">159,949 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>rich</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">21.5</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">21.9 ± 2</td>
+<td style="text-align: right;">54,116 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>rich</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">9.06</td>
-<td style="text-align: right;">0.14</td>
-<td style="text-align: right;">9.19 ± 1.1</td>
-<td style="text-align: right;">114,640 × 1</td>
+<td style="text-align: right;">6.7</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">6.83 ± 0.9</td>
+<td style="text-align: right;">165,563 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>rich</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">7.19</td>
-<td style="text-align: right;">0.13</td>
-<td style="text-align: right;">7.31 ± 0.96</td>
-<td style="text-align: right;">144,928 × 1</td>
+<td style="text-align: right;">5.15</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">5.24 ± 0.6</td>
+<td style="text-align: right;">109,818 × 2</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>rich</td>
 <td>json (PyPy)</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">0.28</td>
-<td style="text-align: right;">16.5 ± 3.3</td>
-<td style="text-align: right;">66,038 × 1</td>
+<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">12.9 ± 7.5</td>
+<td style="text-align: right;">87,101 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">26</td>
-<td style="text-align: right;">0.36</td>
-<td style="text-align: right;">26.5 ± 2.3</td>
-<td style="text-align: right;">39,608 × 1</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">24.4 ± 2.1</td>
+<td style="text-align: right;">47,941 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">23.5</td>
-<td style="text-align: right;">0.31</td>
-<td style="text-align: right;">23.9 ± 1.9</td>
-<td style="text-align: right;">44,201 × 1</td>
+<td style="text-align: right;">20.6</td>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">20.9 ± 1.9</td>
+<td style="text-align: right;">56,313 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">23.2</td>
-<td style="text-align: right;">0.3</td>
-<td style="text-align: right;">23.6 ± 2.1</td>
-<td style="text-align: right;">44,457 × 1</td>
+<td style="text-align: right;">20.1</td>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">20.5 ± 2</td>
+<td style="text-align: right;">58,511 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td>json (PyPy)</td>
-<td style="text-align: right;">9.77</td>
-<td style="text-align: right;">0.17</td>
-<td style="text-align: right;">10.7 ± 47</td>
-<td style="text-align: right;">106,338 × 1</td>
+<td style="text-align: right;">6.86</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">7.46 ± 28</td>
+<td style="text-align: right;">166,890 × 1</td>
 </tr>
 </tbody>
 </table>
@@ -2255,108 +2255,108 @@ the cause of the pauses.</p>
 <td>serialization</td>
 <td>simple</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">6.7×</td>
-<td style="text-align: right;">12×</td>
-<td style="text-align: right;">6.8×</td>
+<td style="text-align: right;">7.7×</td>
+<td style="text-align: right;">14×</td>
+<td style="text-align: right;">5.5×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>structured</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">5.9×</td>
-<td style="text-align: right;">7.3×</td>
-<td style="text-align: right;">3.7×</td>
+<td style="text-align: right;">7.6×</td>
+<td style="text-align: right;">10×</td>
+<td style="text-align: right;">4.1×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>nested</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">4.5×</td>
-<td style="text-align: right;">6.7×</td>
-<td style="text-align: right;">1.7×</td>
+<td style="text-align: right;">5.2×</td>
+<td style="text-align: right;">7.7×</td>
+<td style="text-align: right;">1.2×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>unicode</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">3.3×</td>
-<td style="text-align: right;">3.5×</td>
-<td style="text-align: right;">2.3×</td>
+<td style="text-align: right;">3.4×</td>
+<td style="text-align: right;">3.2×</td>
+<td style="text-align: right;">1.7×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>rich</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">4.3×</td>
-<td style="text-align: right;">6.5×</td>
-<td style="text-align: right;">2×</td>
+<td style="text-align: right;">4.5×</td>
+<td style="text-align: right;">7.6×</td>
+<td style="text-align: right;">2.1×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>exception</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">6.8×</td>
-<td style="text-align: right;">8×</td>
-<td style="text-align: right;">3.4×</td>
+<td style="text-align: right;">7.8×</td>
+<td style="text-align: right;">9.5×</td>
+<td style="text-align: right;">3.2×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>simple</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.7×</td>
-<td style="text-align: right;">1.9×</td>
-<td style="text-align: right;">2.1×</td>
+<td style="text-align: right;">2×</td>
+<td style="text-align: right;">2.3×</td>
+<td style="text-align: right;">1.8×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>structured</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.7×</td>
-<td style="text-align: right;">1.8×</td>
+<td style="text-align: right;">1.9×</td>
+<td style="text-align: right;">2.1×</td>
 <td style="text-align: right;">1.7×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>nested</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">4×</td>
-<td style="text-align: right;">5.8×</td>
-<td style="text-align: right;">1.7×</td>
+<td style="text-align: right;">4.5×</td>
+<td style="text-align: right;">6.4×</td>
+<td style="text-align: right;">1.2×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>unicode</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.7×</td>
-<td style="text-align: right;">1.7×</td>
-<td style="text-align: right;">1.7×</td>
+<td style="text-align: right;">1.9×</td>
+<td style="text-align: right;">1.9×</td>
+<td style="text-align: right;">1.4×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>rich</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">2.9×</td>
-<td style="text-align: right;">3.7×</td>
+<td style="text-align: right;">3.2×</td>
+<td style="text-align: right;">4.2×</td>
 <td style="text-align: right;">1.7×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.1×</td>
-<td style="text-align: right;">1.1×</td>
-<td style="text-align: right;">2.7×</td>
+<td style="text-align: right;">1.2×</td>
+<td style="text-align: right;">1.2×</td>
+<td style="text-align: right;">3.5×</td>
 </tr>
 </tbody>
 </table>
 </details>
 <h3 id="python-311">Python 3.11<a class="headerlink" href="#python-311" title="Permanent link">🔗</a></h3>
-<p><strong>CPython 3.11.18</strong>. Measured: 2026-10-28T02:18:00.061021+00:00. Revision: <code>3a26fc4e64acfc167d24623c96ccd72802f834d0</code>.</p>
-<p>Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor.</p>
-<p>Dependencies: <code>msgspec==0.22.0</code>, <code>orjson==3.13.0</code>, <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.0</code>, <code>python-json-logger==4.3.0.dev1</code>.</p>
-<p><strong>PyPy 3.11.17</strong>. Measured: 2026-10-28T02:25:31.091341+00:00. Revision: <code>3a26fc4e64acfc167d24623c96ccd72802f834d0</code>.</p>
-<p>Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor. PyPy release: 8.0.1.</p>
-<p>Dependencies: <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.0</code>, <code>python-json-logger==4.3.0.dev1</code>.</p>
+<p><strong>CPython 3.11.18</strong>. Measured: 2026-12-01T07:38:35.336014+00:00. Revision: <code>121649794d18b083f3f800cfbdc572b04d85fff4</code>.</p>
+<p>Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C.</p>
+<p>Dependencies: <code>msgspec==0.23.0</code>, <code>orjson==3.13.0</code>, <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.1</code>, <code>python-json-logger==4.3.0.dev4</code>.</p>
+<p><strong>PyPy 3.11.17</strong>. Measured: 2026-12-01T07:45:21.407527+00:00. Revision: <code>121649794d18b083f3f800cfbdc572b04d85fff4</code>.</p>
+<p>Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C. PyPy release: 8.0.1.</p>
+<p>Dependencies: <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.1</code>, <code>python-json-logger==4.3.0.dev4</code>.</p>
 <h4 id="times-and-variation_1">Times and variation<a class="headerlink" href="#times-and-variation_1" title="Permanent link">🔗</a></h4>
 <p><img alt="Median operation times for Python 3.11" src="../assets/benchmarking/python-3.11-times.svg" /></p>
 <details class="note">
@@ -2378,433 +2378,433 @@ the cause of the pauses.</p>
 <td>serialization</td>
 <td>simple</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">2.12</td>
-<td style="text-align: right;">0.04</td>
-<td style="text-align: right;">2.18 ± 0.29</td>
-<td style="text-align: right;">48,755 × 10</td>
+<td style="text-align: right;">1.41</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">1.46 ± 0.22</td>
+<td style="text-align: right;">79,165 × 10</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>simple</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">0.276</td>
-<td style="text-align: right;">0.0085</td>
-<td style="text-align: right;">0.287 ± 0.098</td>
-<td style="text-align: right;">191,278 × 20</td>
+<td style="text-align: right;">0.182</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.186 ± 0.015</td>
+<td style="text-align: right;">56,732 × 100</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>simple</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">0.165</td>
-<td style="text-align: right;">0.002</td>
-<td style="text-align: right;">0.169 ± 0.021</td>
-<td style="text-align: right;">62,132 × 100</td>
+<td style="text-align: right;">0.102</td>
+<td style="text-align: right;">0.0021</td>
+<td style="text-align: right;">0.104 ± 0.01</td>
+<td style="text-align: right;">101,062 × 100</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>simple</td>
 <td>json (PyPy)</td>
-<td style="text-align: right;">0.486</td>
-<td style="text-align: right;">0.013</td>
-<td style="text-align: right;">0.5 ± 0.31</td>
-<td style="text-align: right;">182,183 × 12</td>
+<td style="text-align: right;">0.363</td>
+<td style="text-align: right;">0.026</td>
+<td style="text-align: right;">0.378 ± 0.18</td>
+<td style="text-align: right;">195,313 × 16</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>structured</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">3.25</td>
-<td style="text-align: right;">0.07</td>
-<td style="text-align: right;">3.34 ± 0.75</td>
-<td style="text-align: right;">165,317 × 2</td>
+<td style="text-align: right;">2.15</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">2.19 ± 0.21</td>
+<td style="text-align: right;">51,335 × 10</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>structured</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">0.477</td>
-<td style="text-align: right;">0.012</td>
-<td style="text-align: right;">0.486 ± 0.076</td>
-<td style="text-align: right;">182,516 × 12</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">0.023</td>
+<td style="text-align: right;">0.308 ± 0.044</td>
+<td style="text-align: right;">197,942 × 18</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>structured</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">0.401</td>
-<td style="text-align: right;">0.0086</td>
-<td style="text-align: right;">0.407 ± 0.058</td>
-<td style="text-align: right;">186,986 × 14</td>
+<td style="text-align: right;">0.233</td>
+<td style="text-align: right;">0.011</td>
+<td style="text-align: right;">0.238 ± 0.018</td>
+<td style="text-align: right;">44,975 × 100</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>structured</td>
 <td>json (PyPy)</td>
-<td style="text-align: right;">1.39</td>
-<td style="text-align: right;">0.025</td>
-<td style="text-align: right;">1.42 ± 0.17</td>
-<td style="text-align: right;">75,132 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">104</td>
-<td style="text-align: right;">1.2</td>
-<td style="text-align: right;">106 ± 4.9</td>
-<td style="text-align: right;">9,796 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">21.1</td>
-<td style="text-align: right;">0.18</td>
-<td style="text-align: right;">21.4 ± 1.6</td>
-<td style="text-align: right;">48,305 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">14.4</td>
-<td style="text-align: right;">0.2</td>
-<td style="text-align: right;">14.5 ± 1.3</td>
-<td style="text-align: right;">72,569 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">112</td>
-<td style="text-align: right;">1.7</td>
-<td style="text-align: right;">117 ± 1.4e+02</td>
-<td style="text-align: right;">9,107 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">3.94</td>
+<td style="text-align: right;">0.912</td>
 <td style="text-align: right;">0.06</td>
-<td style="text-align: right;">4.01 ± 0.57</td>
-<td style="text-align: right;">131,909 × 2</td>
+<td style="text-align: right;">0.94 ± 0.2</td>
+<td style="text-align: right;">123,717 × 10</td>
 </tr>
 <tr>
 <td>serialization</td>
-<td>unicode</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">1.29</td>
-<td style="text-align: right;">0.017</td>
-<td style="text-align: right;">1.31 ± 0.13</td>
-<td style="text-align: right;">80,071 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">1.19</td>
-<td style="text-align: right;">0.01</td>
-<td style="text-align: right;">1.2 ± 0.12</td>
-<td style="text-align: right;">85,347 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">1.97</td>
-<td style="text-align: right;">0.031</td>
-<td style="text-align: right;">2.05 ± 0.48</td>
-<td style="text-align: right;">54,804 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">16.7</td>
-<td style="text-align: right;">0.23</td>
-<td style="text-align: right;">17 ± 1.5</td>
-<td style="text-align: right;">61,558 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">3.88</td>
-<td style="text-align: right;">0.07</td>
-<td style="text-align: right;">3.93 ± 0.48</td>
-<td style="text-align: right;">134,935 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">2.54</td>
-<td style="text-align: right;">0.033</td>
-<td style="text-align: right;">2.57 ± 0.19</td>
-<td style="text-align: right;">40,706 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">13.3</td>
-<td style="text-align: right;">0.26</td>
-<td style="text-align: right;">13.6 ± 1.9</td>
-<td style="text-align: right;">78,685 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">2.84</td>
-<td style="text-align: right;">0.055</td>
-<td style="text-align: right;">2.9 ± 0.49</td>
-<td style="text-align: right;">183,554 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">0.345</td>
-<td style="text-align: right;">0.006</td>
-<td style="text-align: right;">0.35 ± 0.052</td>
-<td style="text-align: right;">198,492 × 15</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">0.343</td>
-<td style="text-align: right;">0.0063</td>
-<td style="text-align: right;">0.348 ± 0.051</td>
-<td style="text-align: right;">188,751 × 16</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">1.07</td>
-<td style="text-align: right;">0.06</td>
-<td style="text-align: right;">1.09 ± 2.4</td>
-<td style="text-align: right;">102,512 × 10</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>simple</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">4.03</td>
-<td style="text-align: right;">0.09</td>
-<td style="text-align: right;">4.09 ± 0.54</td>
-<td style="text-align: right;">132,258 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>simple</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">2.14</td>
-<td style="text-align: right;">0.037</td>
-<td style="text-align: right;">2.17 ± 0.2</td>
-<td style="text-align: right;">51,099 × 10</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>simple</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">1.92</td>
-<td style="text-align: right;">0.038</td>
-<td style="text-align: right;">1.94 ± 0.16</td>
-<td style="text-align: right;">54,148 × 10</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>simple</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">0.07</td>
-<td style="text-align: right;">3.12 ± 10</td>
-<td style="text-align: right;">184,230 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>structured</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">6.08</td>
-<td style="text-align: right;">0.13</td>
-<td style="text-align: right;">6.18 ± 0.91</td>
-<td style="text-align: right;">173,041 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>structured</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">3.36</td>
-<td style="text-align: right;">0.08</td>
-<td style="text-align: right;">3.4 ± 0.45</td>
-<td style="text-align: right;">157,011 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>structured</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">3.23</td>
-<td style="text-align: right;">0.066</td>
-<td style="text-align: right;">3.28 ± 0.47</td>
-<td style="text-align: right;">163,693 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>structured</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">4.94</td>
-<td style="text-align: right;">0.25</td>
-<td style="text-align: right;">5.07 ± 13</td>
-<td style="text-align: right;">109,963 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
 <td>nested</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">106</td>
-<td style="text-align: right;">1.4</td>
-<td style="text-align: right;">109 ± 8.6</td>
-<td style="text-align: right;">9,697 × 1</td>
+<td style="text-align: right;">71.9</td>
+<td style="text-align: right;">2.3</td>
+<td style="text-align: right;">72.9 ± 4.5</td>
+<td style="text-align: right;">14,522 × 1</td>
 </tr>
 <tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>nested</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">24</td>
-<td style="text-align: right;">0.23</td>
-<td style="text-align: right;">24.4 ± 2</td>
-<td style="text-align: right;">42,561 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>nested</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">16.6</td>
-<td style="text-align: right;">0.22</td>
-<td style="text-align: right;">16.8 ± 1.3</td>
-<td style="text-align: right;">63,156 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>nested</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">115</td>
-<td style="text-align: right;">2.6</td>
-<td style="text-align: right;">121 ± 1.6e+02</td>
-<td style="text-align: right;">8,852 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>unicode</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">6.06</td>
-<td style="text-align: right;">0.12</td>
-<td style="text-align: right;">6.17 ± 1</td>
-<td style="text-align: right;">174,277 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>unicode</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">3.33</td>
-<td style="text-align: right;">0.07</td>
-<td style="text-align: right;">3.39 ± 0.51</td>
-<td style="text-align: right;">157,754 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>unicode</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">3.26</td>
-<td style="text-align: right;">0.06</td>
-<td style="text-align: right;">3.31 ± 0.44</td>
-<td style="text-align: right;">160,257 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>unicode</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">4.43</td>
-<td style="text-align: right;">0.091</td>
-<td style="text-align: right;">4.53 ± 0.67</td>
-<td style="text-align: right;">118,864 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>rich</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">19.8</td>
-<td style="text-align: right;">0.27</td>
-<td style="text-align: right;">20.1 ± 1.7</td>
-<td style="text-align: right;">53,110 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>rich</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">6.57</td>
-<td style="text-align: right;">0.13</td>
-<td style="text-align: right;">6.66 ± 0.87</td>
-<td style="text-align: right;">160,540 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>rich</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">5.24</td>
-<td style="text-align: right;">0.095</td>
-<td style="text-align: right;">5.31 ± 0.57</td>
-<td style="text-align: right;">99,553 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>rich</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">17.9</td>
-<td style="text-align: right;">0.31</td>
-<td style="text-align: right;">18.4 ± 2.5</td>
-<td style="text-align: right;">58,391 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>exception</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">31.7</td>
-<td style="text-align: right;">0.44</td>
-<td style="text-align: right;">32.3 ± 2.6</td>
-<td style="text-align: right;">32,409 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>exception</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">28.7</td>
-<td style="text-align: right;">0.42</td>
-<td style="text-align: right;">29.3 ± 2.8</td>
-<td style="text-align: right;">35,813 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>exception</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">28.5</td>
+<td style="text-align: right;">13</td>
 <td style="text-align: right;">0.41</td>
-<td style="text-align: right;">28.9 ± 2.3</td>
-<td style="text-align: right;">36,192 × 1</td>
+<td style="text-align: right;">13.2 ± 1.2</td>
+<td style="text-align: right;">81,847 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>nested</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">8.89</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">9 ± 1</td>
+<td style="text-align: right;">124,782 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>nested</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">82.9</td>
+<td style="text-align: right;">2.7</td>
+<td style="text-align: right;">84.9 ± 20</td>
+<td style="text-align: right;">12,479 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>unicode</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">2.66</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">2.7 ± 0.21</td>
+<td style="text-align: right;">40,833 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>unicode</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: right;">0.012</td>
+<td style="text-align: right;">0.836 ± 0.092</td>
+<td style="text-align: right;">124,596 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>unicode</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">0.871</td>
+<td style="text-align: right;">0.0073</td>
+<td style="text-align: right;">0.883 ± 0.09</td>
+<td style="text-align: right;">116,564 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>unicode</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">1.53</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">1.79 ± 0.45</td>
+<td style="text-align: right;">77,233 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">14.1</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">14.4 ± 1.5</td>
+<td style="text-align: right;">83,119 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">2.71</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">2.74 ± 0.21</td>
+<td style="text-align: right;">40,740 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">1.69</td>
+<td style="text-align: right;">0.083</td>
+<td style="text-align: right;">1.71 ± 0.15</td>
+<td style="text-align: right;">65,211 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">10.5</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">10.8 ± 4.6</td>
+<td style="text-align: right;">107,666 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">1.92</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">1.96 ± 0.19</td>
+<td style="text-align: right;">55,835 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">0.254</td>
+<td style="text-align: right;">0.012</td>
+<td style="text-align: right;">0.26 ± 0.019</td>
+<td style="text-align: right;">40,606 × 100</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">0.219</td>
+<td style="text-align: right;">0.0028</td>
+<td style="text-align: right;">0.223 ± 0.016</td>
+<td style="text-align: right;">48,068 × 100</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.061</td>
+<td style="text-align: right;">0.827 ± 0.19</td>
+<td style="text-align: right;">141,243 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">2.92</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">2.95 ± 0.23</td>
+<td style="text-align: right;">40,904 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">1.36</td>
+<td style="text-align: right;">0.082</td>
+<td style="text-align: right;">1.38 ± 0.15</td>
+<td style="text-align: right;">87,238 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">0.062</td>
+<td style="text-align: right;">1.22 ± 0.13</td>
+<td style="text-align: right;">93,076 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">2.05</td>
+<td style="text-align: right;">0.082</td>
+<td style="text-align: right;">2.11 ± 1.4</td>
+<td style="text-align: right;">53,209 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">4.68</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">4.75 ± 0.61</td>
+<td style="text-align: right;">129,585 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">2.1</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">2.13 ± 0.18</td>
+<td style="text-align: right;">53,271 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">1.96</td>
+<td style="text-align: right;">0.077</td>
+<td style="text-align: right;">1.99 ± 0.17</td>
+<td style="text-align: right;">55,021 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">3.4</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">3.51 ± 3.9</td>
+<td style="text-align: right;">161,213 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">73.5</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">74.5 ± 3.3</td>
+<td style="text-align: right;">14,315 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">14.9</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">15.2 ± 1.3</td>
+<td style="text-align: right;">72,010 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">10.6</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">10.8 ± 1.1</td>
+<td style="text-align: right;">104,822 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">86.4</td>
+<td style="text-align: right;">3.4</td>
+<td style="text-align: right;">88.1 ± 21</td>
+<td style="text-align: right;">12,143 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">4.47</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">4.56 ± 0.63</td>
+<td style="text-align: right;">132,503 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">2.16</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">2.19 ± 0.19</td>
+<td style="text-align: right;">52,657 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">2.1</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">2.13 ± 0.18</td>
+<td style="text-align: right;">51,760 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">3.45</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">3.7 ± 2.7</td>
+<td style="text-align: right;">169,722 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>rich</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">16.6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">16.9 ± 1.8</td>
+<td style="text-align: right;">70,642 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>rich</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">5.07</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">5.16 ± 0.64</td>
+<td style="text-align: right;">117,110 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>rich</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">4.02</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">4.09 ± 0.55</td>
+<td style="text-align: right;">154,107 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>rich</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">13.9</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">14.4 ± 4.3</td>
+<td style="text-align: right;">78,413 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>exception</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">31.3</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">31.9 ± 2.5</td>
+<td style="text-align: right;">36,299 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>exception</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">28.5 ± 2.4</td>
+<td style="text-align: right;">41,441 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>exception</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">27.8</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">28.2 ± 2.4</td>
+<td style="text-align: right;">41,302 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td>json (PyPy)</td>
-<td style="text-align: right;">20.9</td>
-<td style="text-align: right;">0.4</td>
-<td style="text-align: right;">22.8 ± 63</td>
-<td style="text-align: right;">49,213 × 1</td>
+<td style="text-align: right;">14.3</td>
+<td style="text-align: right;">0.56</td>
+<td style="text-align: right;">15.4 ± 36</td>
+<td style="text-align: right;">76,395 × 1</td>
 </tr>
 </tbody>
 </table>
@@ -2831,88 +2831,88 @@ the cause of the pauses.</p>
 <td>simple</td>
 <td style="text-align: right;">1×</td>
 <td style="text-align: right;">7.7×</td>
-<td style="text-align: right;">13×</td>
-<td style="text-align: right;">4.3×</td>
+<td style="text-align: right;">14×</td>
+<td style="text-align: right;">3.9×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>structured</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">6.8×</td>
-<td style="text-align: right;">8.1×</td>
-<td style="text-align: right;">2.3×</td>
+<td style="text-align: right;">7.2×</td>
+<td style="text-align: right;">9.2×</td>
+<td style="text-align: right;">2.4×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>nested</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">4.9×</td>
-<td style="text-align: right;">7.3×</td>
-<td style="text-align: right;">0.93×</td>
+<td style="text-align: right;">5.5×</td>
+<td style="text-align: right;">8.1×</td>
+<td style="text-align: right;">0.87×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>unicode</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">3×</td>
-<td style="text-align: right;">3.3×</td>
-<td style="text-align: right;">2×</td>
+<td style="text-align: right;">3.2×</td>
+<td style="text-align: right;">3.1×</td>
+<td style="text-align: right;">1.7×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>rich</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">4.3×</td>
-<td style="text-align: right;">6.6×</td>
-<td style="text-align: right;">1.3×</td>
+<td style="text-align: right;">5.2×</td>
+<td style="text-align: right;">8.4×</td>
+<td style="text-align: right;">1.4×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>exception</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">8.2×</td>
-<td style="text-align: right;">8.3×</td>
-<td style="text-align: right;">2.6×</td>
+<td style="text-align: right;">7.6×</td>
+<td style="text-align: right;">8.8×</td>
+<td style="text-align: right;">2.4×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>simple</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.9×</td>
-<td style="text-align: right;">2.1×</td>
-<td style="text-align: right;">1.3×</td>
+<td style="text-align: right;">2.2×</td>
+<td style="text-align: right;">2.4×</td>
+<td style="text-align: right;">1.4×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>structured</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.8×</td>
-<td style="text-align: right;">1.9×</td>
-<td style="text-align: right;">1.2×</td>
+<td style="text-align: right;">2.2×</td>
+<td style="text-align: right;">2.4×</td>
+<td style="text-align: right;">1.4×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>nested</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">4.4×</td>
-<td style="text-align: right;">6.4×</td>
-<td style="text-align: right;">0.93×</td>
+<td style="text-align: right;">4.9×</td>
+<td style="text-align: right;">6.9×</td>
+<td style="text-align: right;">0.85×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>unicode</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.8×</td>
-<td style="text-align: right;">1.9×</td>
-<td style="text-align: right;">1.4×</td>
+<td style="text-align: right;">2.1×</td>
+<td style="text-align: right;">2.1×</td>
+<td style="text-align: right;">1.3×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>rich</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">3×</td>
-<td style="text-align: right;">3.8×</td>
-<td style="text-align: right;">1.1×</td>
+<td style="text-align: right;">3.3×</td>
+<td style="text-align: right;">4.1×</td>
+<td style="text-align: right;">1.2×</td>
 </tr>
 <tr>
 <td>formatting</td>
@@ -2920,18 +2920,18 @@ the cause of the pauses.</p>
 <td style="text-align: right;">1×</td>
 <td style="text-align: right;">1.1×</td>
 <td style="text-align: right;">1.1×</td>
-<td style="text-align: right;">1.5×</td>
+<td style="text-align: right;">2.2×</td>
 </tr>
 </tbody>
 </table>
 </details>
 <h3 id="python-312">Python 3.12<a class="headerlink" href="#python-312" title="Permanent link">🔗</a></h3>
-<p><strong>CPython 3.12.3</strong>. Measured: 2026-10-28T02:19:33.887630+00:00. Revision: <code>3a26fc4e64acfc167d24623c96ccd72802f834d0</code>.</p>
-<p>Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor.</p>
-<p>Dependencies: <code>msgspec==0.22.0</code>, <code>orjson==3.13.0</code>, <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.0</code>, <code>python-json-logger==4.3.0.dev1</code>.</p>
-<p><strong>PyPy 3.12.15</strong>. Measured: 2026-10-28T02:26:07.723934+00:00. Revision: <code>3a26fc4e64acfc167d24623c96ccd72802f834d0</code>.</p>
-<p>Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor. PyPy release: 8.0.1.</p>
-<p>Dependencies: <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.0</code>, <code>python-json-logger==4.3.0.dev1</code>.</p>
+<p><strong>CPython 3.12.16</strong>. Measured: 2026-12-01T07:39:59.256726+00:00. Revision: <code>121649794d18b083f3f800cfbdc572b04d85fff4</code>.</p>
+<p>Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C.</p>
+<p>Dependencies: <code>msgspec==0.23.0</code>, <code>orjson==3.13.0</code>, <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.1</code>, <code>python-json-logger==4.3.0.dev4</code>.</p>
+<p><strong>PyPy 3.12.15</strong>. Measured: 2026-12-01T07:45:56.632679+00:00. Revision: <code>121649794d18b083f3f800cfbdc572b04d85fff4</code>.</p>
+<p>Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C. PyPy release: 8.0.1.</p>
+<p>Dependencies: <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.1</code>, <code>python-json-logger==4.3.0.dev4</code>.</p>
 <h4 id="times-and-variation_2">Times and variation<a class="headerlink" href="#times-and-variation_2" title="Permanent link">🔗</a></h4>
 <p><img alt="Median operation times for Python 3.12" src="../assets/benchmarking/python-3.12-times.svg" /></p>
 <details class="note">
@@ -2953,433 +2953,433 @@ the cause of the pauses.</p>
 <td>serialization</td>
 <td>simple</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">2.25</td>
-<td style="text-align: right;">0.024</td>
-<td style="text-align: right;">2.28 ± 0.19</td>
-<td style="text-align: right;">45,282 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>simple</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">0.283</td>
-<td style="text-align: right;">0.012</td>
-<td style="text-align: right;">0.292 ± 0.062</td>
-<td style="text-align: right;">198,099 × 17</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>simple</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">0.191</td>
-<td style="text-align: right;">0.0026</td>
-<td style="text-align: right;">0.194 ± 0.017</td>
-<td style="text-align: right;">54,031 × 100</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>simple</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">0.513</td>
-<td style="text-align: right;">0.015</td>
-<td style="text-align: right;">0.533 ± 2.1</td>
-<td style="text-align: right;">189,108 × 11</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>structured</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">3.18</td>
-<td style="text-align: right;">0.044</td>
-<td style="text-align: right;">3.25 ± 1.1</td>
-<td style="text-align: right;">162,629 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>structured</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">0.521</td>
-<td style="text-align: right;">0.011</td>
-<td style="text-align: right;">0.528 ± 0.096</td>
-<td style="text-align: right;">199,323 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>structured</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">0.427</td>
-<td style="text-align: right;">0.0099</td>
-<td style="text-align: right;">0.433 ± 0.075</td>
-<td style="text-align: right;">189,108 × 13</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>structured</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">1.39</td>
-<td style="text-align: right;">0.024</td>
-<td style="text-align: right;">1.41 ± 0.16</td>
-<td style="text-align: right;">74,683 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">81.7</td>
-<td style="text-align: right;">0.69</td>
-<td style="text-align: right;">82.8 ± 4.4</td>
-<td style="text-align: right;">12,510 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">22.7</td>
-<td style="text-align: right;">0.17</td>
-<td style="text-align: right;">23 ± 1.9</td>
-<td style="text-align: right;">44,755 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">14.6</td>
-<td style="text-align: right;">0.17</td>
-<td style="text-align: right;">14.8 ± 1.6</td>
-<td style="text-align: right;">70,867 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: right;">2.2</td>
-<td style="text-align: right;">123 ± 12</td>
-<td style="text-align: right;">8,688 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">3.89</td>
-<td style="text-align: right;">0.045</td>
-<td style="text-align: right;">3.95 ± 0.55</td>
-<td style="text-align: right;">132,767 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">1.24</td>
-<td style="text-align: right;">0.016</td>
-<td style="text-align: right;">1.26 ± 0.17</td>
-<td style="text-align: right;">81,847 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">1.13</td>
-<td style="text-align: right;">0.012</td>
-<td style="text-align: right;">1.15 ± 0.14</td>
-<td style="text-align: right;">89,630 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">2.01</td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">2.02 ± 0.21</td>
-<td style="text-align: right;">53,511 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">15.3</td>
-<td style="text-align: right;">0.2</td>
-<td style="text-align: right;">15.5 ± 1.9</td>
-<td style="text-align: right;">67,834 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">3.45</td>
-<td style="text-align: right;">0.054</td>
-<td style="text-align: right;">3.5 ± 0.52</td>
-<td style="text-align: right;">149,701 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">2.15</td>
-<td style="text-align: right;">0.027</td>
-<td style="text-align: right;">2.18 ± 0.21</td>
-<td style="text-align: right;">47,706 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">13.1</td>
-<td style="text-align: right;">0.23</td>
-<td style="text-align: right;">13.6 ± 33</td>
-<td style="text-align: right;">80,007 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">2.83</td>
-<td style="text-align: right;">0.039</td>
-<td style="text-align: right;">2.88 ± 0.44</td>
-<td style="text-align: right;">181,885 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">0.41</td>
-<td style="text-align: right;">0.0085</td>
-<td style="text-align: right;">0.416 ± 0.065</td>
-<td style="text-align: right;">195,008 × 13</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">0.361</td>
-<td style="text-align: right;">0.006</td>
-<td style="text-align: right;">0.366 ± 0.053</td>
-<td style="text-align: right;">190,187 × 15</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>json (PyPy)</td>
 <td style="text-align: right;">1.17</td>
-<td style="text-align: right;">0.016</td>
-<td style="text-align: right;">1.19 ± 0.16</td>
-<td style="text-align: right;">87,658 × 10</td>
+<td style="text-align: right;">0.034</td>
+<td style="text-align: right;">1.18 ± 0.11</td>
+<td style="text-align: right;">89,526 × 10</td>
 </tr>
 <tr>
-<td>formatting</td>
-<td>simple</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">4.23</td>
-<td style="text-align: right;">0.07</td>
-<td style="text-align: right;">4.29 ± 0.53</td>
-<td style="text-align: right;">120,584 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>simple</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">2.22</td>
-<td style="text-align: right;">0.027</td>
-<td style="text-align: right;">2.25 ± 0.18</td>
-<td style="text-align: right;">46,551 × 10</td>
+<td style="text-align: right;">0.176</td>
+<td style="text-align: right;">0.0053</td>
+<td style="text-align: right;">0.179 ± 0.015</td>
+<td style="text-align: right;">58,347 × 100</td>
 </tr>
 <tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>simple</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">1.99</td>
-<td style="text-align: right;">0.026</td>
-<td style="text-align: right;">2.05 ± 0.45</td>
-<td style="text-align: right;">51,285 × 10</td>
+<td style="text-align: right;">0.111</td>
+<td style="text-align: right;">0.0019</td>
+<td style="text-align: right;">0.112 ± 0.012</td>
+<td style="text-align: right;">92,022 × 100</td>
 </tr>
 <tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>simple</td>
 <td>json (PyPy)</td>
-<td style="text-align: right;">3.14</td>
-<td style="text-align: right;">0.05</td>
-<td style="text-align: right;">3.3 ± 19</td>
-<td style="text-align: right;">166,141 × 2</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;">0.031</td>
+<td style="text-align: right;">0.404 ± 0.2</td>
+<td style="text-align: right;">196,079 × 15</td>
 </tr>
 <tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>structured</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">6.36</td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">6.49 ± 1.2</td>
-<td style="text-align: right;">161,839 × 1</td>
+<td style="text-align: right;">1.73</td>
+<td style="text-align: right;">0.058</td>
+<td style="text-align: right;">1.78 ± 0.22</td>
+<td style="text-align: right;">61,069 × 10</td>
 </tr>
 <tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>structured</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">3.59</td>
-<td style="text-align: right;">0.066</td>
-<td style="text-align: right;">3.63 ± 0.45</td>
-<td style="text-align: right;">146,413 × 2</td>
+<td style="text-align: right;">0.291</td>
+<td style="text-align: right;">0.021</td>
+<td style="text-align: right;">0.301 ± 0.043</td>
+<td style="text-align: right;">198,926 × 18</td>
 </tr>
 <tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>structured</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">3.41</td>
-<td style="text-align: right;">0.061</td>
-<td style="text-align: right;">3.46 ± 0.44</td>
-<td style="text-align: right;">153,870 × 2</td>
+<td style="text-align: right;">0.249</td>
+<td style="text-align: right;">0.0055</td>
+<td style="text-align: right;">0.253 ± 0.016</td>
+<td style="text-align: right;">41,277 × 100</td>
 </tr>
 <tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>structured</td>
 <td>json (PyPy)</td>
-<td style="text-align: right;">5.2</td>
-<td style="text-align: right;">0.081</td>
-<td style="text-align: right;">5.43 ± 22</td>
-<td style="text-align: right;">198,138 × 1</td>
+<td style="text-align: right;">0.914</td>
+<td style="text-align: right;">0.055</td>
+<td style="text-align: right;">0.94 ± 0.16</td>
+<td style="text-align: right;">121,611 × 10</td>
 </tr>
 <tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>nested</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">83.2</td>
-<td style="text-align: right;">0.8</td>
-<td style="text-align: right;">84.1 ± 3.3</td>
-<td style="text-align: right;">12,369 × 1</td>
+<td style="text-align: right;">44.4</td>
+<td style="text-align: right;">0.84</td>
+<td style="text-align: right;">45.1 ± 3</td>
+<td style="text-align: right;">23,102 × 1</td>
 </tr>
 <tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>nested</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">24.5</td>
-<td style="text-align: right;">0.2</td>
-<td style="text-align: right;">24.8 ± 1.7</td>
-<td style="text-align: right;">41,467 × 1</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">13.1 ± 1.1</td>
+<td style="text-align: right;">80,698 × 1</td>
 </tr>
 <tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>nested</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">16.4</td>
-<td style="text-align: right;">0.18</td>
-<td style="text-align: right;">16.6 ± 1.3</td>
-<td style="text-align: right;">62,720 × 1</td>
+<td style="text-align: right;">9.33</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">9.44 ± 0.94</td>
+<td style="text-align: right;">120,773 × 1</td>
 </tr>
 <tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>nested</td>
 <td>json (PyPy)</td>
-<td style="text-align: right;">122</td>
-<td style="text-align: right;">2.9</td>
-<td style="text-align: right;">125 ± 37</td>
-<td style="text-align: right;">8,500 × 1</td>
+<td style="text-align: right;">82.7</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">84.4 ± 4.6</td>
+<td style="text-align: right;">12,544 × 1</td>
 </tr>
 <tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>unicode</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">5.87</td>
-<td style="text-align: right;">0.08</td>
-<td style="text-align: right;">5.95 ± 0.81</td>
-<td style="text-align: right;">173,974 × 1</td>
+<td style="text-align: right;">2.64</td>
+<td style="text-align: right;">0.069</td>
+<td style="text-align: right;">2.68 ± 0.19</td>
+<td style="text-align: right;">39,876 × 10</td>
 </tr>
 <tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>unicode</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">3.28</td>
-<td style="text-align: right;">0.06</td>
-<td style="text-align: right;">3.38 ± 1.3</td>
-<td style="text-align: right;">161,031 × 2</td>
+<td style="text-align: right;">0.877</td>
+<td style="text-align: right;">0.011</td>
+<td style="text-align: right;">0.893 ± 0.11</td>
+<td style="text-align: right;">115,996 × 10</td>
 </tr>
 <tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>unicode</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">3.25</td>
-<td style="text-align: right;">0.056</td>
-<td style="text-align: right;">3.29 ± 0.41</td>
-<td style="text-align: right;">159,745 × 2</td>
+<td style="text-align: right;">0.933</td>
+<td style="text-align: right;">0.0091</td>
+<td style="text-align: right;">0.948 ± 0.12</td>
+<td style="text-align: right;">109,135 × 10</td>
 </tr>
 <tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>unicode</td>
 <td>json (PyPy)</td>
-<td style="text-align: right;">4.71</td>
-<td style="text-align: right;">0.09</td>
-<td style="text-align: right;">4.88 ± 13</td>
-<td style="text-align: right;">111,434 × 2</td>
+<td style="text-align: right;">1.49</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">1.71 ± 0.41</td>
+<td style="text-align: right;">73,390 × 10</td>
 </tr>
 <tr>
-<td>formatting</td>
+<td>serialization</td>
 <td>rich</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">17.8</td>
-<td style="text-align: right;">0.23</td>
-<td style="text-align: right;">18.1 ± 1.9</td>
-<td style="text-align: right;">57,684 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>rich</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">6.13</td>
-<td style="text-align: right;">0.12</td>
-<td style="text-align: right;">6.33 ± 1.2</td>
-<td style="text-align: right;">169,521 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>rich</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">4.68</td>
-<td style="text-align: right;">0.09</td>
-<td style="text-align: right;">4.74 ± 0.51</td>
-<td style="text-align: right;">108,296 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>rich</td>
-<td>json (PyPy)</td>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">0.3</td>
-<td style="text-align: right;">18.9 ± 59</td>
-<td style="text-align: right;">57,817 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>exception</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">34.2</td>
-<td style="text-align: right;">0.53</td>
-<td style="text-align: right;">35.4 ± 6.8</td>
-<td style="text-align: right;">29,950 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>exception</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">30.1</td>
+<td style="text-align: right;">9.69</td>
 <td style="text-align: right;">0.45</td>
-<td style="text-align: right;">30.7 ± 3</td>
-<td style="text-align: right;">34,887 × 1</td>
+<td style="text-align: right;">9.86 ± 1.5</td>
+<td style="text-align: right;">115,768 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">2.09</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">2.13 ± 0.22</td>
+<td style="text-align: right;">52,765 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">1.29</td>
+<td style="text-align: right;">0.069</td>
+<td style="text-align: right;">1.32 ± 0.15</td>
+<td style="text-align: right;">83,964 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">10.5</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">10.8 ± 4.3</td>
+<td style="text-align: right;">107,713 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">1.67</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">1.7 ± 0.18</td>
+<td style="text-align: right;">62,182 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">0.248</td>
+<td style="text-align: right;">0.0077</td>
+<td style="text-align: right;">0.252 ± 0.019</td>
+<td style="text-align: right;">41,458 × 100</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">0.217</td>
+<td style="text-align: right;">0.0028</td>
+<td style="text-align: right;">0.221 ± 0.016</td>
+<td style="text-align: right;">46,679 × 100</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: right;">0.074</td>
+<td style="text-align: right;">0.846 ± 0.17</td>
+<td style="text-align: right;">140,410 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">2.22</td>
+<td style="text-align: right;">0.072</td>
+<td style="text-align: right;">2.25 ± 0.18</td>
+<td style="text-align: right;">48,963 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">1.15</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">1.16 ± 0.12</td>
+<td style="text-align: right;">97,248 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">1.05</td>
+<td style="text-align: right;">0.039</td>
+<td style="text-align: right;">1.06 ± 0.1</td>
+<td style="text-align: right;">105,877 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">2.12</td>
+<td style="text-align: right;">0.079</td>
+<td style="text-align: right;">2.2 ± 1.5</td>
+<td style="text-align: right;">50,956 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">3.51</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">3.58 ± 0.49</td>
+<td style="text-align: right;">154,727 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">1.84</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">1.87 ± 0.16</td>
+<td style="text-align: right;">59,877 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">0.056</td>
+<td style="text-align: right;">1.82 ± 0.15</td>
+<td style="text-align: right;">60,079 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">3.45</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">3.57 ± 4.2</td>
+<td style="text-align: right;">157,431 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">46.7 ± 2.4</td>
+<td style="text-align: right;">22,420 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">14.2</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">14.4 ± 1.2</td>
+<td style="text-align: right;">74,086 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">10.5</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">10.7 ± 1</td>
+<td style="text-align: right;">104,756 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">86.4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">88.3 ± 22</td>
+<td style="text-align: right;">12,060 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">3.82</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">3.89 ± 0.45</td>
+<td style="text-align: right;">140,727 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">1.91</td>
+<td style="text-align: right;">0.064</td>
+<td style="text-align: right;">1.93 ± 0.16</td>
+<td style="text-align: right;">55,982 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">1.95</td>
+<td style="text-align: right;">0.061</td>
+<td style="text-align: right;">1.98 ± 0.15</td>
+<td style="text-align: right;">54,636 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">3.43</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">3.61 ± 2.8</td>
+<td style="text-align: right;">162,549 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>rich</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">11.4</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">11.6 ± 1.3</td>
+<td style="text-align: right;">97,428 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>rich</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">3.89</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">3.96 ± 0.5</td>
+<td style="text-align: right;">144,467 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>rich</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">3.11</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">3.16 ± 0.42</td>
+<td style="text-align: right;">188,360 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>rich</td>
+<td>json (PyPy)</td>
+<td style="text-align: right;">14.1</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">14.6 ± 8</td>
+<td style="text-align: right;">77,900 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>exception</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">22.6</td>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">23.1 ± 2.5</td>
+<td style="text-align: right;">50,181 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>exception</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">20.4 ± 2.2</td>
+<td style="text-align: right;">57,921 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">30.5</td>
-<td style="text-align: right;">0.49</td>
-<td style="text-align: right;">31.1 ± 3.1</td>
-<td style="text-align: right;">33,882 × 1</td>
+<td style="text-align: right;">20.2</td>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">20.6 ± 2.4</td>
+<td style="text-align: right;">57,784 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td>json (PyPy)</td>
-<td style="text-align: right;">23.1</td>
-<td style="text-align: right;">0.43</td>
-<td style="text-align: right;">25.8 ± 90</td>
-<td style="text-align: right;">45,223 × 1</td>
+<td style="text-align: right;">15.1</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">16.3 ± 38</td>
+<td style="text-align: right;">72,807 × 1</td>
 </tr>
 </tbody>
 </table>
@@ -3405,49 +3405,49 @@ the cause of the pauses.</p>
 <td>serialization</td>
 <td>simple</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">7.9×</td>
-<td style="text-align: right;">12×</td>
-<td style="text-align: right;">4.4×</td>
+<td style="text-align: right;">6.6×</td>
+<td style="text-align: right;">11×</td>
+<td style="text-align: right;">3×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>structured</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">6.1×</td>
-<td style="text-align: right;">7.4×</td>
-<td style="text-align: right;">2.3×</td>
+<td style="text-align: right;">5.9×</td>
+<td style="text-align: right;">6.9×</td>
+<td style="text-align: right;">1.9×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>nested</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">3.6×</td>
-<td style="text-align: right;">5.6×</td>
-<td style="text-align: right;">0.68×</td>
+<td style="text-align: right;">3.4×</td>
+<td style="text-align: right;">4.8×</td>
+<td style="text-align: right;">0.54×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>unicode</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">3.1×</td>
-<td style="text-align: right;">3.4×</td>
-<td style="text-align: right;">1.9×</td>
+<td style="text-align: right;">3×</td>
+<td style="text-align: right;">2.8×</td>
+<td style="text-align: right;">1.8×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>rich</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">4.4×</td>
-<td style="text-align: right;">7.1×</td>
-<td style="text-align: right;">1.2×</td>
+<td style="text-align: right;">4.6×</td>
+<td style="text-align: right;">7.5×</td>
+<td style="text-align: right;">0.93×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>exception</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">6.9×</td>
-<td style="text-align: right;">7.9×</td>
-<td style="text-align: right;">2.4×</td>
+<td style="text-align: right;">6.7×</td>
+<td style="text-align: right;">7.7×</td>
+<td style="text-align: right;">2×</td>
 </tr>
 <tr>
 <td>formatting</td>
@@ -3455,39 +3455,39 @@ the cause of the pauses.</p>
 <td style="text-align: right;">1×</td>
 <td style="text-align: right;">1.9×</td>
 <td style="text-align: right;">2.1×</td>
-<td style="text-align: right;">1.3×</td>
+<td style="text-align: right;">1×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>structured</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.8×</td>
 <td style="text-align: right;">1.9×</td>
-<td style="text-align: right;">1.2×</td>
+<td style="text-align: right;">2×</td>
+<td style="text-align: right;">1×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>nested</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">3.4×</td>
-<td style="text-align: right;">5.1×</td>
-<td style="text-align: right;">0.68×</td>
+<td style="text-align: right;">3.2×</td>
+<td style="text-align: right;">4.4×</td>
+<td style="text-align: right;">0.53×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>unicode</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.8×</td>
-<td style="text-align: right;">1.8×</td>
-<td style="text-align: right;">1.2×</td>
+<td style="text-align: right;">2×</td>
+<td style="text-align: right;">2×</td>
+<td style="text-align: right;">1.1×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>rich</td>
 <td style="text-align: right;">1×</td>
 <td style="text-align: right;">2.9×</td>
-<td style="text-align: right;">3.8×</td>
-<td style="text-align: right;">0.99×</td>
+<td style="text-align: right;">3.7×</td>
+<td style="text-align: right;">0.81×</td>
 </tr>
 <tr>
 <td>formatting</td>
@@ -3501,9 +3501,9 @@ the cause of the pauses.</p>
 </table>
 </details>
 <h3 id="python-313">Python 3.13<a class="headerlink" href="#python-313" title="Permanent link">🔗</a></h3>
-<p><strong>CPython 3.13.18</strong>. Measured: 2026-10-28T02:21:07.877875+00:00. Revision: <code>3a26fc4e64acfc167d24623c96ccd72802f834d0</code>.</p>
-<p>Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor.</p>
-<p>Dependencies: <code>msgspec==0.22.0</code>, <code>orjson==3.13.0</code>, <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.0</code>, <code>python-json-logger==4.3.0.dev1</code>.</p>
+<p><strong>CPython 3.13.18</strong>. Measured: 2026-12-01T07:41:25.547272+00:00. Revision: <code>121649794d18b083f3f800cfbdc572b04d85fff4</code>.</p>
+<p>Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C.</p>
+<p>Dependencies: <code>msgspec==0.23.0</code>, <code>orjson==3.13.0</code>, <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.1</code>, <code>python-json-logger==4.3.0.dev4</code>.</p>
 <h4 id="times-and-variation_3">Times and variation<a class="headerlink" href="#times-and-variation_3" title="Permanent link">🔗</a></h4>
 <p><img alt="Median operation times for Python 3.13" src="../assets/benchmarking/python-3.13-times.svg" /></p>
 <details class="note">
@@ -3525,325 +3525,325 @@ the cause of the pauses.</p>
 <td>serialization</td>
 <td>simple</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">1.9</td>
-<td style="text-align: right;">0.024</td>
-<td style="text-align: right;">1.94 ± 0.23</td>
-<td style="text-align: right;">55,136 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>simple</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">0.283</td>
-<td style="text-align: right;">0.0043</td>
-<td style="text-align: right;">0.288 ± 0.047</td>
-<td style="text-align: right;">191,315 × 19</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>simple</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">0.185</td>
-<td style="text-align: right;">0.0027</td>
-<td style="text-align: right;">0.191 ± 0.038</td>
-<td style="text-align: right;">53,283 × 100</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>structured</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">2.74</td>
-<td style="text-align: right;">0.056</td>
-<td style="text-align: right;">2.84 ± 0.58</td>
-<td style="text-align: right;">190,913 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>structured</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">0.495</td>
-<td style="text-align: right;">0.0092</td>
-<td style="text-align: right;">0.504 ± 0.12</td>
-<td style="text-align: right;">187,688 × 11</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>structured</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">0.411</td>
-<td style="text-align: right;">0.0085</td>
-<td style="text-align: right;">0.417 ± 0.058</td>
-<td style="text-align: right;">192,753 × 13</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">67</td>
-<td style="text-align: right;">0.71</td>
-<td style="text-align: right;">68 ± 3.2</td>
-<td style="text-align: right;">15,233 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">21.4</td>
-<td style="text-align: right;">0.13</td>
-<td style="text-align: right;">21.8 ± 1.9</td>
-<td style="text-align: right;">47,345 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">14.6</td>
-<td style="text-align: right;">0.18</td>
-<td style="text-align: right;">14.8 ± 1.3</td>
-<td style="text-align: right;">70,867 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">3.73</td>
-<td style="text-align: right;">0.045</td>
-<td style="text-align: right;">3.78 ± 0.46</td>
-<td style="text-align: right;">140,430 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">1.33</td>
-<td style="text-align: right;">0.021</td>
-<td style="text-align: right;">1.35 ± 0.15</td>
-<td style="text-align: right;">77,767 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">1.21</td>
-<td style="text-align: right;">0.013</td>
-<td style="text-align: right;">1.23 ± 0.12</td>
-<td style="text-align: right;">84,761 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">13.4</td>
-<td style="text-align: right;">0.18</td>
-<td style="text-align: right;">13.7 ± 1.7</td>
-<td style="text-align: right;">77,227 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">3.35</td>
-<td style="text-align: right;">0.065</td>
-<td style="text-align: right;">3.4 ± 0.42</td>
-<td style="text-align: right;">155,280 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">2.11</td>
-<td style="text-align: right;">0.03</td>
-<td style="text-align: right;">2.13 ± 0.15</td>
-<td style="text-align: right;">50,000 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">2.6</td>
-<td style="text-align: right;">0.049</td>
-<td style="text-align: right;">2.63 ± 0.36</td>
-<td style="text-align: right;">199,721 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">0.409</td>
-<td style="text-align: right;">0.0085</td>
-<td style="text-align: right;">0.414 ± 0.058</td>
-<td style="text-align: right;">199,323 × 13</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">0.362</td>
-<td style="text-align: right;">0.008</td>
-<td style="text-align: right;">0.366 ± 0.05</td>
-<td style="text-align: right;">188,751 × 15</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>simple</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">3.68</td>
-<td style="text-align: right;">0.065</td>
-<td style="text-align: right;">3.72 ± 0.45</td>
-<td style="text-align: right;">142,634 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>simple</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">2.02</td>
-<td style="text-align: right;">0.029</td>
-<td style="text-align: right;">2.05 ± 0.21</td>
-<td style="text-align: right;">51,154 × 10</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>simple</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">1.81</td>
-<td style="text-align: right;">0.024</td>
-<td style="text-align: right;">1.83 ± 0.15</td>
-<td style="text-align: right;">57,817 × 10</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>structured</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">5.64</td>
-<td style="text-align: right;">0.11</td>
-<td style="text-align: right;">5.75 ± 1.2</td>
-<td style="text-align: right;">187,688 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>structured</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">3.35</td>
-<td style="text-align: right;">0.065</td>
-<td style="text-align: right;">3.39 ± 0.42</td>
-<td style="text-align: right;">156,740 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>structured</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">3.2</td>
-<td style="text-align: right;">0.065</td>
-<td style="text-align: right;">3.25 ± 0.46</td>
-<td style="text-align: right;">164,231 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>nested</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">68.5</td>
-<td style="text-align: right;">0.64</td>
-<td style="text-align: right;">69.4 ± 3.4</td>
-<td style="text-align: right;">14,892 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>nested</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">23.2</td>
-<td style="text-align: right;">0.18</td>
-<td style="text-align: right;">23.5 ± 1.7</td>
-<td style="text-align: right;">43,930 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>nested</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">16.3</td>
-<td style="text-align: right;">0.19</td>
-<td style="text-align: right;">16.5 ± 1.3</td>
-<td style="text-align: right;">63,400 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>unicode</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">5.6</td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">5.67 ± 0.82</td>
-<td style="text-align: right;">189,466 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>unicode</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">3.23</td>
-<td style="text-align: right;">0.055</td>
-<td style="text-align: right;">3.28 ± 0.46</td>
-<td style="text-align: right;">162,101 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>unicode</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">3.2</td>
-<td style="text-align: right;">0.06</td>
-<td style="text-align: right;">3.25 ± 0.44</td>
-<td style="text-align: right;">160,798 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>rich</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">15.9</td>
-<td style="text-align: right;">0.25</td>
-<td style="text-align: right;">16.2 ± 1.5</td>
-<td style="text-align: right;">65,390 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>rich</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">5.97</td>
-<td style="text-align: right;">0.14</td>
-<td style="text-align: right;">6.06 ± 0.86</td>
-<td style="text-align: right;">177,684 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>rich</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">4.78</td>
+<td style="text-align: right;">1.23</td>
 <td style="text-align: right;">0.08</td>
-<td style="text-align: right;">4.84 ± 0.53</td>
-<td style="text-align: right;">112,196 × 2</td>
+<td style="text-align: right;">1.25 ± 0.13</td>
+<td style="text-align: right;">88,153 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>simple</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">0.189</td>
+<td style="text-align: right;">0.0062</td>
+<td style="text-align: right;">0.197 ± 0.028</td>
+<td style="text-align: right;">55,191 × 100</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>simple</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">0.106</td>
+<td style="text-align: right;">0.003</td>
+<td style="text-align: right;">0.108 ± 0.011</td>
+<td style="text-align: right;">97,925 × 100</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>structured</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">1.77</td>
+<td style="text-align: right;">0.077</td>
+<td style="text-align: right;">1.8 ± 0.16</td>
+<td style="text-align: right;">60,783 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>structured</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">0.306</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.312 ± 0.04</td>
+<td style="text-align: right;">193,987 × 18</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>structured</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">0.236</td>
+<td style="text-align: right;">0.0066</td>
+<td style="text-align: right;">0.242 ± 0.022</td>
+<td style="text-align: right;">43,505 × 100</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>nested</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">49.4</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">50.1 ± 3</td>
+<td style="text-align: right;">20,954 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>nested</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: right;">12.7 ± 1.3</td>
+<td style="text-align: right;">85,129 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>nested</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">9.14</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">9.25 ± 1.3</td>
+<td style="text-align: right;">120,788 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>unicode</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">2.66</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">2.69 ± 0.22</td>
+<td style="text-align: right;">40,174 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>unicode</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">0.876</td>
+<td style="text-align: right;">0.011</td>
+<td style="text-align: right;">0.889 ± 0.11</td>
+<td style="text-align: right;">116,523 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>unicode</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">0.917</td>
+<td style="text-align: right;">0.0085</td>
+<td style="text-align: right;">0.93 ± 0.1</td>
+<td style="text-align: right;">110,730 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">11.4</td>
+<td style="text-align: right;">0.68</td>
+<td style="text-align: right;">11.5 ± 1.3</td>
+<td style="text-align: right;">105,553 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">2.31</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">2.33 ± 0.19</td>
+<td style="text-align: right;">50,508 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">1.34</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">1.37 ± 0.14</td>
+<td style="text-align: right;">81,767 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">0.065</td>
+<td style="text-align: right;">1.72 ± 0.14</td>
+<td style="text-align: right;">62,989 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">0.267</td>
+<td style="text-align: right;">0.011</td>
+<td style="text-align: right;">0.272 ± 0.036</td>
+<td style="text-align: right;">199,442 × 20</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">0.223</td>
+<td style="text-align: right;">0.0057</td>
+<td style="text-align: right;">0.228 ± 0.017</td>
+<td style="text-align: right;">46,030 × 100</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">2.48</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">2.5 ± 0.19</td>
+<td style="text-align: right;">45,803 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">1.29</td>
+<td style="text-align: right;">0.066</td>
+<td style="text-align: right;">1.3 ± 0.13</td>
+<td style="text-align: right;">92,124 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">1.13</td>
+<td style="text-align: right;">0.064</td>
+<td style="text-align: right;">1.15 ± 0.14</td>
+<td style="text-align: right;">102,146 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">3.81</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">3.86 ± 0.5</td>
+<td style="text-align: right;">156,593 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">1.85</td>
+<td style="text-align: right;">0.085</td>
+<td style="text-align: right;">1.87 ± 0.15</td>
+<td style="text-align: right;">62,512 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">1.69</td>
+<td style="text-align: right;">0.077</td>
+<td style="text-align: right;">1.71 ± 0.15</td>
+<td style="text-align: right;">67,065 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">49.5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">50.4 ± 2.9</td>
+<td style="text-align: right;">20,942 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">13.5</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">13.7 ± 1.2</td>
+<td style="text-align: right;">78,187 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">10.4</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">10.6 ± 1</td>
+<td style="text-align: right;">106,237 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">4.06</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">4.14 ± 0.48</td>
+<td style="text-align: right;">137,439 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">2.05</td>
+<td style="text-align: right;">0.073</td>
+<td style="text-align: right;">2.08 ± 0.15</td>
+<td style="text-align: right;">54,762 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">2.04</td>
+<td style="text-align: right;">0.064</td>
+<td style="text-align: right;">2.07 ± 0.15</td>
+<td style="text-align: right;">53,342 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>rich</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">13.2</td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: right;">13.4 ± 1.4</td>
+<td style="text-align: right;">90,229 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>rich</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">4.36</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">4.44 ± 0.58</td>
+<td style="text-align: right;">139,393 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>rich</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">3.36</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">3.41 ± 0.46</td>
+<td style="text-align: right;">181,324 × 2</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">48.8</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">50.9 ± 9.4</td>
-<td style="text-align: right;">21,119 × 1</td>
+<td style="text-align: right;">40.4</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">41.2 ± 3.2</td>
+<td style="text-align: right;">26,535 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">46</td>
-<td style="text-align: right;">0.77</td>
-<td style="text-align: right;">47.1 ± 4.2</td>
-<td style="text-align: right;">22,469 × 1</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">38.7 ± 3</td>
+<td style="text-align: right;">28,269 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">45.6</td>
-<td style="text-align: right;">0.76</td>
-<td style="text-align: right;">46.7 ± 4.3</td>
-<td style="text-align: right;">22,540 × 1</td>
+<td style="text-align: right;">37.5</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">38.3 ± 2.9</td>
+<td style="text-align: right;">28,852 × 1</td>
 </tr>
 </tbody>
 </table>
@@ -3868,78 +3868,78 @@ the cause of the pauses.</p>
 <td>serialization</td>
 <td>simple</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">6.7×</td>
-<td style="text-align: right;">10×</td>
+<td style="text-align: right;">6.5×</td>
+<td style="text-align: right;">12×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>structured</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">5.5×</td>
-<td style="text-align: right;">6.7×</td>
+<td style="text-align: right;">5.8×</td>
+<td style="text-align: right;">7.5×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>nested</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">3.1×</td>
-<td style="text-align: right;">4.6×</td>
+<td style="text-align: right;">3.9×</td>
+<td style="text-align: right;">5.4×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>unicode</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">2.8×</td>
-<td style="text-align: right;">3.1×</td>
+<td style="text-align: right;">3×</td>
+<td style="text-align: right;">2.9×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>rich</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">4×</td>
-<td style="text-align: right;">6.4×</td>
+<td style="text-align: right;">4.9×</td>
+<td style="text-align: right;">8.5×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>exception</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">6.4×</td>
-<td style="text-align: right;">7.2×</td>
+<td style="text-align: right;">6.3×</td>
+<td style="text-align: right;">7.6×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>simple</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.8×</td>
-<td style="text-align: right;">2×</td>
+<td style="text-align: right;">1.9×</td>
+<td style="text-align: right;">2.2×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>structured</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.7×</td>
-<td style="text-align: right;">1.8×</td>
+<td style="text-align: right;">2.1×</td>
+<td style="text-align: right;">2.3×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>nested</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">3×</td>
-<td style="text-align: right;">4.2×</td>
+<td style="text-align: right;">3.7×</td>
+<td style="text-align: right;">4.7×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>unicode</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.7×</td>
-<td style="text-align: right;">1.7×</td>
+<td style="text-align: right;">2×</td>
+<td style="text-align: right;">2×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>rich</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">2.7×</td>
-<td style="text-align: right;">3.3×</td>
+<td style="text-align: right;">3×</td>
+<td style="text-align: right;">3.9×</td>
 </tr>
 <tr>
 <td>formatting</td>
@@ -3952,9 +3952,9 @@ the cause of the pauses.</p>
 </table>
 </details>
 <h3 id="python-314">Python 3.14<a class="headerlink" href="#python-314" title="Permanent link">🔗</a></h3>
-<p><strong>CPython 3.14.10</strong>. Measured: 2026-10-28T02:22:40.796372+00:00. Revision: <code>3a26fc4e64acfc167d24623c96ccd72802f834d0</code>.</p>
-<p>Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor.</p>
-<p>Dependencies: <code>msgspec==0.22.0</code>, <code>orjson==3.13.0</code>, <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.0</code>, <code>python-json-logger==4.3.0.dev1</code>.</p>
+<p><strong>CPython 3.14.4</strong>. Measured: 2026-12-01T07:42:47.169165+00:00. Revision: <code>121649794d18b083f3f800cfbdc572b04d85fff4</code>.</p>
+<p>Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C.</p>
+<p>Dependencies: <code>msgspec==0.23.0</code>, <code>orjson==3.13.0</code>, <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.1</code>, <code>python-json-logger==4.3.0.dev4</code>.</p>
 <h4 id="times-and-variation_4">Times and variation<a class="headerlink" href="#times-and-variation_4" title="Permanent link">🔗</a></h4>
 <p><img alt="Median operation times for Python 3.14" src="../assets/benchmarking/python-3.14-times.svg" /></p>
 <details class="note">
@@ -3976,325 +3976,325 @@ the cause of the pauses.</p>
 <td>serialization</td>
 <td>simple</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">1.9</td>
-<td style="text-align: right;">0.02</td>
-<td style="text-align: right;">1.94 ± 0.21</td>
-<td style="text-align: right;">53,857 × 10</td>
+<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">1.26 ± 0.12</td>
+<td style="text-align: right;">83,872 × 10</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>simple</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">0.311</td>
-<td style="text-align: right;">0.0054</td>
-<td style="text-align: right;">0.32 ± 0.071</td>
-<td style="text-align: right;">196,541 × 17</td>
+<td style="text-align: right;">0.187</td>
+<td style="text-align: right;">0.0024</td>
+<td style="text-align: right;">0.19 ± 0.014</td>
+<td style="text-align: right;">54,681 × 100</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>simple</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">0.191</td>
-<td style="text-align: right;">0.0015</td>
-<td style="text-align: right;">0.194 ± 0.018</td>
-<td style="text-align: right;">52,888 × 100</td>
+<td style="text-align: right;">0.116</td>
+<td style="text-align: right;">0.0018</td>
+<td style="text-align: right;">0.118 ± 0.011</td>
+<td style="text-align: right;">88,724 × 100</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>structured</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">2.76</td>
-<td style="text-align: right;">0.035</td>
-<td style="text-align: right;">2.82 ± 0.44</td>
-<td style="text-align: right;">188,395 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>structured</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">0.497</td>
-<td style="text-align: right;">0.0074</td>
-<td style="text-align: right;">0.505 ± 0.076</td>
-<td style="text-align: right;">190,549 × 11</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>structured</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">0.418</td>
-<td style="text-align: right;">0.0085</td>
-<td style="text-align: right;">0.424 ± 0.07</td>
-<td style="text-align: right;">192,790 × 13</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">68.1</td>
-<td style="text-align: right;">0.5</td>
-<td style="text-align: right;">69.1 ± 3.6</td>
-<td style="text-align: right;">14,930 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">21.6</td>
-<td style="text-align: right;">0.14</td>
-<td style="text-align: right;">21.8 ± 1.6</td>
-<td style="text-align: right;">47,144 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>nested</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">14.4</td>
-<td style="text-align: right;">0.18</td>
-<td style="text-align: right;">14.6 ± 1.3</td>
-<td style="text-align: right;">71,526 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">3.87</td>
-<td style="text-align: right;">0.035</td>
-<td style="text-align: right;">3.93 ± 0.52</td>
-<td style="text-align: right;">132,609 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">1.32</td>
-<td style="text-align: right;">0.016</td>
-<td style="text-align: right;">1.37 ± 0.32</td>
-<td style="text-align: right;">77,221 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">1.2</td>
-<td style="text-align: right;">0.014</td>
-<td style="text-align: right;">1.23 ± 0.2</td>
-<td style="text-align: right;">84,126 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">13.3</td>
-<td style="text-align: right;">0.16</td>
-<td style="text-align: right;">13.5 ± 1.4</td>
-<td style="text-align: right;">76,983 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">3.32</td>
-<td style="text-align: right;">0.065</td>
-<td style="text-align: right;">3.38 ± 0.5</td>
-<td style="text-align: right;">161,839 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">1.99</td>
-<td style="text-align: right;">0.031</td>
-<td style="text-align: right;">2.02 ± 0.16</td>
-<td style="text-align: right;">52,223 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">2.56</td>
-<td style="text-align: right;">0.033</td>
-<td style="text-align: right;">2.61 ± 0.41</td>
-<td style="text-align: right;">134,031 × 3</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">0.392</td>
-<td style="text-align: right;">0.0056</td>
-<td style="text-align: right;">0.397 ± 0.055</td>
-<td style="text-align: right;">187,688 × 14</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">0.363</td>
-<td style="text-align: right;">0.0054</td>
-<td style="text-align: right;">0.367 ± 0.049</td>
-<td style="text-align: right;">189,108 × 15</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>simple</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">3.74</td>
-<td style="text-align: right;">0.06</td>
-<td style="text-align: right;">3.8 ± 0.5</td>
-<td style="text-align: right;">138,505 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>simple</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">2.03</td>
-<td style="text-align: right;">0.046</td>
-<td style="text-align: right;">2.05 ± 0.15</td>
-<td style="text-align: right;">51,707 × 10</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>simple</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">1.8</td>
-<td style="text-align: right;">0.027</td>
-<td style="text-align: right;">1.82 ± 0.14</td>
-<td style="text-align: right;">57,851 × 10</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>structured</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">5.34</td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">5.43 ± 0.91</td>
-<td style="text-align: right;">195,772 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>structured</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">3.11</td>
-<td style="text-align: right;">0.07</td>
-<td style="text-align: right;">3.15 ± 0.41</td>
-<td style="text-align: right;">170,678 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>structured</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">2.88</td>
-<td style="text-align: right;">0.055</td>
-<td style="text-align: right;">2.93 ± 0.39</td>
-<td style="text-align: right;">181,226 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>nested</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">68.3</td>
-<td style="text-align: right;">0.5</td>
-<td style="text-align: right;">69.2 ± 3.3</td>
-<td style="text-align: right;">14,802 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>nested</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">23.2</td>
-<td style="text-align: right;">0.15</td>
-<td style="text-align: right;">23.5 ± 1.8</td>
-<td style="text-align: right;">43,814 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>nested</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">16.1</td>
-<td style="text-align: right;">0.19</td>
-<td style="text-align: right;">16.3 ± 1.4</td>
-<td style="text-align: right;">64,169 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>unicode</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">5.62</td>
-<td style="text-align: right;">0.071</td>
-<td style="text-align: right;">5.72 ± 0.87</td>
-<td style="text-align: right;">183,520 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>unicode</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">3.31</td>
-<td style="text-align: right;">0.05</td>
-<td style="text-align: right;">3.37 ± 0.47</td>
-<td style="text-align: right;">157,729 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>unicode</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">3.11</td>
+<td style="text-align: right;">1.83</td>
 <td style="text-align: right;">0.049</td>
-<td style="text-align: right;">3.16 ± 1.4</td>
-<td style="text-align: right;">165,317 × 2</td>
+<td style="text-align: right;">1.86 ± 0.18</td>
+<td style="text-align: right;">58,069 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>structured</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">0.296</td>
+<td style="text-align: right;">0.0085</td>
+<td style="text-align: right;">0.301 ± 0.041</td>
+<td style="text-align: right;">196,503 × 18</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>structured</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">0.257</td>
+<td style="text-align: right;">0.0096</td>
+<td style="text-align: right;">0.261 ± 0.017</td>
+<td style="text-align: right;">40,765 × 100</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>nested</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">1.4</td>
+<td style="text-align: right;">50.9 ± 2.5</td>
+<td style="text-align: right;">20,798 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>nested</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">12.2 ± 1.1</td>
+<td style="text-align: right;">88,246 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>nested</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">9.06</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">9.15 ± 0.87</td>
+<td style="text-align: right;">119,020 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>unicode</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">2.22 ± 0.16</td>
+<td style="text-align: right;">47,410 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>unicode</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">0.725</td>
+<td style="text-align: right;">0.015</td>
+<td style="text-align: right;">0.736 ± 0.11</td>
+<td style="text-align: right;">145,794 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>unicode</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">0.752</td>
+<td style="text-align: right;">0.013</td>
+<td style="text-align: right;">0.762 ± 0.084</td>
+<td style="text-align: right;">138,832 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">9.74</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">9.91 ± 1.2</td>
+<td style="text-align: right;">113,495 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.099</td>
+<td style="text-align: right;">2.02 ± 0.19</td>
+<td style="text-align: right;">55,430 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">0.066</td>
+<td style="text-align: right;">1.27 ± 0.16</td>
+<td style="text-align: right;">86,170 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">1.72</td>
+<td style="text-align: right;">0.036</td>
+<td style="text-align: right;">1.75 ± 0.15</td>
+<td style="text-align: right;">60,519 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">0.252</td>
+<td style="text-align: right;">0.0041</td>
+<td style="text-align: right;">0.257 ± 0.025</td>
+<td style="text-align: right;">41,055 × 100</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">0.239</td>
+<td style="text-align: right;">0.0052</td>
+<td style="text-align: right;">0.244 ± 0.018</td>
+<td style="text-align: right;">43,594 × 100</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">2.29</td>
+<td style="text-align: right;">0.059</td>
+<td style="text-align: right;">2.33 ± 0.18</td>
+<td style="text-align: right;">46,288 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">1.13</td>
+<td style="text-align: right;">0.032</td>
+<td style="text-align: right;">1.15 ± 0.12</td>
+<td style="text-align: right;">95,703 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">0.032</td>
+<td style="text-align: right;">1.03 ± 0.11</td>
+<td style="text-align: right;">104,570 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">3.39</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">3.46 ± 0.48</td>
+<td style="text-align: right;">161,604 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">1.66</td>
+<td style="text-align: right;">0.061</td>
+<td style="text-align: right;">1.69 ± 0.17</td>
+<td style="text-align: right;">65,916 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>structured</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">1.61</td>
+<td style="text-align: right;">0.064</td>
+<td style="text-align: right;">1.63 ± 0.16</td>
+<td style="text-align: right;">67,264 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">51.9 ± 2.9</td>
+<td style="text-align: right;">20,291 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">13.5</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">13.7 ± 1.2</td>
+<td style="text-align: right;">78,983 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>nested</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">10.4</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">10.5 ± 0.97</td>
+<td style="text-align: right;">104,921 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">3.42</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">3.5 ± 0.5</td>
+<td style="text-align: right;">158,630 × 2</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">0.047</td>
+<td style="text-align: right;">1.79 ± 0.17</td>
+<td style="text-align: right;">62,054 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>unicode</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">0.046</td>
+<td style="text-align: right;">1.78 ± 0.15</td>
+<td style="text-align: right;">60,118 × 10</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>rich</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">15.4</td>
+<td style="text-align: right;">11.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">11.7 ± 1.4</td>
+<td style="text-align: right;">94,527 × 1</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>rich</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">3.82</td>
 <td style="text-align: right;">0.19</td>
-<td style="text-align: right;">15.6 ± 1.8</td>
-<td style="text-align: right;">67,377 × 1</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>rich</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">5.69</td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">5.8 ± 1</td>
-<td style="text-align: right;">187,337 × 1</td>
+<td style="text-align: right;">3.89 ± 0.51</td>
+<td style="text-align: right;">149,679 × 2</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>rich</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">4.46</td>
-<td style="text-align: right;">0.075</td>
-<td style="text-align: right;">4.53 ± 0.54</td>
-<td style="text-align: right;">118,456 × 2</td>
+<td style="text-align: right;">3.02</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">3.08 ± 0.48</td>
+<td style="text-align: right;">192,679 × 2</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">46.8</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">48.1 ± 4.7</td>
-<td style="text-align: right;">22,194 × 1</td>
+<td style="text-align: right;">44.6</td>
+<td style="text-align: right;">1.4</td>
+<td style="text-align: right;">45.5 ± 3.2</td>
+<td style="text-align: right;">24,174 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">44</td>
-<td style="text-align: right;">0.89</td>
-<td style="text-align: right;">45.3 ± 4.6</td>
-<td style="text-align: right;">23,589 × 1</td>
+<td style="text-align: right;">41.7</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">42.5 ± 3.1</td>
+<td style="text-align: right;">25,975 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">44</td>
-<td style="text-align: right;">0.9</td>
-<td style="text-align: right;">45.3 ± 4.8</td>
-<td style="text-align: right;">23,656 × 1</td>
+<td style="text-align: right;">41.5</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">42.3 ± 3.1</td>
+<td style="text-align: right;">26,206 × 1</td>
 </tr>
 </tbody>
 </table>
@@ -4319,78 +4319,78 @@ the cause of the pauses.</p>
 <td>serialization</td>
 <td>simple</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">6.1×</td>
-<td style="text-align: right;">10×</td>
+<td style="text-align: right;">6.7×</td>
+<td style="text-align: right;">11×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>structured</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">5.6×</td>
-<td style="text-align: right;">6.6×</td>
+<td style="text-align: right;">6.2×</td>
+<td style="text-align: right;">7.1×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>nested</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">3.2×</td>
-<td style="text-align: right;">4.7×</td>
+<td style="text-align: right;">4.2×</td>
+<td style="text-align: right;">5.5×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>unicode</td>
 <td style="text-align: right;">1×</td>
+<td style="text-align: right;">3×</td>
 <td style="text-align: right;">2.9×</td>
-<td style="text-align: right;">3.2×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>rich</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">4×</td>
-<td style="text-align: right;">6.7×</td>
+<td style="text-align: right;">4.9×</td>
+<td style="text-align: right;">7.8×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>exception</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">6.5×</td>
-<td style="text-align: right;">7.1×</td>
+<td style="text-align: right;">6.8×</td>
+<td style="text-align: right;">7.2×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>simple</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.8×</td>
-<td style="text-align: right;">2.1×</td>
+<td style="text-align: right;">2×</td>
+<td style="text-align: right;">2.3×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>structured</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.7×</td>
-<td style="text-align: right;">1.9×</td>
+<td style="text-align: right;">2×</td>
+<td style="text-align: right;">2.1×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>nested</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">2.9×</td>
-<td style="text-align: right;">4.3×</td>
+<td style="text-align: right;">3.8×</td>
+<td style="text-align: right;">4.9×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>unicode</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.7×</td>
-<td style="text-align: right;">1.8×</td>
+<td style="text-align: right;">2×</td>
+<td style="text-align: right;">2×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>rich</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">2.7×</td>
-<td style="text-align: right;">3.5×</td>
+<td style="text-align: right;">3×</td>
+<td style="text-align: right;">3.8×</td>
 </tr>
 <tr>
 <td>formatting</td>
@@ -4403,9 +4403,9 @@ the cause of the pauses.</p>
 </table>
 </details>
 <h3 id="python-315">Python 3.15<a class="headerlink" href="#python-315" title="Permanent link">🔗</a></h3>
-<p><strong>CPython 3.15.2</strong>. Measured: 2026-10-28T02:24:12.733828+00:00. Revision: <code>3a26fc4e64acfc167d24623c96ccd72802f834d0</code>.</p>
-<p>Environment: Linux 6.17.0-1022-azure, x86_64; AMD EPYC 9V74 80-Core Processor.</p>
-<p>Dependencies: <code>msgspec==0.22.0</code>, <code>orjson==3.13.0</code>, <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.0</code>, <code>python-json-logger==4.3.0.dev1</code>.</p>
+<p><strong>CPython 3.15.2</strong>. Measured: 2026-12-01T07:44:08.829000+00:00. Revision: <code>121649794d18b083f3f800cfbdc572b04d85fff4</code>.</p>
+<p>Environment: Linux 7.0.0-1018-aws, x86_64; Intel(R) Xeon(R) 6975P-C.</p>
+<p>Dependencies: <code>msgspec==0.23.0</code>, <code>orjson==3.13.0</code>, <code>pytest==9.1.1</code>, <code>pytest-benchmark==5.3.1</code>, <code>python-json-logger==4.3.0.dev4</code>.</p>
 <h4 id="times-and-variation_5">Times and variation<a class="headerlink" href="#times-and-variation_5" title="Permanent link">🔗</a></h4>
 <p><img alt="Median operation times for Python 3.15" src="../assets/benchmarking/python-3.15-times.svg" /></p>
 <details class="note">
@@ -4427,325 +4427,325 @@ the cause of the pauses.</p>
 <td>serialization</td>
 <td>simple</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">1.86</td>
-<td style="text-align: right;">0.022</td>
-<td style="text-align: right;">1.9 ± 0.58</td>
-<td style="text-align: right;">55,289 × 10</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">0.039</td>
+<td style="text-align: right;">1.22 ± 0.12</td>
+<td style="text-align: right;">88,394 × 10</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>simple</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">0.309</td>
-<td style="text-align: right;">0.0077</td>
-<td style="text-align: right;">0.315 ± 0.067</td>
-<td style="text-align: right;">198,531 × 17</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">0.0056</td>
+<td style="text-align: right;">0.194 ± 0.015</td>
+<td style="text-align: right;">53,996 × 100</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>simple</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">0.191</td>
-<td style="text-align: right;">0.0016</td>
-<td style="text-align: right;">0.193 ± 0.015</td>
-<td style="text-align: right;">53,368 × 100</td>
+<td style="text-align: right;">0.114</td>
+<td style="text-align: right;">0.0014</td>
+<td style="text-align: right;">0.116 ± 0.011</td>
+<td style="text-align: right;">89,230 × 100</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>structured</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">2.67</td>
-<td style="text-align: right;">0.046</td>
-<td style="text-align: right;">2.72 ± 0.53</td>
-<td style="text-align: right;">195,389 × 2</td>
+<td style="text-align: right;">1.74</td>
+<td style="text-align: right;">0.063</td>
+<td style="text-align: right;">1.8 ± 0.28</td>
+<td style="text-align: right;">61,283 × 10</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>structured</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">0.504</td>
-<td style="text-align: right;">0.0083</td>
-<td style="text-align: right;">0.512 ± 0.071</td>
-<td style="text-align: right;">186,290 × 11</td>
+<td style="text-align: right;">0.306</td>
+<td style="text-align: right;">0.027</td>
+<td style="text-align: right;">0.316 ± 0.052</td>
+<td style="text-align: right;">195,542 × 18</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>structured</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">0.45</td>
-<td style="text-align: right;">0.013</td>
-<td style="text-align: right;">0.456 ± 0.066</td>
-<td style="text-align: right;">198,887 × 12</td>
+<td style="text-align: right;">0.256</td>
+<td style="text-align: right;">0.0089</td>
+<td style="text-align: right;">0.26 ± 0.023</td>
+<td style="text-align: right;">40,767 × 100</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>nested</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">55.5</td>
-<td style="text-align: right;">0.6</td>
-<td style="text-align: right;">56.5 ± 9.4</td>
-<td style="text-align: right;">18,474 × 1</td>
+<td style="text-align: right;">41.1</td>
+<td style="text-align: right;">0.72</td>
+<td style="text-align: right;">41.7 ± 3</td>
+<td style="text-align: right;">25,266 × 1</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>nested</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">0.13</td>
-<td style="text-align: right;">21.2 ± 1.6</td>
-<td style="text-align: right;">48,401 × 1</td>
+<td style="text-align: right;">12.7</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">12.9 ± 12</td>
+<td style="text-align: right;">83,914 × 1</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>nested</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">14.9</td>
-<td style="text-align: right;">0.17</td>
-<td style="text-align: right;">15.1 ± 1.4</td>
-<td style="text-align: right;">69,195 × 1</td>
+<td style="text-align: right;">8.99</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">9.11 ± 1.4</td>
+<td style="text-align: right;">118,765 × 1</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>unicode</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">3.68</td>
-<td style="text-align: right;">0.04</td>
-<td style="text-align: right;">3.74 ± 0.61</td>
-<td style="text-align: right;">138,870 × 2</td>
+<td style="text-align: right;">2.52</td>
+<td style="text-align: right;">0.047</td>
+<td style="text-align: right;">2.56 ± 0.53</td>
+<td style="text-align: right;">41,176 × 10</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>unicode</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">0.752</td>
+<td style="text-align: right;">0.014</td>
+<td style="text-align: right;">0.764 ± 0.095</td>
+<td style="text-align: right;">138,466 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>unicode</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">0.798</td>
+<td style="text-align: right;">0.011</td>
+<td style="text-align: right;">0.81 ± 0.1</td>
+<td style="text-align: right;">128,916 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">8.91</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">9.06 ± 1.3</td>
+<td style="text-align: right;">125,644 × 1</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">1.82</td>
+<td style="text-align: right;">0.083</td>
+<td style="text-align: right;">1.85 ± 0.16</td>
+<td style="text-align: right;">60,585 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>rich</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">0.056</td>
+<td style="text-align: right;">1.22 ± 0.14</td>
+<td style="text-align: right;">88,992 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">1.62</td>
+<td style="text-align: right;">0.039</td>
+<td style="text-align: right;">1.65 ± 0.14</td>
+<td style="text-align: right;">63,980 × 10</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>orjson (CPython)</td>
+<td style="text-align: right;">0.246</td>
+<td style="text-align: right;">0.011</td>
+<td style="text-align: right;">0.251 ± 0.018</td>
+<td style="text-align: right;">41,970 × 100</td>
+</tr>
+<tr>
+<td>serialization</td>
+<td>exception</td>
+<td>msgspec (CPython)</td>
+<td style="text-align: right;">0.217</td>
+<td style="text-align: right;">0.0023</td>
+<td style="text-align: right;">0.22 ± 0.016</td>
+<td style="text-align: right;">47,097 × 100</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
+<td>json (CPython)</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">0.069</td>
+<td style="text-align: right;">2.23 ± 0.18</td>
+<td style="text-align: right;">48,910 × 10</td>
+</tr>
+<tr>
+<td>formatting</td>
+<td>simple</td>
 <td>orjson (CPython)</td>
 <td style="text-align: right;">1.08</td>
-<td style="text-align: right;">0.015</td>
-<td style="text-align: right;">1.1 ± 0.13</td>
-<td style="text-align: right;">96,099 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>unicode</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">1.07</td>
-<td style="text-align: right;">0.01</td>
-<td style="text-align: right;">1.09 ± 0.12</td>
-<td style="text-align: right;">94,287 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">12.4</td>
-<td style="text-align: right;">0.19</td>
-<td style="text-align: right;">12.6 ± 1.3</td>
-<td style="text-align: right;">83,140 × 1</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">3.19</td>
-<td style="text-align: right;">0.055</td>
-<td style="text-align: right;">3.25 ± 0.51</td>
-<td style="text-align: right;">163,962 × 2</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>rich</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">1.95</td>
-<td style="text-align: right;">0.027</td>
-<td style="text-align: right;">1.98 ± 0.16</td>
-<td style="text-align: right;">53,000 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">2.45</td>
-<td style="text-align: right;">0.022</td>
-<td style="text-align: right;">2.48 ± 0.18</td>
-<td style="text-align: right;">41,674 × 10</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">0.395</td>
-<td style="text-align: right;">0.0064</td>
-<td style="text-align: right;">0.4 ± 0.057</td>
-<td style="text-align: right;">186,255 × 14</td>
-</tr>
-<tr>
-<td>serialization</td>
-<td>exception</td>
-<td>msgspec (CPython)</td>
-<td style="text-align: right;">0.371</td>
-<td style="text-align: right;">0.0071</td>
-<td style="text-align: right;">0.377 ± 0.055</td>
-<td style="text-align: right;">198,531 × 14</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>simple</td>
-<td>json (CPython)</td>
-<td style="text-align: right;">3.58</td>
-<td style="text-align: right;">0.06</td>
-<td style="text-align: right;">3.65 ± 0.54</td>
-<td style="text-align: right;">145,561 × 2</td>
-</tr>
-<tr>
-<td>formatting</td>
-<td>simple</td>
-<td>orjson (CPython)</td>
-<td style="text-align: right;">1.96</td>
-<td style="text-align: right;">0.026</td>
-<td style="text-align: right;">1.99 ± 0.16</td>
-<td style="text-align: right;">52,387 × 10</td>
+<td style="text-align: right;">0.042</td>
+<td style="text-align: right;">1.1 ± 0.12</td>
+<td style="text-align: right;">98,513 × 10</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>simple</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">1.75</td>
-<td style="text-align: right;">0.024</td>
-<td style="text-align: right;">1.77 ± 0.16</td>
-<td style="text-align: right;">58,597 × 10</td>
+<td style="text-align: right;">0.967</td>
+<td style="text-align: right;">0.029</td>
+<td style="text-align: right;">0.98 ± 0.1</td>
+<td style="text-align: right;">108,826 × 10</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>structured</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">5.08</td>
-<td style="text-align: right;">0.08</td>
-<td style="text-align: right;">5.16 ± 0.54</td>
-<td style="text-align: right;">102,733 × 2</td>
+<td style="text-align: right;">3.27</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">3.33 ± 1.1</td>
+<td style="text-align: right;">170,853 × 2</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>structured</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">0.055</td>
-<td style="text-align: right;">3.04 ± 0.4</td>
-<td style="text-align: right;">174,551 × 2</td>
+<td style="text-align: right;">1.65</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">1.67 ± 0.16</td>
+<td style="text-align: right;">66,410 × 10</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>structured</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">2.85</td>
-<td style="text-align: right;">0.05</td>
-<td style="text-align: right;">2.89 ± 0.41</td>
-<td style="text-align: right;">182,883 × 2</td>
+<td style="text-align: right;">1.55</td>
+<td style="text-align: right;">0.047</td>
+<td style="text-align: right;">1.57 ± 0.13</td>
+<td style="text-align: right;">68,232 × 10</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>nested</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">58.9</td>
-<td style="text-align: right;">0.79</td>
-<td style="text-align: right;">60 ± 4.9</td>
-<td style="text-align: right;">17,417 × 1</td>
+<td style="text-align: right;">42.6</td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: right;">43.3 ± 2.7</td>
+<td style="text-align: right;">24,356 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>nested</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">23.2</td>
-<td style="text-align: right;">0.22</td>
-<td style="text-align: right;">23.5 ± 1.8</td>
-<td style="text-align: right;">43,987 × 1</td>
+<td style="text-align: right;">13.9</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">14.2 ± 1.3</td>
+<td style="text-align: right;">75,621 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>nested</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">16.5</td>
-<td style="text-align: right;">0.19</td>
-<td style="text-align: right;">16.7 ± 1.4</td>
-<td style="text-align: right;">62,251 × 1</td>
+<td style="text-align: right;">10.2</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">10.3 ± 1</td>
+<td style="text-align: right;">105,631 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>unicode</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">5.42</td>
-<td style="text-align: right;">0.08</td>
-<td style="text-align: right;">5.52 ± 0.89</td>
-<td style="text-align: right;">189,826 × 1</td>
+<td style="text-align: right;">3.65</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">3.71 ± 0.6</td>
+<td style="text-align: right;">148,127 × 2</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>unicode</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">2.94</td>
-<td style="text-align: right;">0.05</td>
-<td style="text-align: right;">3 ± 0.46</td>
-<td style="text-align: right;">176,741 × 2</td>
+<td style="text-align: right;">1.82</td>
+<td style="text-align: right;">0.071</td>
+<td style="text-align: right;">1.85 ± 0.16</td>
+<td style="text-align: right;">59,358 × 10</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>unicode</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">2.9</td>
+<td style="text-align: right;">1.77</td>
 <td style="text-align: right;">0.045</td>
-<td style="text-align: right;">2.94 ± 0.4</td>
-<td style="text-align: right;">178,955 × 2</td>
+<td style="text-align: right;">1.8 ± 0.15</td>
+<td style="text-align: right;">59,475 × 10</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>rich</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">14.8</td>
-<td style="text-align: right;">0.21</td>
-<td style="text-align: right;">15.1 ± 1.4</td>
-<td style="text-align: right;">69,877 × 1</td>
+<td style="text-align: right;">10.5</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">10.7 ± 1.5</td>
+<td style="text-align: right;">104,910 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>rich</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">5.55</td>
-<td style="text-align: right;">0.1</td>
-<td style="text-align: right;">5.65 ± 0.84</td>
-<td style="text-align: right;">189,826 × 1</td>
+<td style="text-align: right;">3.57</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">3.64 ± 0.63</td>
+<td style="text-align: right;">158,756 × 2</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>rich</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">4.38</td>
-<td style="text-align: right;">0.07</td>
-<td style="text-align: right;">4.44 ± 0.53</td>
-<td style="text-align: right;">119,575 × 2</td>
+<td style="text-align: right;">2.82</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">2.87 ± 0.43</td>
+<td style="text-align: right;">198,650 × 2</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td>json (CPython)</td>
-<td style="text-align: right;">50.4</td>
-<td style="text-align: right;">1.1</td>
-<td style="text-align: right;">51.9 ± 4.9</td>
-<td style="text-align: right;">20,419 × 1</td>
+<td style="text-align: right;">44.6</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">45.6 ± 3.8</td>
+<td style="text-align: right;">24,119 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td>orjson (CPython)</td>
-<td style="text-align: right;">47.1</td>
-<td style="text-align: right;">0.92</td>
-<td style="text-align: right;">48.3 ± 4.6</td>
-<td style="text-align: right;">21,878 × 1</td>
+<td style="text-align: right;">41.9</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">42.8 ± 3.3</td>
+<td style="text-align: right;">25,881 × 1</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>exception</td>
 <td>msgspec (CPython)</td>
-<td style="text-align: right;">47.2</td>
-<td style="text-align: right;">0.95</td>
-<td style="text-align: right;">48.5 ± 4.7</td>
-<td style="text-align: right;">21,840 × 1</td>
+<td style="text-align: right;">41.6</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">42.5 ± 3.3</td>
+<td style="text-align: right;">25,715 × 1</td>
 </tr>
 </tbody>
 </table>
@@ -4770,78 +4770,78 @@ the cause of the pauses.</p>
 <td>serialization</td>
 <td>simple</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">6×</td>
-<td style="text-align: right;">9.7×</td>
+<td style="text-align: right;">6.3×</td>
+<td style="text-align: right;">11×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>structured</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">5.3×</td>
-<td style="text-align: right;">5.9×</td>
+<td style="text-align: right;">5.7×</td>
+<td style="text-align: right;">6.8×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>nested</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">2.6×</td>
-<td style="text-align: right;">3.7×</td>
+<td style="text-align: right;">3.2×</td>
+<td style="text-align: right;">4.6×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>unicode</td>
 <td style="text-align: right;">1×</td>
 <td style="text-align: right;">3.4×</td>
-<td style="text-align: right;">3.4×</td>
+<td style="text-align: right;">3.2×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>rich</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">3.9×</td>
-<td style="text-align: right;">6.3×</td>
+<td style="text-align: right;">4.9×</td>
+<td style="text-align: right;">7.4×</td>
 </tr>
 <tr>
 <td>serialization</td>
 <td>exception</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">6.2×</td>
 <td style="text-align: right;">6.6×</td>
+<td style="text-align: right;">7.5×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>simple</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.8×</td>
 <td style="text-align: right;">2×</td>
+<td style="text-align: right;">2.3×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>structured</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.7×</td>
-<td style="text-align: right;">1.8×</td>
+<td style="text-align: right;">2×</td>
+<td style="text-align: right;">2.1×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>nested</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">2.5×</td>
-<td style="text-align: right;">3.6×</td>
+<td style="text-align: right;">3.1×</td>
+<td style="text-align: right;">4.2×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>unicode</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">1.8×</td>
-<td style="text-align: right;">1.9×</td>
+<td style="text-align: right;">2×</td>
+<td style="text-align: right;">2.1×</td>
 </tr>
 <tr>
 <td>formatting</td>
 <td>rich</td>
 <td style="text-align: right;">1×</td>
-<td style="text-align: right;">2.7×</td>
-<td style="text-align: right;">3.4×</td>
+<td style="text-align: right;">2.9×</td>
+<td style="text-align: right;">3.7×</td>
 </tr>
 <tr>
 <td>formatting</td>
