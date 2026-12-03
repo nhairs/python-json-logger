@@ -104,7 +104,7 @@ Thanks @1hakusai1 and @omnigodz
 
 Thanks @cjwatson and @bharel
 
-## [3.1.0](https://github.com/nhairs/python-json-logger/compare/v3.0.1...v3.1.0) - 2023-05-28
+## [3.1.0](https://github.com/nhairs/python-json-logger/compare/v3.0.1...v3.1.0) - 2024-05-28
 
 This splits common funcitonality out to allow supporting other JSON encoders. Although this is a large refactor, backwards compatibility has been maintained.
 
@@ -156,7 +156,7 @@ This splits common funcitonality out to allow supporting other JSON encoders. Al
 - Python 3.7 support dropped
 - `pythonjsonlogger.jsonlogger.JsonFormatter._str_to_fn` replaced with `pythonjsonlogger.core.str_to_object`.
 
-## [3.0.1](https://github.com/nhairs/python-json-logger/compare/v3.0.0...v3.0.1) - 2023-04-01
+## [3.0.1](https://github.com/nhairs/python-json-logger/compare/v3.0.0...v3.0.1) - 2024-04-01
 
 ### Fixes
 
