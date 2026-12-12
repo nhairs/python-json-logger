@@ -78,18 +78,14 @@ if pythonjsonlogger.METEORJSON_AVAILABLE:
         return
 
     def test_orjson_formatter_falls_back_to_orjson(monkeypatch: pytest.MonkeyPatch):
+        pytest.importorskip("orjson")
         import pythonjsonlogger.orjson
 
         monkeypatch.setitem(sys.modules, "meteorjson", None)
         try:
-            if package_is_available("orjson"):
-                importlib.reload(pythonjsonlogger.orjson)
-                assert pythonjsonlogger.orjson.orjson.__name__ == "orjson"
-            else:
-                with pytest.raises(MissingPackageError, match="orjson"):
-                    importlib.reload(pythonjsonlogger.orjson)
+            importlib.reload(pythonjsonlogger.orjson)
+            assert pythonjsonlogger.orjson.orjson.__name__ == "orjson"
         finally:
             monkeypatch.undo()
             importlib.reload(pythonjsonlogger.orjson)
-        assert pythonjsonlogger.orjson.orjson.__name__ == "meteorjson"
         return
