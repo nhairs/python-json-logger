@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI: Use trusted publishing to create PyPI and GitHub releases.
 - Documentation: Quickstart examples are tested to ensure the sample output matches reality.
 - Add support for Python 3.15, PyPy 3.12
+- `OrjsonFormatter` encodes with [meteorjson](https://github.com/trailofbits/meteorjson), the drop-in fork of orjson that fixes orjson's unpatched vulnerabilities, when it is installed, and with orjson otherwise. `ORJSON_AVAILABLE` is true when either package is installed, and the new `METEORJSON_AVAILABLE` tells whether meteorjson is used.
 
 ### Removed
 - `STYLE_STRING_FORMAT_REGEX`, which is no longer used to find `{` style fields. [#75](https://github.com/nhairs/python-json-logger/pull/75)

@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 ## Standard Library
+import importlib
+import sys
 
 ## Installed
 import pytest
@@ -64,4 +66,30 @@ if not pythonjsonlogger.MSGSPEC_AVAILABLE:
     def test_msgspec_import_error():
         with pytest.raises(MissingPackageError, match="msgspec"):
             import pythonjsonlogger.msgspec
+        return
+
+
+if pythonjsonlogger.METEORJSON_AVAILABLE:
+
+    def test_orjson_formatter_prefers_meteorjson():
+        import pythonjsonlogger.orjson
+
+        assert pythonjsonlogger.orjson.orjson.__name__ == "meteorjson"
+        return
+
+    def test_orjson_formatter_falls_back_to_orjson(monkeypatch: pytest.MonkeyPatch):
+        import pythonjsonlogger.orjson
+
+        monkeypatch.setitem(sys.modules, "meteorjson", None)
+        try:
+            if package_is_available("orjson"):
+                importlib.reload(pythonjsonlogger.orjson)
+                assert pythonjsonlogger.orjson.orjson.__name__ == "orjson"
+            else:
+                with pytest.raises(MissingPackageError, match="orjson"):
+                    importlib.reload(pythonjsonlogger.orjson)
+        finally:
+            monkeypatch.undo()
+            importlib.reload(pythonjsonlogger.orjson)
+        assert pythonjsonlogger.orjson.orjson.__name__ == "meteorjson"
         return

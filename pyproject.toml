@@ -47,11 +47,13 @@ benchmark = [
     "pytest<9.2",
     "pytest-benchmark>=5.1,<6",
     "orjson;implementation_name!='pypy'",
+    "meteorjson;implementation_name!='pypy'",
     "msgspec;implementation_name!='pypy'",
 ]
 dev = [
     ## Optional but required for dev
     "orjson;implementation_name!='pypy'",
+    "meteorjson;implementation_name!='pypy'",
     "msgspec;implementation_name!='pypy'",
     ## Lint
     "validate-pyproject[all]",

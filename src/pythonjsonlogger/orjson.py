@@ -1,4 +1,8 @@
-"""JSON Formatter using [orjson](https://github.com/ijl/orjson)"""
+"""JSON Formatter using [orjson](https://github.com/ijl/orjson)
+
+When [meteorjson](https://github.com/trailofbits/meteorjson), the drop-in fork of orjson
+that fixes orjson's unpatched vulnerabilities, is installed it is used instead of orjson.
+"""
 
 ### IMPORTS
 ### ============================================================================
@@ -16,9 +20,12 @@ from . import core
 from . import defaults as d
 from .utils import package_is_available
 
-# We import orjson after checking it is available
-package_is_available("orjson", throw_error=True)
-import orjson  # pylint: disable=wrong-import-position,wrong-import-order
+# We import orjson after checking it is available, preferring the meteorjson fork
+if package_is_available("meteorjson"):
+    import meteorjson as orjson  # pylint: disable=wrong-import-position,wrong-import-order
+else:
+    package_is_available("orjson", throw_error=True)
+    import orjson  # pylint: disable=wrong-import-position,wrong-import-order
 
 
 ### FUNCTIONS
@@ -41,7 +48,10 @@ def orjson_default(obj: Any) -> Any:
 ### CLASSES
 ### ============================================================================
 class OrjsonFormatter(core.BaseJsonFormatter):
-    """JSON formatter using [orjson](https://github.com/ijl/orjson) for encoding."""
+    """JSON formatter using [orjson](https://github.com/ijl/orjson) for encoding.
+
+    Encodes with [meteorjson](https://github.com/trailofbits/meteorjson) instead when it is installed.
+    """
 
     def __init__(
         self,
