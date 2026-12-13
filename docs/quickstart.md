@@ -219,5 +219,5 @@ formatter = JsonFormatter(json_default=my_default)
 
 The following JSON encoders are also supported:
 
-- [orjson](https://github.com/ijl/orjson) - [pythonjsonlogger.orjson.OrjsonFormatter][] (uses [meteorjson](https://github.com/trailofbits/meteorjson) instead when it is installed)
+- [orjson](https://github.com/ijl/orjson) and [meteorjson](https://github.com/trailofbits/meteorjson) - [pythonjsonlogger.orjson.OrjsonFormatter][].
 - [msgspec](https://github.com/jcrist/msgspec) - [pythonjsonlogger.msgspec.MsgspecFormatter][]
