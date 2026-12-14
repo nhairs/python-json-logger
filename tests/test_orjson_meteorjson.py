@@ -28,7 +28,7 @@ if pythonjsonlogger.ORJSON_AVAILABLE:
         return
 
     def test_orjson_warning_suppressed(recwarn: pytest.WarningsRecorder):
-        OrjsonFormatter(supress_orjson_warning=True)
+        OrjsonFormatter(suppress_orjson_warning=True)
         assert len(recwarn) == 0
         return
 
@@ -37,7 +37,7 @@ if pythonjsonlogger.ORJSON_AVAILABLE:
         recwarn: pytest.WarningsRecorder,
     ):
         monkeypatch.setenv("PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING", "1")
-        OrjsonFormatter(supress_orjson_warning=False)
+        OrjsonFormatter(suppress_orjson_warning=False)
         assert len(recwarn) == 0
         return
 

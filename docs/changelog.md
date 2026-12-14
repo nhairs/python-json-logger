@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Development: Replaced MyPy with Pyrefly for type checking
 - CI: Use the published `nopt` package to build and publish releases. [#114](https://github.com/nhairs/python-json-logger/pull/114)
 - `pythonjsonlogger.orjson.OrjsonFormatter` now supports using the [meteorjson](https://github.com/trailofbits/meteorjson). Set `OrjsonFormatter(use_meteorjson=True)` or environment `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=\"1\"`. See https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/ for details. [#118](https://github.com/nhairs/python-json-logger/issues/118)
-  - The formatter also throws a warning describing this when using `orjson`. The warning can be supressed by setting `OrjsonFormatter(supress_orjson_warning=True)` or environment `PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"`.
+  - The formatter also throws a warning describing this when using `orjson`. The warning can be suppressed by setting `OrjsonFormatter(suppress_orjson_warning=True)` or environment `PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"`.
   - `pythonjsonlogger.orjson` now only throws a `MissingPackageError` when instantiating an `OrjsonFormatter` instance that is missing the chosen library.
 
 ### Fixed

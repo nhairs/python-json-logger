@@ -1,7 +1,7 @@
 """JSON Formatter using [orjson](https://github.com/ijl/orjson)
 
 !!! warning
-    Due to unpatched security vulnerbilities in orjson, it is recommended to use the drop-in
+    Due to unpatched security vulnerabilities in orjson, it is recommended to use the drop-in
     replacement [meteorjson](https://github.com/trailofbits/meteorjson).
 
     This can set through the environment by setting `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=1` or
@@ -55,7 +55,7 @@ class OrjsonFormatter(core.BaseJsonFormatter):
         json_default: Callable | None = orjson_default,
         json_indent: bool = False,
         use_meteorjson: bool = False,
-        supress_orjson_warning: bool = False,
+        suppress_orjson_warning: bool = False,
         **kwargs,
     ) -> None:
         """
@@ -65,7 +65,7 @@ class OrjsonFormatter(core.BaseJsonFormatter):
             json_indent: indent output with 2 spaces.
             use_meteorjson: use meteorjson instead of orjson. Is overriden by setting the environment
                 variable `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=1`.
-            supress_orjson_warning: Suppress warnings when using orjson.
+            suppress_orjson_warning: Suppress warnings when using orjson.
             kwargs: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
         """
         super().__init__(*args, **kwargs)
@@ -80,10 +80,10 @@ class OrjsonFormatter(core.BaseJsonFormatter):
         else:
             if (
                 os.environ.get("PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING") != "1"
-                and not supress_orjson_warning
+                and not suppress_orjson_warning
             ):
                 warnings.warn(
-                    'orjson has unpatched security vulnerbilities. It is recommended to use meteorjson instead. Set `OrjsonFormatter(use_meteorjson=True)` or environment `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON="1"`. See https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/ for details. Supress by setting `OrjsonFormatter(supress_orjson_warning=True)` or environment `PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"`.'
+                    'orjson has unpatched security vulnerbilities. It is recommended to use meteorjson instead. Set `OrjsonFormatter(use_meteorjson=True)` or environment `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON="1"`. See https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/ for details. Supress by setting `OrjsonFormatter(suppress_orjson_warning=True)` or environment `PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"`.'
                 )
             package_is_available("orjson", throw_error=True)
             import orjson  # pylint: disable=import-outside-toplevel
