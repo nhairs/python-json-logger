@@ -42,6 +42,16 @@ if pythonjsonlogger.ORJSON_AVAILABLE:
 if pythonjsonlogger.MSGSPEC_AVAILABLE:
     ALL_FORMATTERS.append(MsgspecFormatter)  # type: ignore[unbound-name]
 
+if pythonjsonlogger.METEORJSON_AVAILABLE:
+
+    class MeteorjsonFormatter(OrjsonFormatter):
+        def __init__(self, *args, **kwargs) -> None:
+            kwargs["use_meteorjson"] = True
+            super().__init__(*args, **kwargs)
+            return
+
+    ALL_FORMATTERS.append(MeteorjsonFormatter)
+
 _LOGGER_COUNT = 0
 
 
@@ -700,8 +710,10 @@ def test_rename_reserved_attrs(env: LoggingEnvironment, class_: type[BaseJsonFor
 @freezegun.freeze_time(datetime.datetime(2017, 7, 14, 2, 40))
 @pytest.mark.parametrize("class_", ALL_FORMATTERS)
 def test_default_encoder_with_timestamp(env: LoggingEnvironment, class_: type[BaseJsonFormatter]):
-    if (pythonjsonlogger.ORJSON_AVAILABLE and class_ is OrjsonFormatter) or (
-        pythonjsonlogger.MSGSPEC_AVAILABLE and class_ is MsgspecFormatter
+    if (
+        (pythonjsonlogger.ORJSON_AVAILABLE and class_ is OrjsonFormatter)
+        or (pythonjsonlogger.METEORJSON_AVAILABLE and class_ is MeteorjsonFormatter)
+        or (pythonjsonlogger.MSGSPEC_AVAILABLE and class_ is MsgspecFormatter)
     ):
         # FakeDatetime not supported
         # https://github.com/ijl/orjson/issues/481

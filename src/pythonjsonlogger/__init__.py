@@ -14,4 +14,5 @@ from . import utils
 ### CONSTANTS
 ### ============================================================================
 ORJSON_AVAILABLE = utils.package_is_available("orjson")
+METEORJSON_AVAILABLE = utils.package_is_available("meteorjson")
 MSGSPEC_AVAILABLE = utils.package_is_available("msgspec")

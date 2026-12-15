@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "python-json-logger"
-version = "4.3.0rc1"
+version = "4.3.0rc2"
 description = "JSON Log Formatter for the Python Logging Package"
 authors = [
     {name = "Zakaria Zajac", email = "zak@madzak.com"},
@@ -47,11 +47,13 @@ benchmark = [
     "pytest<9.2",
     "pytest-benchmark>=5.1,<6",
     "orjson;implementation_name!='pypy'",
+    "meteorjson;implementation_name!='pypy'",
     "msgspec;implementation_name!='pypy'",
 ]
 dev = [
     ## Optional but required for dev
     "orjson;implementation_name!='pypy'",
+    "meteorjson;implementation_name!='pypy'",
     "msgspec;implementation_name!='pypy'",
     ## Lint
     "validate-pyproject[all]",
