@@ -2428,10 +2428,16 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">🔗</a></h3>
 <ul>
 <li>Preserve an exception's own notes when encoding exception instances, including exception group summaries. Related to <a href="https://github.com/nhairs/python-json-logger/issues/67">#67</a>.</li>
-<li>Performance: <code>merge_record_extra</code> only reads the values of fields it keeps and checks <code>str</code> keys faster, so formatting a record is ~5-10% faster.</li>
+<li>Performance: <code>merge_record_extra</code> only reads the values of fields it keeps and checks <code>str</code> keys faster, so formatting a record is ~5-10% faster. <a href="https://github.com/nhairs/python-json-logger/pull/113">#113</a></li>
 <li>Development: Constrain the documentation dependency to <code>mkdocs&lt;2</code>. <a href="https://github.com/nhairs/python-json-logger/issues/80">#80</a></li>
 <li>Development: Replaced MyPy with Pyrefly for type checking</li>
 <li>CI: Use the published <code>nopt</code> package to build and publish releases. <a href="https://github.com/nhairs/python-json-logger/pull/114">#114</a></li>
+<li><code>pythonjsonlogger.orjson.OrjsonFormatter</code> now supports using the <a href="https://github.com/trailofbits/meteorjson">meteorjson</a>. Set <code>OrjsonFormatter(use_meteorjson=True)</code> or environment <code>PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=\"1\"</code>. If meteorjson is installed and orjson is not installed will default to meteorjson. <a href="https://github.com/nhairs/python-json-logger/issues/118">#118</a><ul>
+<li>See https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/ for details.</li>
+<li>The formatter throws a warning when attempting to using <code>orjson</code>. It can be suppressed by setting <code>OrjsonFormatter(suppress_orjson_warning=True)</code> or environment <code>PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"</code>.</li>
+<li><code>pythonjsonlogger.orjson</code> now only throws a <code>MissingPackageError</code> when instantiating an <code>OrjsonFormatter</code> instance that is missing the chosen library. Original behaviour was throwing the error during module import.</li>
+</ul>
+</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">🔗</a></h3>
 <ul>
@@ -2439,10 +2445,10 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><code>BaseJsonFormatter.usesTime()</code> now handles comma-separated and sequence formats, honors custom field parsing, and ignores escaped literal <code>asctime</code> fields. <a href="https://github.com/nhairs/python-json-logger/issues/91">#91</a></li>
 <li><code>%</code> style formats no longer treat the escaped literal <code>%%</code> as the start of a field, so <code>"%%(notafield)s"</code> is correctly read as literal text. <a href="https://github.com/nhairs/python-json-logger/pull/75">#75</a></li>
 <li><code>{</code> style formats now use <code>string.Formatter</code> (as <code>logging.StrFormatStyle.validate</code> does) to find fields, so escaped literal braces (<code>{{</code>/<code>}}</code>) are skipped and a conversion (<code>{message!r}</code>) or format spec (<code>{levelname:&gt;8}</code>) is no longer treated as part of the field name. <a href="https://github.com/nhairs/python-json-logger/pull/75">#75</a></li>
-<li><code>defaults</code> is copied on construction like <code>rename_fields</code> and <code>static_fields</code>, so DictConfigurator <code>ext://</code> prefixes are converted and mutating the caller's dict cannot change formatter state.</li>
-<li>A string passed as <code>reserved_attrs</code> raises <code>TypeError</code> instead of being iterated as characters; use a list or tuple of field names.</li>
+<li><code>defaults</code> is copied on construction like <code>rename_fields</code> and <code>static_fields</code>, so DictConfigurator <code>ext://</code> prefixes are converted and mutating the caller's dict cannot change formatter state. <a href="https://github.com/nhairs/python-json-logger/pull/82">#82</a></li>
+<li>A string passed as <code>reserved_attrs</code> raises <code>TypeError</code> instead of being iterated as characters; use a list or tuple of field names. <a href="https://github.com/nhairs/python-json-logger/pull/82">#82</a></li>
 </ul>
-<p>Thanks @dylanpulver, @Gonghan-Princess, @JackyHsu-X, @00200200, @SAY-5, @AryanRG, @g4lb</p>
+<p>Thanks @dylanpulver, @Gonghan-Princess, @JackyHsu-X, @00200200, @SAY-5, @AryanRG, @g4lb, @Reskov</p>
 <h2 id="420-2026-08-15"><a href="https://github.com/nhairs/python-json-logger/compare/v4.1.0...v4.2.0">4.2.0</a> - 2026-08-15<a class="headerlink" href="#420-2026-08-15" title="Permanent link">🔗</a></h2>
 <h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">🔗</a></h3>
 <ul>
