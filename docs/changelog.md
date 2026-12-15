@@ -7,23 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [4.3.0](https://github.com/nhairs/python-json-logger/compare/v4.2.0...v4.3.0) - UNRELEASED
 
 ### Added
+- Add support for Python 3.15, PyPy 3.12
 - CI: Use trusted publishing to create PyPI and GitHub releases.
 - Documentation: Quickstart examples are tested to ensure the sample output matches reality.
-- Add support for Python 3.15, PyPy 3.12
 
 ### Removed
 - `STYLE_STRING_FORMAT_REGEX`, which is no longer used to find `{` style fields. [#75](https://github.com/nhairs/python-json-logger/pull/75)
 
 ### Changed
 - Preserve an exception's own notes when encoding exception instances, including exception group summaries. Related to [#67](https://github.com/nhairs/python-json-logger/issues/67).
+- `pythonjsonlogger.orjson.OrjsonFormatter` now supports using [meteorjson](https://github.com/trailofbits/meteorjson). Set `OrjsonFormatter(use_meteorjson=True)` or environment `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON="1"`. If meteorjson is installed and orjson is not installed will default to meteorjson. [#118](https://github.com/nhairs/python-json-logger/issues/118)
+  - This change is in reponse to unpatched security vulnerabilities in orjson, see https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/ for details.
+  - The formatter throws a warning when attempting to use `orjson`. It can be suppressed by setting `OrjsonFormatter(suppress_orjson_warning=True)` or environment `PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"`.
+  - `pythonjsonlogger.orjson` now only throws a `MissingPackageError` when instantiating an `OrjsonFormatter` instance that is missing the chosen library. Original behaviour was throwing the error during module import.
 - Performance: `merge_record_extra` only reads the values of fields it keeps and checks `str` keys faster, so formatting a record is ~5-10% faster. [#113](https://github.com/nhairs/python-json-logger/pull/113)
 - Development: Constrain the documentation dependency to `mkdocs<2`. [#80](https://github.com/nhairs/python-json-logger/issues/80)
 - Development: Replaced MyPy with Pyrefly for type checking
 - CI: Use the published `nopt` package to build and publish releases. [#114](https://github.com/nhairs/python-json-logger/pull/114)
-- `pythonjsonlogger.orjson.OrjsonFormatter` now supports using the [meteorjson](https://github.com/trailofbits/meteorjson). Set `OrjsonFormatter(use_meteorjson=True)` or environment `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=\"1\"`. If meteorjson is installed and orjson is not installed will default to meteorjson. [#118](https://github.com/nhairs/python-json-logger/issues/118)
-  - See https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/ for details.
-  - The formatter throws a warning when attempting to using `orjson`. It can be suppressed by setting `OrjsonFormatter(suppress_orjson_warning=True)` or environment `PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"`.
-  - `pythonjsonlogger.orjson` now only throws a `MissingPackageError` when instantiating an `OrjsonFormatter` instance that is missing the chosen library. Original behaviour was throwing the error during module import.
 
 ### Fixed
 - `exc_info_as_array=True` now splits cached exception text into lines when a transported log record has no `exc_info` tuple. [#89](https://github.com/nhairs/python-json-logger/issues/89)
