@@ -22,7 +22,8 @@ if pythonjsonlogger.ORJSON_AVAILABLE:
         assert OrjsonFormatter().orjson.__name__ == "orjson"
         return
 
-    def test_orjson_warning():
+    def test_orjson_warning(monkeypatch: pytest.MonkeyPatch):
+        monkeypatch.delenv("PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING", raising=False)
         with pytest.warns(match="orjson has unpatched security vulnerbilities."):
             OrjsonFormatter()
         return

@@ -16,21 +16,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Preserve an exception's own notes when encoding exception instances, including exception group summaries. Related to [#67](https://github.com/nhairs/python-json-logger/issues/67).
-- Performance: `merge_record_extra` only reads the values of fields it keeps and checks `str` keys faster, so formatting a record is ~5-10% faster.
+- Performance: `merge_record_extra` only reads the values of fields it keeps and checks `str` keys faster, so formatting a record is ~5-10% faster. [#113](https://github.com/nhairs/python-json-logger/pull/113)
 - Development: Constrain the documentation dependency to `mkdocs<2`. [#80](https://github.com/nhairs/python-json-logger/issues/80)
 - Development: Replaced MyPy with Pyrefly for type checking
 - CI: Use the published `nopt` package to build and publish releases. [#114](https://github.com/nhairs/python-json-logger/pull/114)
-- `pythonjsonlogger.orjson.OrjsonFormatter` now supports using the [meteorjson](https://github.com/trailofbits/meteorjson). Set `OrjsonFormatter(use_meteorjson=True)` or environment `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=\"1\"`. See https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/ for details. [#118](https://github.com/nhairs/python-json-logger/issues/118)
-  - The formatter also throws a warning describing this when using `orjson`. The warning can be suppressed by setting `OrjsonFormatter(suppress_orjson_warning=True)` or environment `PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"`.
-  - `pythonjsonlogger.orjson` now only throws a `MissingPackageError` when instantiating an `OrjsonFormatter` instance that is missing the chosen library.
+- `pythonjsonlogger.orjson.OrjsonFormatter` now supports using the [meteorjson](https://github.com/trailofbits/meteorjson). Set `OrjsonFormatter(use_meteorjson=True)` or environment `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=\"1\"`. If meteorjson is installed and orjson is not installed will default to meteorjson. [#118](https://github.com/nhairs/python-json-logger/issues/118)
+  - See https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/ for details.
+  - The formatter throws a warning when attempting to using `orjson`. It can be suppressed by setting `OrjsonFormatter(suppress_orjson_warning=True)` or environment `PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"`.
+  - `pythonjsonlogger.orjson` now only throws a `MissingPackageError` when instantiating an `OrjsonFormatter` instance that is missing the chosen library. Original behaviour was throwing the error during module import.
 
 ### Fixed
 - `exc_info_as_array=True` now splits cached exception text into lines when a transported log record has no `exc_info` tuple. [#89](https://github.com/nhairs/python-json-logger/issues/89)
 - `BaseJsonFormatter.usesTime()` now handles comma-separated and sequence formats, honors custom field parsing, and ignores escaped literal `asctime` fields. [#91](https://github.com/nhairs/python-json-logger/issues/91)
 - `%` style formats no longer treat the escaped literal `%%` as the start of a field, so `"%%(notafield)s"` is correctly read as literal text. [#75](https://github.com/nhairs/python-json-logger/pull/75)
 - `{` style formats now use `string.Formatter` (as `logging.StrFormatStyle.validate` does) to find fields, so escaped literal braces (`{{`/`}}`) are skipped and a conversion (`{message!r}`) or format spec (`{levelname:>8}`) is no longer treated as part of the field name. [#75](https://github.com/nhairs/python-json-logger/pull/75)
-- `defaults` is copied on construction like `rename_fields` and `static_fields`, so DictConfigurator `ext://` prefixes are converted and mutating the caller's dict cannot change formatter state.
-- A string passed as `reserved_attrs` raises `TypeError` instead of being iterated as characters; use a list or tuple of field names.
+- `defaults` is copied on construction like `rename_fields` and `static_fields`, so DictConfigurator `ext://` prefixes are converted and mutating the caller's dict cannot change formatter state. [#82](https://github.com/nhairs/python-json-logger/pull/82)
+- A string passed as `reserved_attrs` raises `TypeError` instead of being iterated as characters; use a list or tuple of field names. [#82](https://github.com/nhairs/python-json-logger/pull/82)
 
 Thanks @dylanpulver, @Gonghan-Princess, @JackyHsu-X, @00200200, @SAY-5, @AryanRG, @g4lb, @Reskov
 
