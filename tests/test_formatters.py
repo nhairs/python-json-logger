@@ -26,7 +26,7 @@ import pytest
 import pythonjsonlogger
 import pythonjsonlogger.defaults
 from pythonjsonlogger.core import RESERVED_ATTRS, BaseJsonFormatter, merge_record_extra
-from pythonjsonlogger.json import JsonFormatter
+from pythonjsonlogger.json import JsonEncoder, JsonFormatter
 
 if pythonjsonlogger.ORJSON_AVAILABLE:
     from pythonjsonlogger.orjson import OrjsonFormatter
@@ -1195,4 +1195,40 @@ def test_json_ensure_ascii_false(env: LoggingEnvironment):
     # Note: we don't use env.load_json as we want to know the raw output
     msg = env.buffer.getvalue().split('"message": "', 1)[1].split('"', 1)[0]
     assert msg == "Привет"
+    return
+
+
+def test_json_options_changed_after_first_record():
+    formatter = JsonFormatter()
+    record = logging.makeLogRecord({"msg": "é", "extra": SomeClass(999)})
+    assert r"\u00e9" in formatter.format(record)
+
+    formatter.json_ensure_ascii = False
+    assert "é" in formatter.format(record)
+
+    formatter.json_indent = 2
+    assert formatter.format(record).startswith('{\n  "message"')
+
+    formatter.json_encoder = None
+    formatter.json_default = lambda obj: "first"
+    assert json.loads(formatter.format(record))["extra"] == "first"
+
+    formatter.json_default = lambda obj: "second"
+    assert json.loads(formatter.format(record))["extra"] == "second"
+    return
+
+
+def test_json_custom_encoder_created_for_each_record():
+    class CountingEncoder(JsonEncoder):
+        count = 0
+
+        def default(self, o: Any) -> Any:
+            self.count += 1
+            return self.count
+
+    formatter = JsonFormatter(json_encoder=CountingEncoder)
+    record = logging.makeLogRecord({"msg": "hello", "extra": SomeClass(999)})
+
+    for _ in range(2):
+        assert json.loads(formatter.format(record))["extra"] == 1
     return

@@ -95,17 +95,38 @@ class JsonFormatter(core.BaseJsonFormatter):
         self.json_ensure_ascii = json_ensure_ascii
         if not self.json_encoder and not self.json_default:
             self.json_encoder = JsonEncoder
+        self._cached_encoder: tuple[tuple, json.JSONEncoder] | None = None
         return
 
     def jsonify_log_record(self, log_data: core.LogData) -> str:
         """Returns a json string of the log data."""
-        return self.json_serializer(
+        json_encoder = self.json_encoder
+        json_serializer = self.json_serializer
+        # json.dumps creates a new encoder for each call. Reuse one instead, but not for a custom
+        # encoder class, as its instances may have state.
+        if (json_encoder is JsonEncoder or json_encoder is None) and json_serializer is json.dumps:
+            return self._get_encoder(json_encoder or json.JSONEncoder).encode(log_data)
+
+        return json_serializer(
             log_data,
             default=self.json_default,
-            cls=self.json_encoder,
+            cls=json_encoder,
             indent=self.json_indent,
             ensure_ascii=self.json_ensure_ascii,
         )
+
+    def _get_encoder(self, encoder_class: type[json.JSONEncoder]) -> json.JSONEncoder:
+        """Get the encoder for the current options, which can change after `__init__`."""
+        default = self.json_default
+        indent = self.json_indent
+        ensure_ascii = self.json_ensure_ascii
+        options = (encoder_class, default, indent, ensure_ascii)
+
+        cached = self._cached_encoder
+        if cached is None or cached[0] != options:
+            encoder = encoder_class(default=default, indent=indent, ensure_ascii=ensure_ascii)
+            cached = self._cached_encoder = (options, encoder)
+        return cached[1]
 
 
 ### DEPRECATED COMPATIBILITY

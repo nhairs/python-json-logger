@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - The formatter throws a warning when attempting to use `orjson`. It can be suppressed by setting `OrjsonFormatter(suppress_orjson_warning=True)` or environment `PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"`.
   - `pythonjsonlogger.orjson` now only throws a `MissingPackageError` when instantiating an `OrjsonFormatter` instance that is missing the chosen library. Original behaviour was throwing the error during module import.
 - Performance: `merge_record_extra` only reads the values of fields it keeps and checks `str` keys faster, so formatting a record is ~5-10% faster. [#113](https://github.com/nhairs/python-json-logger/pull/113)
+- Performance: `JsonFormatter` reuses its JSON encoder, so formatting a record is faster. Custom `json_encoder` and `json_serializer` values are used as before.
 - Development: Constrain the documentation dependency to `mkdocs<2`. [#80](https://github.com/nhairs/python-json-logger/issues/80)
 - Development: Replaced MyPy with Pyrefly for type checking
 - CI: Use the published `nopt` package to build and publish releases. [#114](https://github.com/nhairs/python-json-logger/pull/114)
