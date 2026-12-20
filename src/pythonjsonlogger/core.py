@@ -282,7 +282,7 @@ class BaseJsonFormatter(logging.Formatter):
         # user-supplied dict.
         if record.exc_info and not message_dict.get("exc_info"):
             message_dict["exc_info"] = self.formatException(record.exc_info)
-        if not message_dict.get("exc_info") and record.exc_text:
+        if record.exc_text and not message_dict.get("exc_info"):
             message_dict["exc_info"] = (
                 record.exc_text.splitlines() if self.exc_info_as_array else record.exc_text
             )
