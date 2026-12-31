@@ -49,31 +49,45 @@ While PEP 8 covers most naming, we emphasize:
 *   All public modules, classes, functions, and methods **must** have docstrings.
 *   We use `mkdocstrings` for generating API documentation, which defaults to the **Google Python Style Guide** for docstrings. Please adhere to this style. You can find the guide [here](https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings).
 *   Docstrings should clearly explain the purpose, arguments, return values, and any exceptions raised.
-*   **Project Convention:** Use the following markers to indicate changes over time:
-    *   `*New in version_number*`: For features added in a specific version.
-    *   `*Changed in version_number*`: For changes made in a specific version.
-    *   `*Deprecated in version_number*`: For features deprecated in a specific version.
+* **Project Convention:** Use the following markers to indicate changes over time:
+  * `*New in version_number*`: For features added in a specific version.
+  * `*Changed in version_number*`: For intentional changes to existing public behavior.
+  * `*Fixed in version_number*`: For bug fixes that restore expected public behavior.
+  * `*Deprecated in version_number*`: For features deprecated in a specific version.
 
-    Example:
-    ```python
-    def my_function(param1: str, param2: int) -> bool:
-        """Does something interesting.
+  For multiple changes or fixes in one release, put a colon after the closing
+  asterisk, leave a blank line, and align the bullets with the marker.
 
-        Args:
-            param1: The first parameter, a string.
-            param2: The second parameter, an integer.
+  ```python
+  def fits_limit(message: str, limit: int) -> bool:
+      """Check whether a message fits within a byte limit.
 
-        Returns:
-            True if successful, False otherwise.
+      Args:
+          message: The message to check.
+          limit: The maximum number of UTF-8 bytes.
 
-        Raises:
-            ValueError: If param2 is negative.
+      Returns:
+          True if the encoded message fits within the limit.
 
-        *New in 3.1*
-        """
-        # ... function logic ...
-        return True # See 'Return Statements'
-    ```
+      Raises:
+          ValueError: If `limit` is negative.
+
+      *New in 3.1*
+
+      *Changed in 4.0*:
+
+      - Measure the message in UTF-8 bytes instead of characters.
+      - Raise `ValueError` for negative limits.
+
+      *Fixed in 4.0.1*:
+
+      - Accept messages that exactly match the limit.
+      - Count trailing whitespace toward the limit.
+      """
+      if limit < 0:
+          raise ValueError("limit must be nonnegative")
+      return len(message.encode("utf-8")) <= limit
+  ```
 
 ## Type Hinting
 
@@ -122,8 +136,8 @@ This project uses `pytest` for testing. Adherence to good testing practices is c
 
 *   **Test Location:** Tests are located in the `tests/` directory.
 *   **Test Naming:** Test files `test_*.py`; test functions `test_*`.
-*   **Fixtures:** Utilize `pytest` fixtures (`@pytest.fixture`) for setup.
-    *   **Project Pattern:** The `LoggingEnvironment` dataclass and `env` fixture in `tests/test_formatters.py` is a key pattern for testing logger behavior. Adapt this for similar scenarios.
+* **Fixtures:** Utilize `pytest` fixtures (`@pytest.fixture`) for setup.
+  * **Project Pattern:** The `LoggingEnvironment` dataclass and `env` fixture in `tests/test_formatters.py` is a key pattern for testing logger behavior. Adapt this for similar scenarios.
 *   **Parametrization:** Use `@pytest.mark.parametrize` extensively to cover multiple scenarios efficiently.
 *   **Clarity and Focus:** Each test should be focused and its name descriptive.
 *   **Assertions:** Use clear, specific `pytest` assertions.
