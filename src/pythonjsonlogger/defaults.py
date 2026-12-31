@@ -4,6 +4,8 @@ In general functions come in pairs of `use_x_default` and `x_default`, where the
 to determine if you should call the latter.
 
 Most `use_x_default` functions also act as a [`TypeGuard`](https://mypy.readthedocs.io/en/stable/type_narrowing.html#user-defined-type-guards).
+
+*New in 3.1*
 """
 
 ### IMPORTS

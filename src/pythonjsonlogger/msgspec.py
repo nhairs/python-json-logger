@@ -1,4 +1,10 @@
-"""JSON Formatter using [`msgspec`](https://github.com/jcrist/msgspec)"""
+"""JSON Formatter using [`msgspec`](https://github.com/jcrist/msgspec)
+
+*New in 3.1*
+
+*Changed in 3.2*: Importing this module raises `MissingPackageError` if `msgspec`
+is unavailable.
+"""
 
 ### IMPORTS
 ### ============================================================================
@@ -24,7 +30,14 @@ import msgspec.json  # pylint: disable=wrong-import-position,wrong-import-order
 ### FUNCTIONS
 ### ============================================================================
 def msgspec_default(obj: Any) -> Any:
-    """msgspec default encoder function for non-standard types"""
+    """Encode types that the backend does not handle directly.
+
+    Formats exceptions by name and message, tracebacks as text, enum classes as lists
+    of values and other classes by name. The backend handles enum members directly.
+    For unknown objects, tries `str`, then `repr`, then `"__could_not_encode__"`.
+
+    *Changed in 4.3*: Includes the exception's own notes.
+    """
     if d.use_exception_default(obj):
         return d.exception_default(obj)
     if d.use_traceback_default(obj):
@@ -39,7 +52,10 @@ def msgspec_default(obj: Any) -> Any:
 ### CLASSES
 ### ============================================================================
 class MsgspecFormatter(core.BaseJsonFormatter):
-    """JSON formatter using [`msgspec.json.Encoder`](https://jcristharif.com/msgspec/api.html#msgspec.json.Encoder) for encoding."""
+    """JSON formatter using [`msgspec.json.Encoder`](https://jcristharif.com/msgspec/api.html#msgspec.json.Encoder) for encoding.
+
+    *New in 3.1*
+    """
 
     def __init__(
         self,
@@ -52,6 +68,9 @@ class MsgspecFormatter(core.BaseJsonFormatter):
             args: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
             json_default: a function for encoding non-standard objects
             kwargs: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
+
+        *Changed in 4.0*: String import paths for `json_default` are no longer resolved.
+        Pass a callable directly or use an `ext://` reference in `dictConfig`.
         """
         super().__init__(*args, **kwargs)
 
@@ -60,5 +79,8 @@ class MsgspecFormatter(core.BaseJsonFormatter):
         return
 
     def jsonify_log_record(self, log_data: core.LogData) -> str:
-        """Returns a json string of the log data."""
+        """Returns a JSON string of the log data.
+
+        *Changed in 4.0*: Renamed `log_record` to `log_data`.
+        """
         return self._encoder.encode(log_data).decode("utf8")

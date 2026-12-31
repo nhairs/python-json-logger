@@ -1,4 +1,7 @@
-"""Core functionality shared by all JSON loggers"""
+"""Core functionality shared by all JSON loggers.
+
+*New in 3.1*
+"""
 
 ### IMPORTS
 ### ============================================================================
@@ -49,11 +52,10 @@ RESERVED_ATTRS: list[str] = [
 
 These come from the [default attributes of `LogRecord` objects](http://docs.python.org/library/logging.html#logrecord-attributes).
 
-Note:
-    Although considered a constant, this list is dependent on the Python version due to
-    different `LogRecord` objects having different attributes in different Python versions.
-
 *Changed in 3.0*: `RESERVED_ATTRS` is now `list[str]` instead of `tuple[str, ...]`.
+Its contents depend on the Python version.
+
+*Changed in 3.1*: Moved from `pythonjsonlogger.jsonlogger` to `pythonjsonlogger.core`.
 """
 
 if sys.version_info >= (3, 12):
@@ -70,9 +72,11 @@ STYLE_PERCENT_REGEX = re.compile(r"%(?:%|\((?P<named>.+?)\))", re.IGNORECASE)  #
 ## Type Aliases
 ## -----------------------------------------------------------------------------
 LogData: TypeAlias = dict[str, Any]
-"""Type alias
+"""Dictionary of fields to serialize.
 
-*Changed in 4.0*: renamed from `LogRecord` to `LogData`
+*New in 3.1*: Originally named `LogRecord`.
+
+*Changed in 4.0*: Renamed to `LogData`.
 """
 
 
@@ -90,11 +94,14 @@ def merge_record_extra(
     Args:
         record: logging.LogRecord
         target: dict to update
-        reserved: dict or list with reserved keys to skip
+        reserved: container of keys to skip
         rename_fields: an optional dict, used to rename field names in the output.
             e.g. Rename `levelname` to `log.level`: `{'levelname': 'log.level'}`
 
-    *Changed in 3.1*: `reserved` is now `Container[str]`.
+    *Changed in 3.1*: Moved from `pythonjsonlogger.jsonlogger` to `pythonjsonlogger.core`.
+    The `reserved` parameter now accepts any `Container[str]`.
+
+    *Changed in 4.3*: Only reads values for fields included in the output.
     """
     if rename_fields is None:
         rename_fields = {}
@@ -171,25 +178,33 @@ class BaseJsonFormatter(logging.Formatter):
                 including cached exception text in records received over a transport.
             stack_info_as_array: break the stack_info into a list of lines based on line breaks.
 
+        Raises:
+            TypeError: If `reserved_attrs` is a string.
+
         *Changed in 3.1*:
 
-        - you can now use custom values for style by setting validate to `False`.
-          The value is stored in `self._style` as a string. The `parse` method will need to be
-          overridden in order to support the new style.
+        - Set `validate=False` to skip standard format validation or use a custom style.
+          For a custom style, override `parse` to handle the style string in `self._style`.
         - Renaming fields now preserves the order that fields were added in and avoids adding
           missing fields. The original behaviour, missing fields have a value of `None`, is still
           available by setting `rename_fields_keep_missing` to `True`.
 
-        *Changed in 3.2*: `defaults` argument is no longer ignored.
+        *Changed in 3.2*: The formatter now adds `defaults` before other fields instead of ignoring it.
 
-        *Added in 3.3*: `exc_info_as_array` and `stack_info_as_array` options are added.
+        *New in 3.3*: `exc_info_as_array` and `stack_info_as_array`.
 
-        *Added in 4.0*:
+        *Changed in 4.0*:
 
-        - `fmt` now supports comma separated lists (`style=","`). Note that this style is specific
-          to `python-json-logger` and thus care should be taken to not to pass this format to other
-          logging Formatter implementations.
+        - `fmt` now supports comma-separated lists (`style=","`). This style is specific
+          to `python-json-logger`.
         - `fmt` now supports sequences of strings (e.g. lists and tuples) of field names.
+        - `rename_fields` and `static_fields` now resolve `dictConfig` prefixes such as `ext://`.
+
+        *Changed in 4.3*:
+
+        - The formatter makes a shallow copy of `defaults` and resolves `dictConfig` prefixes
+          in its values, just as it does for `rename_fields` and `static_fields`.
+        - Passing a string as `reserved_attrs` now raises `TypeError`.
         """
         ## logging.Formatter compatibility
         ## ---------------------------------------------------------------------
@@ -250,7 +265,11 @@ class BaseJsonFormatter(logging.Formatter):
         return
 
     def usesTime(self) -> bool:
-        """Return whether the parsed format fields include `asctime`."""
+        """Return whether the parsed format fields include `asctime`.
+
+        *Changed in 4.3*: Uses the parsed fields for comma-separated, sequence and custom
+        formats and ignores escaped literals.
+        """
         return "asctime" in self._required_fields
 
     def format(self, record: logging.LogRecord) -> str:
@@ -262,8 +281,11 @@ class BaseJsonFormatter(logging.Formatter):
         Args:
             record: the record to format
 
-        *Changed in 4.2.0*: a `dict` `record.msg` is copied instead of modified
+        *Changed in 4.2*: a `dict` `record.msg` is copied instead of modified
         in place.
+
+        *Changed in 4.3*: With `exc_info_as_array=True`, cached `exc_text` is also split
+        into lines when the record has no `exc_info` tuple.
         """
         message_dict: dict[str, Any] = {}
         # TODO: logging.LogRecord.msg and logging.LogRecord.message in typeshed
@@ -310,6 +332,14 @@ class BaseJsonFormatter(logging.Formatter):
 
         Returns:
             list of fields to be extracted and serialized
+
+        *Changed in 4.0*: Supports comma-separated fields. Sequence formats bypass parsing.
+
+        *Changed in 4.2*: The `$` style recognizes both `$name` and `${name}`.
+
+        *Changed in 4.3*: The `%` style skips escaped `%%`. The `{` style uses
+        `string.Formatter` to skip escaped braces and separate field names from
+        conversions and format specifications.
         """
         if self._fmt is None:
             return []
@@ -439,7 +469,7 @@ class BaseJsonFormatter(logging.Formatter):
     def formatException(self, ei) -> str | list[str]:  # type: ignore[override]
         """Format and return the specified exception information.
 
-        If exc_info_as_array is set to True, This method returns an array of strings.
+        *Changed in 3.3*: Returns a list of lines when `exc_info_as_array=True`.
         """
         exception_info_str = super().formatException(ei)
         return exception_info_str.splitlines() if self.exc_info_as_array else exception_info_str
@@ -447,7 +477,7 @@ class BaseJsonFormatter(logging.Formatter):
     def formatStack(self, stack_info) -> str | list[str]:  # type: ignore[override]
         """Format and return the specified stack information.
 
-        If stack_info_as_array is set to True, This method returns an array of strings.
+        *Changed in 3.3*: Returns a list of lines when `stack_info_as_array=True`.
         """
         stack_info_str = super().formatStack(stack_info)
         return stack_info_str.splitlines() if self.stack_info_as_array else stack_info_str

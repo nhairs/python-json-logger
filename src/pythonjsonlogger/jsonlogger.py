@@ -1,6 +1,10 @@
 """Stub module retained for compatibility.
 
-It retains access to old names whilst sending deprecation warnings.
+*Deprecated in 3.1*: Import `JsonFormatter` and `JsonEncoder` from
+`pythonjsonlogger.json`. Import `RESERVED_ATTRS` and `merge_record_extra` from
+`pythonjsonlogger.core`. This module does not export `merge_record_extra`.
+
+*Changed in 3.2.1*: Restored support for `import pythonjsonlogger.jsonlogger`.
 """
 
 # pylint: disable=wrong-import-position,unused-import
