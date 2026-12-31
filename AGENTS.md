@@ -41,7 +41,7 @@ uvx tox
 ```
 
 Before pushing, follow the [pull request checklist](docs/contributing.md#3-checklist)
-for tests, docstrings, version changes, and [changelog](docs/changelog.md) entries.
+for tests, docstring version markers, version changes, and [changelog](docs/changelog.md) entries.
 
 ## Maintain this guidance
 
