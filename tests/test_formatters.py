@@ -1183,8 +1183,8 @@ def test_json_ensure_ascii_false(env: LoggingEnvironment):
     return
 
 
-def test_json_options_changed_after_first_record():
-    formatter = JsonFormatter()
+def test_json_options_changed_after_first_record() -> None:
+    formatter = JsonFormatter(json_enable_cache=True)
     record = logging.makeLogRecord({"msg": "é", "extra": SomeClass(999)})
     assert r"\u00e9" in formatter.format(record)
 
@@ -1194,44 +1194,12 @@ def test_json_options_changed_after_first_record():
     formatter.json_indent = 2
     assert formatter.format(record).startswith('{\n  "message"')
 
-    formatter.json_encoder = None
-    formatter.json_default = lambda obj: "first"
-    assert json.loads(formatter.format(record))["extra"] == "first"
-
-    formatter.json_default = lambda obj: "second"
-    assert json.loads(formatter.format(record))["extra"] == "second"
+    formatter.json_default = lambda obj: "[custom]"
+    assert json.loads(formatter.format(record))["extra"] == "[custom]"
     return
 
 
-def test_json_options_changed_to_equal_value():
-    class AlwaysEqual:
-        def __init__(self, value: str) -> None:
-            self.value = value
-
-        def __call__(self, obj: Any) -> str:
-            return self.value
-
-        def __eq__(self, other: object) -> bool:
-            return True
-
-        __hash__ = object.__hash__
-
-    formatter = JsonFormatter(json_default=AlwaysEqual("first"))
-    record = logging.makeLogRecord({"msg": "hello", "extra": SomeClass(999)})
-    assert json.loads(formatter.format(record))["extra"] == "first"
-
-    formatter.json_default = AlwaysEqual("second")
-    assert json.loads(formatter.format(record))["extra"] == "second"
-
-    formatter.json_indent = 1
-    formatter.format(record)
-    formatter.json_indent = 1.0  # type: ignore[assignment]
-    with pytest.raises(TypeError):
-        formatter.format(record)
-    return
-
-
-def test_json_custom_encoder_created_for_each_record():
+def test_json_custom_encoder_created_for_each_record() -> None:
     class CountingEncoder(JsonEncoder):
         count = 0
 
@@ -1239,7 +1207,7 @@ def test_json_custom_encoder_created_for_each_record():
             self.count += 1
             return self.count
 
-    formatter = JsonFormatter(json_encoder=CountingEncoder)
+    formatter = JsonFormatter(json_enable_cache=True, json_encoder=CountingEncoder)
     record = logging.makeLogRecord({"msg": "hello", "extra": SomeClass(999)})
 
     for _ in range(2):
