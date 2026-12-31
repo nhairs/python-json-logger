@@ -87,8 +87,7 @@ class OrjsonFormatter(core.BaseJsonFormatter):
             kwargs: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
 
         Raises:
-            MissingPackageError: If meteorjson is requested but unavailable, or neither
-                backend is installed.
+            MissingPackageError: when a required backend package is missing.
 
         *Changed in 4.0*: String import paths for `json_default` are no longer resolved.
         Pass a callable directly or use an `ext://` reference in `dictConfig`.
