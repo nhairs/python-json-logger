@@ -75,15 +75,21 @@ class _DataclassInstance(Protocol):  # pylint: disable=too-few-public-methods
 
 
 def use_dataclass_default(obj: Any) -> TypeGuard[_DataclassInstance]:
-    """Default check function for dataclass instances"""
+    """Return `True` for dataclass instances and `False` for classes and other objects.
+
+    *Changed in 4.3*: This function now acts as a `TypeGuard`. When it returns
+    `True`, type checkers narrow `obj` to a dataclass instance.
+    """
     return dataclasses.is_dataclass(obj) and not isinstance(obj, type)
 
 
 def dataclass_default(obj: _DataclassInstance) -> dict[str, Any]:
-    """Default function for dataclass instances
+    """Convert a dataclass instance to a dictionary.
 
     Args:
-        obj: object to handle
+        obj: A dataclass instance.
+
+    *Changed in 4.3*: The `obj` annotation now specifies a dataclass instance.
     """
     return dataclasses.asdict(obj)
 
