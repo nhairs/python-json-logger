@@ -32,11 +32,9 @@ import msgspec.json  # pylint: disable=wrong-import-position,wrong-import-order
 def msgspec_default(obj: Any) -> Any:
     """Encode types that the backend does not handle directly.
 
-    Formats exceptions by name and message, tracebacks as text, enum classes as lists
-    of values and other classes by name. The backend handles enum members directly.
-    For unknown objects, tries `str`, then `repr`, then `"__could_not_encode__"`.
-
-    *Changed in 4.3*: Includes the exception's own notes.
+    The [default encoding functions][pythonjsonlogger.defaults] handle exceptions,
+    tracebacks, enums, and classes. Other objects use
+    [unknown_default][pythonjsonlogger.defaults.unknown_default].
     """
     if d.use_exception_default(obj):
         return d.exception_default(obj)

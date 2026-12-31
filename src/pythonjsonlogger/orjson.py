@@ -11,11 +11,8 @@
 
 *New in 3.1*
 
-*Changed in 3.2*: Importing this module raised `MissingPackageError` if `orjson`
-was unavailable.
-
-*Changed in 4.3*: The formatter checks for the selected package at construction
-time. Importing this module no longer requires either backend.
+*Changed in 3.2*: If `orjson` is required but unavailable, the library raises
+[MissingPackageError][pythonjsonlogger.exception.MissingPackageError].
 """
 
 ### IMPORTS
@@ -44,12 +41,9 @@ from .utils import package_is_available
 def orjson_default(obj: Any) -> Any:
     """Encode types that the backend does not handle directly.
 
-    Formats exceptions by name and message, tracebacks as text, enum classes as lists
-    of values and other classes by name. Encodes bytes as URL-safe Base64 and
-    enum members by value.
-    For unknown objects, tries `str`, then `repr`, then `"__could_not_encode__"`.
-
-    *Changed in 4.3*: Includes the exception's own notes.
+    The [default encoding functions][pythonjsonlogger.defaults] handle exceptions,
+    tracebacks, bytes, enums, and classes. Other objects use
+    [unknown_default][pythonjsonlogger.defaults.unknown_default].
     """
     if d.use_exception_default(obj):
         return d.exception_default(obj)

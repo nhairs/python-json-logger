@@ -72,11 +72,11 @@ STYLE_PERCENT_REGEX = re.compile(r"%(?:%|\((?P<named>.+?)\))", re.IGNORECASE)  #
 ## Type Aliases
 ## -----------------------------------------------------------------------------
 LogData: TypeAlias = dict[str, Any]
-"""Dictionary of fields to serialize.
+"""Type alias for the dictionary of fields to serialise.
 
-*New in 3.1*: Originally named `LogRecord`.
+*New in 3.1*
 
-*Changed in 4.0*: Renamed to `LogData`.
+*Changed in 4.0*: Renamed from `LogRecord` to `LogData`.
 """
 
 
@@ -100,8 +100,6 @@ def merge_record_extra(
 
     *Changed in 3.1*: Moved from `pythonjsonlogger.jsonlogger` to `pythonjsonlogger.core`.
     The `reserved` parameter now accepts any `Container[str]`.
-
-    *Changed in 4.3*: Only reads values for fields included in the output.
     """
     if rename_fields is None:
         rename_fields = {}
@@ -200,11 +198,7 @@ class BaseJsonFormatter(logging.Formatter):
         - `fmt` now supports sequences of strings (e.g. lists and tuples) of field names.
         - `rename_fields` and `static_fields` now resolve `dictConfig` prefixes such as `ext://`.
 
-        *Changed in 4.3*:
-
-        - The formatter makes a shallow copy of `defaults` and resolves `dictConfig` prefixes
-          in its values, just as it does for `rename_fields` and `static_fields`.
-        - Passing a string as `reserved_attrs` now raises `TypeError`.
+        *Changed in 4.3*: Passing a string as `reserved_attrs` now raises `TypeError`.
         """
         ## logging.Formatter compatibility
         ## ---------------------------------------------------------------------
@@ -265,11 +259,7 @@ class BaseJsonFormatter(logging.Formatter):
         return
 
     def usesTime(self) -> bool:
-        """Return whether the parsed format fields include `asctime`.
-
-        *Changed in 4.3*: Uses the parsed fields for comma-separated, sequence and custom
-        formats and ignores escaped literals.
-        """
+        """Return whether the parsed format fields include `asctime`."""
         return "asctime" in self._required_fields
 
     def format(self, record: logging.LogRecord) -> str:
@@ -332,14 +322,6 @@ class BaseJsonFormatter(logging.Formatter):
 
         Returns:
             list of fields to be extracted and serialized
-
-        *Changed in 4.0*: Supports comma-separated fields. Sequence formats bypass parsing.
-
-        *Changed in 4.2*: The `$` style recognizes both `$name` and `${name}`.
-
-        *Changed in 4.3*: The `%` style skips escaped `%%`. The `{` style uses
-        `string.Formatter` to skip escaped braces and separate field names from
-        conversions and format specifications.
         """
         if self._fmt is None:
             return []
