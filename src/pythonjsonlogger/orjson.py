@@ -4,10 +4,15 @@
     Due to unpatched security vulnerabilities in orjson, it is recommended to use the drop-in
     replacement [meteorjson](https://github.com/trailofbits/meteorjson).
 
-    See [Change Log](../../../changelog) for details.
+    See [Change Log](../../changelog.md) for details.
 
-    This can set through the environment by setting `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=1` or
-    through python by setting `OrjsonFormatter(use_meteorjson=True)`
+    Select meteorjson by setting `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=1` or
+    by passing `OrjsonFormatter(use_meteorjson=True)`.
+
+*New in 3.1*
+
+*Changed in 3.2*: If `orjson` is required but unavailable, the library raises
+[MissingPackageError][pythonjsonlogger.exception.MissingPackageError].
 """
 
 ### IMPORTS
@@ -34,7 +39,12 @@ from .utils import package_is_available
 ### FUNCTIONS
 ### ============================================================================
 def orjson_default(obj: Any) -> Any:
-    """orjson default encoder function for non-standard types"""
+    """Encode types that the backend does not handle directly.
+
+    The [default encoding functions][pythonjsonlogger.defaults] handle exceptions,
+    tracebacks, bytes, enums, and classes. Other objects use
+    [unknown_default][pythonjsonlogger.defaults.unknown_default].
+    """
     if d.use_exception_default(obj):
         return d.exception_default(obj)
     if d.use_traceback_default(obj):
@@ -51,7 +61,10 @@ def orjson_default(obj: Any) -> Any:
 ### CLASSES
 ### ============================================================================
 class OrjsonFormatter(core.BaseJsonFormatter):
-    """JSON formatter using [orjson](https://github.com/ijl/orjson) for encoding."""
+    """JSON formatter using [orjson](https://github.com/ijl/orjson) or meteorjson for encoding.
+
+    *New in 3.1*
+    """
 
     def __init__(
         self,
@@ -67,11 +80,21 @@ class OrjsonFormatter(core.BaseJsonFormatter):
             args: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
             json_default: a function for encoding non-standard objects
             json_indent: indent output with 2 spaces.
-            use_meteorjson: use meteorjson instead of orjson. Is overriden by setting the environment
+            use_meteorjson: use meteorjson instead of orjson. Also enabled by the environment
                 variable `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=1`.
-            suppress_orjson_warning: Suppress warnings when using orjson. Is overriden by setting the
+            suppress_orjson_warning: Suppress warnings when using orjson. Also enabled by the
                 environment variable `PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"`.
             kwargs: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
+
+        Raises:
+            MissingPackageError: when a required backend package is missing.
+
+        *Changed in 4.0*: String import paths for `json_default` are no longer resolved.
+        Pass a callable directly or use an `ext://` reference in `dictConfig`.
+
+        *Changed in 4.3*: Use `use_meteorjson` to select meteorjson. By default the
+        formatter prefers orjson and falls back to meteorjson if orjson is unavailable.
+        Attempting to use orjson emits a warning unless `suppress_orjson_warning` is set.
         """
         super().__init__(*args, **kwargs)
 
@@ -118,7 +141,10 @@ class OrjsonFormatter(core.BaseJsonFormatter):
         return
 
     def jsonify_log_record(self, log_data: core.LogData) -> str:
-        """Returns a json string of the log data."""
+        """Returns a JSON string of the log data.
+
+        *Changed in 4.0*: Renamed `log_record` to `log_data`.
+        """
         opt = self.orjson.OPT_NON_STR_KEYS
         if self.json_indent:
             opt |= self.orjson.OPT_INDENT_2

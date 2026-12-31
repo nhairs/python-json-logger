@@ -17,8 +17,10 @@ nav:
   - benchmarking.md
   - changelog.md
   - security.md
-  - contributing.md
-  - releasing.md
+  - Contributing:
+    - Contributing Guide: contributing.md
+    - style-guide.md
+    - Release Checklist: releasing.md
   - API Reference:
     - ... | reference/pythonjsonlogger/*
 

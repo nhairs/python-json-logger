@@ -155,9 +155,9 @@ This splits common funcitonality out to allow supporting other JSON encoders. Al
 ### Deprecated
 - `pythonjsonlogger.jsonlogger` is now `pythonjsonlogger.json`
 - `pythonjsonlogger.jsonlogger.RESERVED_ATTRS` is now `pythonjsonlogger.core.RESERVED_ATTRS`.
-- `pythonjsonlogger.jsonlogger.merge_record_extra` is now `pythonjsonlogger.core.merge_record_extra`.
 
 ### Removed
+- `pythonjsonlogger.jsonlogger.merge_record_extra` moved to `pythonjsonlogger.core.merge_record_extra`. The old import path is no longer available.
 - Python 3.7 support dropped
 - `pythonjsonlogger.jsonlogger.JsonFormatter._str_to_fn` replaced with `pythonjsonlogger.core.str_to_object`.
 

@@ -1,4 +1,7 @@
-"""Utilities for Python JSON Logger"""
+"""Utilities for Python JSON Logger.
+
+*New in 3.2*
+"""
 
 ### IMPORTS
 ### ============================================================================
@@ -19,7 +22,7 @@ from .exception import MissingPackageError
 def package_is_available(
     name: str, *, throw_error: bool = False, extras_name: str | None = None
 ) -> bool:
-    """Determine if the given package is available for import.
+    """Determine if the given package is available without importing it.
 
     Args:
         name: Import name of the package to check.
