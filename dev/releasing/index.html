@@ -642,6 +642,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#check-python-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check Python support
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#approve-publication" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1096,6 +1107,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#check-python-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check Python support
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#approve-publication" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1140,6 +1162,7 @@
 <h1 id="release-checklist">Release checklist<a class="headerlink" href="#release-checklist" title="Permanent link">🔗</a></h1>
 <h2 id="prepare-the-release">Prepare the release<a class="headerlink" href="#prepare-the-release" title="Permanent link">🔗</a></h2>
 <ol>
+<li>Run the <a href="#check-python-support">Python support assessment</a> and review the minimum version.</li>
 <li>Set <code>project.version</code> in <code>pyproject.toml</code>.</li>
 <li>Update the base-version section in <code>docs/changelog.md</code>. Use <code>UNRELEASED</code> for
    development and prerelease versions, or <code>YYYY-MM-DD</code> for a final release.</li>
@@ -1150,6 +1173,26 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>tag<span class="w"> </span>v4.3.0rc1
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>v4.3.0rc1
 </code></pre></div>
+<h2 id="check-python-support">Check Python support<a class="headerlink" href="#check-python-support" title="Permanent link">🔗</a></h2>
+<p>From the repository root, run the assessment with Python 3.11 or later.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>scripts/check_python_support.py
+</code></pre></div>
+<p>The script fetches daily downloads from PyPI Stats and release dates from
+endoflife.date. It uses the latest 90 consecutive days ending before today
+in UTC. Check the dates in the report for any delay in the download data.</p>
+<p>For offline use, save both JSON responses on a connected machine and copy
+them to the repository root.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://pypistats.org/api/packages/python-json-logger/python_minor<span class="w"> </span>-o<span class="w"> </span>downloads.json
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://endoflife.date/api/v1/products/python<span class="w"> </span>-o<span class="w"> </span>python.json
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>python<span class="w"> </span>scripts/check_python_support.py<span class="w"> </span>--downloads<span class="w"> </span>downloads.json<span class="w"> </span>--lifecycle<span class="w"> </span>python.json
+</code></pre></div>
+<p>Review the recommended minimum against <code>project.requires-python</code>, the
+<a href="../security/">security policy</a>, and the
+<a href="../contributing/#versioning-and-breaking-compatibility">feature compatibility requirements</a>.
+The report includes unknown downloads in the total. It uses the exact share
+to decide whether an end-of-life version exceeds 5%, even when the table
+rounds the share to 5.00%. Prereleases and versions with unknown status
+are excluded from the recommendation.</p>
 <h2 id="approve-publication">Approve publication<a class="headerlink" href="#approve-publication" title="Permanent link">🔗</a></h2>
 <p>When the Release workflow requests approval, review the release notes and
 built distributions in its <code>release-bundle</code> artifact, then approve the <code>pypi</code>
