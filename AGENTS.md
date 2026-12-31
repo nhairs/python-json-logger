@@ -1,11 +1,11 @@
 # Python JSON Logger Agent Instructions
 
-Before starting work, read and follow the [Generative AI Policy](docs/contributing.md#generative-ai-policy).
+Before starting work, read and follow the [Generative AI Policy](docs/contributing/index.md#generative-ai-policy).
 A human must supervise the work and take responsibility for the contribution.
 Leave communication with maintainers to humans unless a policy exception applies.
 Use the policy's disclosure template to declare AI use in issues and pull requests.
 
-Read the [project overview](README.md) and follow the [contribution guide](docs/contributing.md).
+Read the [project overview](README.md) and follow the [contribution guide](docs/contributing/index.md).
 Before writing Python, read the [style guide](docs/style-guide.md) and match local conventions.
 
 ## Repository layout
@@ -40,7 +40,7 @@ uvx tox -e lint
 uvx tox
 ```
 
-Before pushing, follow the [pull request checklist](docs/contributing.md#3-checklist)
+Before pushing, follow the [pull request checklist](docs/contributing/index.md#3-checklist)
 for tests, docstring version markers, version changes, and [changelog](docs/changelog.md) entries.
 
 ## Maintain this guidance

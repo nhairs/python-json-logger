@@ -18,7 +18,7 @@ nav:
   - changelog.md
   - security.md
   - Contributing:
-    - Contribution Guide: contributing.md
+    - contributing/index.md
     - style-guide.md
   - releasing.md
   - API Reference:

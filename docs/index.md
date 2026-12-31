@@ -50,7 +50,7 @@ logger.info("Logging using python-json-logger!", extra={"more_data": True})
 *   **[Quickstart Guide](quickstart.md):** For installation and basic setup.
 *   **[Cookbook](cookbook.md):** For more advanced usage patterns and recipes.
 *   **API Reference:** Dive into the details of specific formatters, functions, and classes (see navigation menu).
-*   **[Contributing Guidelines](contributing.md):** If you'd like to contribute to the project.
+*   **[Contributing Guidelines](contributing/index.md):** If you'd like to contribute to the project.
 *   **[Changelog](changelog.md):** To see what's new in recent versions.
 
 ## Project Information
