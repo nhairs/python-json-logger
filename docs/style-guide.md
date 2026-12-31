@@ -55,25 +55,38 @@ While PEP 8 covers most naming, we emphasize:
   * `*Fixed in version_number*`: For bug fixes that restore expected public behavior.
   * `*Deprecated in version_number*`: For features deprecated in a specific version.
 
-  Example:
+  For multiple changes or fixes in one release, put a colon after the closing
+  asterisk, leave a blank line, and align the bullets with the marker.
+
   ```python
-  def my_function(param1: str, param2: int) -> bool:
-      """Does something interesting.
+  def fits_limit(message: str, limit: int) -> bool:
+      """Check whether a message fits within a byte limit.
 
       Args:
-          param1: The first parameter, a string.
-          param2: The second parameter, an integer.
+          message: The message to check.
+          limit: The maximum number of UTF-8 bytes.
 
       Returns:
-          True if successful, False otherwise.
+          True if the encoded message fits within the limit.
 
       Raises:
-          ValueError: If param2 is negative.
+          ValueError: If `limit` is negative.
 
       *New in 3.1*
+
+      *Changed in 4.0*:
+
+      - Measure the message in UTF-8 bytes instead of characters.
+      - Raise `ValueError` for negative limits.
+
+      *Fixed in 4.0.1*:
+
+      - Accept messages that exactly match the limit.
+      - Count trailing whitespace toward the limit.
       """
-      # ... function logic ...
-      return True # See 'Return Statements'
+      if limit < 0:
+          raise ValueError("limit must be nonnegative")
+      return len(message.encode("utf-8")) <= limit
   ```
 
 ## Type Hinting
