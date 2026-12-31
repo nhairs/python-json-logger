@@ -4,7 +4,7 @@
 `pythonjsonlogger.json`. Import `RESERVED_ATTRS` and `merge_record_extra` from
 `pythonjsonlogger.core`. This module does not export `merge_record_extra`.
 
-*Changed in 3.2.1*: Restored support for `import pythonjsonlogger.jsonlogger`.
+*Fixed in 3.2.1*: Restored support for `import pythonjsonlogger.jsonlogger`.
 """
 
 # pylint: disable=wrong-import-position,unused-import

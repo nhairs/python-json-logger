@@ -198,7 +198,7 @@ class BaseJsonFormatter(logging.Formatter):
         - `fmt` now supports sequences of strings (e.g. lists and tuples) of field names.
         - `rename_fields` and `static_fields` now resolve `dictConfig` prefixes such as `ext://`.
 
-        *Changed in 4.3*: Passing a string as `reserved_attrs` now raises `TypeError`.
+        *Fixed in 4.3*: Passing a string as `reserved_attrs` now raises `TypeError`.
         """
         ## logging.Formatter compatibility
         ## ---------------------------------------------------------------------
@@ -274,7 +274,7 @@ class BaseJsonFormatter(logging.Formatter):
         *Changed in 4.2*: a `dict` `record.msg` is copied instead of modified
         in place.
 
-        *Changed in 4.3*: With `exc_info_as_array=True`, cached `exc_text` is also split
+        *Fixed in 4.3*: With `exc_info_as_array=True`, cached `exc_text` is also split
         into lines when the record has no `exc_info` tuple.
         """
         message_dict: dict[str, Any] = {}

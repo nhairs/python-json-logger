@@ -100,7 +100,7 @@ class JsonFormatter(core.BaseJsonFormatter):
             json_ensure_ascii: `ensure_ascii` parameter for the `json_serializer`
             kwargs: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
 
-        *Changed in 3.0.1*: Corrected `json_serialiser` to `json_serializer`.
+        *Fixed in 3.0.1*: Corrected `json_serialiser` to `json_serializer`.
 
         *Changed in 4.0*: String import paths for `json_default`, `json_encoder`, and
         `json_serializer` are no longer resolved. Pass callables directly or use
