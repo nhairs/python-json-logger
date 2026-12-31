@@ -68,23 +68,24 @@ class OrjsonFormatter(core.BaseJsonFormatter):
 
     def __init__(
         self,
-        *args: Any,
+        *args,
         json_default: Callable | None = orjson_default,
         json_indent: bool = False,
         use_meteorjson: bool = False,
         suppress_orjson_warning: bool = False,
-        **kwargs: Any,
+        **kwargs,
     ) -> None:
         """
+        The formatter forwards `*args` and `**kwargs` to
+        [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter].
+
         Args:
-            args: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
             json_default: a function for encoding non-standard objects
             json_indent: indent output with 2 spaces.
             use_meteorjson: use meteorjson instead of orjson. Also enabled by the environment
                 variable `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=1`.
             suppress_orjson_warning: Suppress warnings when using orjson. Also enabled by the
                 environment variable `PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"`.
-            kwargs: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
 
         Raises:
             MissingPackageError: when a required backend package is missing.

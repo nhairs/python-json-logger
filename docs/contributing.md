@@ -115,7 +115,7 @@ mkdocs serve
 # grip
 ```
 
-To check the documentation locally with the same migration notices hidden as in the publishing workflow, run the following command. Strict mode still fails on build warnings.
+To check the documentation locally with the same migration notices hidden as in `scripts/publish_docs.py`, run the following command. Strict mode still fails on build warnings.
 
 ```shell
 NO_MKDOCS_2_WARNING=1 DISABLE_MKDOCS_2_WARNING=true uv run mkdocs build --strict

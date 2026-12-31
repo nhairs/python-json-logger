@@ -19,7 +19,7 @@ import dataclasses
 import datetime
 import enum
 from types import TracebackType
-from typing import Any, TypeGuard
+from typing import Any, ClassVar, Protocol, TypeGuard
 import traceback
 import uuid
 
@@ -68,12 +68,18 @@ def type_default(obj: type) -> str:
 
 ## Dataclasses
 ## -----------------------------------------------------------------------------
-def use_dataclass_default(obj: Any) -> bool:
+class _DataclassInstance(Protocol):  # pylint: disable=too-few-public-methods
+    """Match the dataclass instance protocol used by dataclasses.asdict."""
+
+    __dataclass_fields__: ClassVar[dict[str, dataclasses.Field[Any]]]
+
+
+def use_dataclass_default(obj: Any) -> TypeGuard[_DataclassInstance]:
     """Default check function for dataclass instances"""
     return dataclasses.is_dataclass(obj) and not isinstance(obj, type)
 
 
-def dataclass_default(obj: Any) -> dict[str, Any]:
+def dataclass_default(obj: _DataclassInstance) -> dict[str, Any]:
     """Default function for dataclass instances
 
     Args:

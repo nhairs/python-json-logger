@@ -57,15 +57,16 @@ class MsgspecFormatter(core.BaseJsonFormatter):
 
     def __init__(
         self,
-        *args: Any,
+        *args,
         json_default: Callable | None = msgspec_default,
-        **kwargs: Any,
+        **kwargs,
     ) -> None:
         """
+        The formatter forwards `*args` and `**kwargs` to
+        [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter].
+
         Args:
-            args: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
             json_default: a function for encoding non-standard objects
-            kwargs: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
 
         *Changed in 4.0*: String import paths for `json_default` are no longer resolved.
         Pass a callable directly or use an `ext://` reference in `dictConfig`.

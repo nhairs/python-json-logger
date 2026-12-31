@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import runpy
+from unittest.mock import patch
 
 import pytest
 
@@ -29,3 +30,18 @@ def test_version_routing(value: str, label: str, stable: bool) -> None:
 def test_invalid_public_version(value: str) -> None:
     with pytest.raises(ValueError):
         PUBLISH["documentation_version"](value)
+
+
+def test_publish_hides_migration_notices(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.chdir(tmp_path)
+    Path("pyproject.toml").write_text('[project]\nversion = "4.3.0rc1"\n', encoding="utf-8")
+    monkeypatch.setenv("DOCS_TEST", "preserved")
+    with patch("subprocess.run") as run:
+        PUBLISH["main"]()
+
+    run.assert_called_once()
+    assert run.call_args.args[0] == ["mike", "deploy", "dev"]
+    env = run.call_args.kwargs["env"]
+    assert env["DOCS_TEST"] == "preserved"
+    assert env["NO_MKDOCS_2_WARNING"] == "1"
+    assert env["DISABLE_MKDOCS_2_WARNING"] == "true"
