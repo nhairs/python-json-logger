@@ -51,7 +51,8 @@ While PEP 8 covers most naming, we emphasize:
 *   Docstrings should clearly explain the purpose, arguments, return values, and any exceptions raised.
 * **Project Convention:** Use the following markers to indicate changes over time:
   * `*New in version_number*`: For features added in a specific version.
-  * `*Changed in version_number*`: For changes made in a specific version.
+  * `*Changed in version_number*`: For intentional changes to existing public behavior.
+  * `*Fixed in version_number*`: For bug fixes that restore expected public behavior.
   * `*Deprecated in version_number*`: For features deprecated in a specific version.
 
   Example:
