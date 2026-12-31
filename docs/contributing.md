@@ -127,8 +127,8 @@ Before pushing and creating your pull request, you should make sure you've done 
 - Updated the version in `pyproject.toml` according to sematic versioning. In general using a `.devN` suffix is acceptable; the development version only needs to be updated if a release has been published under the existing development version.
   This is not required for changes that do no affect the code such as documentation.
 - Add details of the changes to the change log (`docs/change-log.md`), creating a new section if needed, and adding youself to the "thanks" section. Changes to documention content should not be added (but changes to documentation tooling should).
-- Describe additions, changes and deprecations in the affected API's docstring using the
-  [style guide's version markers](style-guide.md#docstrings) (`*New in X.Y*`, `*Changed in X.Y*` or `*Deprecated in X.Y*`).
+- Add a version note to the affected docstring only when the public API changes, including changes to public behavior.
+  Omit implementation details. Use the [style guide's version markers](style-guide.md#docstrings).
   Use the first [changelog](changelog.md) release that includes the change, including the planned release for unreleased work.
   Write `major.minor` (for example, `4.2` for `4.2.0`). Include the patch number only for fixes first released in a nonzero patch (for example, `3.2.1`).
 
