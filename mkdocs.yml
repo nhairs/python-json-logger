@@ -18,9 +18,9 @@ nav:
   - changelog.md
   - security.md
   - Contributing:
-    - contributing/index.md
+    - Contributing Guide: contributing.md
     - style-guide.md
-  - releasing.md
+    - Release Checklist: releasing.md
   - API Reference:
     - ... | reference/pythonjsonlogger/*
 
