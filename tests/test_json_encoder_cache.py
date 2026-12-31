@@ -152,3 +152,35 @@ def test_switching_to_custom_serializer_bypasses_cache() -> None:
     formatter.json_serializer = partial(json.dumps, sort_keys=True)
     assert formatter.format(record) == '{"a": 1, "message": "hello"}'
     return
+
+
+def test_json_options_changed_after_first_record() -> None:
+    formatter = JsonFormatter(json_enable_cache=True)
+    record = logging.makeLogRecord({"msg": "é", "extra": b"hello"})
+    assert r"\u00e9" in formatter.format(record)
+
+    formatter.json_ensure_ascii = False
+    assert "é" in formatter.format(record)
+
+    formatter.json_indent = 2
+    assert formatter.format(record).startswith('{\n  "message"')
+
+    formatter.json_default = lambda obj: "[custom]"
+    assert json.loads(formatter.format(record))["extra"] == "[custom]"
+    return
+
+
+def test_json_custom_encoder_created_for_each_record() -> None:
+    class CountingEncoder(JsonEncoder):
+        count = 0
+
+        def default(self, o: object) -> int:
+            self.count += 1
+            return self.count
+
+    formatter = JsonFormatter(json_enable_cache=True, json_encoder=CountingEncoder)
+    record = logging.makeLogRecord({"msg": "hello", "extra": b"hello"})
+
+    for _ in range(2):
+        assert json.loads(formatter.format(record))["extra"] == 1
+    return
