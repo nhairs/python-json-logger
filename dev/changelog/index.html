@@ -2591,10 +2591,10 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <ul>
 <li><code>pythonjsonlogger.jsonlogger</code> is now <code>pythonjsonlogger.json</code></li>
 <li><code>pythonjsonlogger.jsonlogger.RESERVED_ATTRS</code> is now <code>pythonjsonlogger.core.RESERVED_ATTRS</code>.</li>
-<li><code>pythonjsonlogger.jsonlogger.merge_record_extra</code> is now <code>pythonjsonlogger.core.merge_record_extra</code>.</li>
 </ul>
 <h3 id="removed_3">Removed<a class="headerlink" href="#removed_3" title="Permanent link">🔗</a></h3>
 <ul>
+<li><code>pythonjsonlogger.jsonlogger.merge_record_extra</code> moved to <code>pythonjsonlogger.core.merge_record_extra</code>. The old import path is no longer available.</li>
 <li>Python 3.7 support dropped</li>
 <li><code>pythonjsonlogger.jsonlogger.JsonFormatter._str_to_fn</code> replaced with <code>pythonjsonlogger.core.str_to_object</code>.</li>
 </ul>

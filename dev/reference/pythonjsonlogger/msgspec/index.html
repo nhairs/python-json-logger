@@ -1239,6 +1239,9 @@
     <div class="doc doc-contents first">
 
         <p>JSON Formatter using <a href="https://github.com/jcrist/msgspec"><code>msgspec</code></a></p>
+<p><em>New in 3.1</em></p>
+<p><em>Changed in 3.2</em>: Importing this module raises <code>MissingPackageError</code> if <code>msgspec</code>
+is unavailable.</p>
 
 
 
@@ -1283,7 +1286,7 @@
               <td><code><a class="autorefs autorefs-internal" title="            msgspec_default (pythonjsonlogger.msgspec.msgspec_default)" href="#pythonjsonlogger.msgspec.msgspec_default">msgspec_default</a></code></td>
               <td class="doc-function-details">
                 <div class="doc-md-description">
-                  <p>msgspec default encoder function for non-standard types</p>
+                  <p>Encode types that the backend does not handle directly.</p>
                 </div>
               </td>
             </tr>
@@ -1327,6 +1330,7 @@
 
 
         <p>JSON formatter using <a href="https://jcristharif.com/msgspec/api.html#msgspec.json.Encoder"><code>msgspec.json.Encoder</code></a> for encoding.</p>
+<p><em>New in 3.1</em></p>
 
 
 
@@ -1392,6 +1396,8 @@
           </tr>
       </tbody>
     </table>
+        <p><em>Changed in 4.0</em>: String import paths for <code>json_default</code> are no longer resolved.
+Pass a callable directly or use an <code>ext://</code> reference in <code>dictConfig</code>.</p>
 
 
 
@@ -1448,7 +1454,7 @@
               <td><code><a class="autorefs autorefs-internal" title="            jsonify_log_record (pythonjsonlogger.msgspec.MsgspecFormatter.jsonify_log_record)" href="#pythonjsonlogger.msgspec.MsgspecFormatter.jsonify_log_record">jsonify_log_record</a></code></td>
               <td class="doc-function-details">
                 <div class="doc-md-description">
-                  <p>Returns a json string of the log data.</p>
+                  <p>Returns a JSON string of the log data.</p>
                 </div>
               </td>
             </tr>
@@ -1634,8 +1640,10 @@ modify the caller's dict.</p>
           </tr>
       </tbody>
     </table>
-        <p><em>Changed in 4.2.0</em>: a <code>dict</code> <code>record.msg</code> is copied instead of modified
+        <p><em>Changed in 4.2</em>: a <code>dict</code> <code>record.msg</code> is copied instead of modified
 in place.</p>
+<p><em>Fixed in 4.3</em>: With <code>exc_info_as_array=True</code>, cached <code>exc_text</code> is also split
+into lines when the record has no <code>exc_info</code> tuple.</p>
 
 
     </div>
@@ -1656,7 +1664,7 @@ in place.</p>
     <div class="doc doc-contents ">
 
         <p>Format and return the specified exception information.</p>
-<p>If exc_info_as_array is set to True, This method returns an array of strings.</p>
+<p><em>Changed in 3.3</em>: Returns a list of lines when <code>exc_info_as_array=True</code>.</p>
 
 
     </div>
@@ -1677,7 +1685,7 @@ in place.</p>
     <div class="doc doc-contents ">
 
         <p>Format and return the specified stack information.</p>
-<p>If stack_info_as_array is set to True, This method returns an array of strings.</p>
+<p><em>Changed in 3.3</em>: Returns a list of lines when <code>stack_info_as_array=True</code>.</p>
 
 
     </div>
@@ -1702,7 +1710,8 @@ in place.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Returns a json string of the log data.</p>
+        <p>Returns a JSON string of the log data.</p>
+<p><em>Changed in 4.0</em>: Renamed <code>log_record</code> to <code>log_data</code>.</p>
 
 
     </div>
@@ -1923,7 +1932,10 @@ is serialized.</p>
 
     <div class="doc doc-contents ">
 
-        <p>msgspec default encoder function for non-standard types</p>
+        <p>Encode types that the backend does not handle directly.</p>
+<p>The <a class="autorefs autorefs-internal" title="            pythonjsonlogger.defaults" href="../defaults/#pythonjsonlogger.defaults">default encoding functions</a> handle exceptions,
+tracebacks, enums, and classes. Other objects use
+<a class="autorefs autorefs-internal" title="            unknown_default" href="../defaults/#pythonjsonlogger.defaults.unknown_default">unknown_default</a>.</p>
 
 
     </div>

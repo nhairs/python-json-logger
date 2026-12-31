@@ -1243,10 +1243,13 @@
 <p class="admonition-title">Warning</p>
 <p>Due to unpatched security vulnerabilities in orjson, it is recommended to use the drop-in
 replacement <a href="https://github.com/trailofbits/meteorjson">meteorjson</a>.</p>
-<p>See <a href="../../../changelog">Change Log</a> for details.</p>
-<p>This can set through the environment by setting <code>PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=1</code> or
-through python by setting <code>OrjsonFormatter(use_meteorjson=True)</code></p>
+<p>See <a href="../../../changelog/">Change Log</a> for details.</p>
+<p>Select meteorjson by setting <code>PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=1</code> or
+by passing <code>OrjsonFormatter(use_meteorjson=True)</code>.</p>
 </div>
+<p><em>New in 3.1</em></p>
+<p><em>Changed in 3.2</em>: If <code>orjson</code> is required but unavailable, the library raises
+<a class="autorefs autorefs-internal" title="            MissingPackageError" href="../exception/#pythonjsonlogger.exception.MissingPackageError">MissingPackageError</a>.</p>
 
 
 
@@ -1269,7 +1272,7 @@ through python by setting <code>OrjsonFormatter(use_meteorjson=True)</code></p>
             <td><code><a class="autorefs autorefs-internal" title="            OrjsonFormatter (pythonjsonlogger.orjson.OrjsonFormatter)" href="#pythonjsonlogger.orjson.OrjsonFormatter">OrjsonFormatter</a></code></td>
             <td class="doc-class-details">
               <div class="doc-md-description">
-                <p>JSON formatter using <a href="https://github.com/ijl/orjson">orjson</a> for encoding.</p>
+                <p>JSON formatter using <a href="https://github.com/ijl/orjson">orjson</a> or meteorjson for encoding.</p>
               </div>
             </td>
           </tr>
@@ -1291,7 +1294,7 @@ through python by setting <code>OrjsonFormatter(use_meteorjson=True)</code></p>
               <td><code><a class="autorefs autorefs-internal" title="            orjson_default (pythonjsonlogger.orjson.orjson_default)" href="#pythonjsonlogger.orjson.orjson_default">orjson_default</a></code></td>
               <td class="doc-function-details">
                 <div class="doc-md-description">
-                  <p>orjson default encoder function for non-standard types</p>
+                  <p>Encode types that the backend does not handle directly.</p>
                 </div>
               </td>
             </tr>
@@ -1337,7 +1340,8 @@ through python by setting <code>OrjsonFormatter(use_meteorjson=True)</code></p>
 
 
 
-        <p>JSON formatter using <a href="https://github.com/ijl/orjson">orjson</a> for encoding.</p>
+        <p>JSON formatter using <a href="https://github.com/ijl/orjson">orjson</a> or meteorjson for encoding.</p>
+<p><em>New in 3.1</em></p>
 
 
 
@@ -1411,7 +1415,7 @@ through python by setting <code>OrjsonFormatter(use_meteorjson=True)</code></p>
             </td>
             <td class="doc-param-details">
               <div class="doc-md-description">
-                <p>use meteorjson instead of orjson. Is overriden by setting the environment
+                <p>use meteorjson instead of orjson. Also enabled by the environment
 variable <code>PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=1</code>.</p>
               </div>
               <p>
@@ -1432,7 +1436,7 @@ variable <code>PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=1</code>.</p>
             </td>
             <td class="doc-param-details">
               <div class="doc-md-description">
-                <p>Suppress warnings when using orjson. Is overriden by setting the
+                <p>Suppress warnings when using orjson. Also enabled by the
 environment variable <code>PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"</code>.</p>
               </div>
               <p>
@@ -1465,6 +1469,35 @@ environment variable <code>PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"</code>.<
           </tr>
       </tbody>
     </table>
+
+
+<table>
+      <thead>
+        <tr>
+          <th><span class="doc-section-title">RAISES</span></th>
+          <th><span>DESCRIPTION</span></th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+              <span class="doc-raises-annotation">
+                  <code><a class="autorefs autorefs-internal" title="            MissingPackageError (pythonjsonlogger.exception.MissingPackageError)" href="../exception/#pythonjsonlogger.exception.MissingPackageError">MissingPackageError</a></code>
+              </span>
+            </td>
+            <td class="doc-raises-details">
+              <div class="doc-md-description">
+                <p>when a required backend package is missing.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p><em>Changed in 4.0</em>: String import paths for <code>json_default</code> are no longer resolved.
+Pass a callable directly or use an <code>ext://</code> reference in <code>dictConfig</code>.</p>
+<p><em>Changed in 4.3</em>: Use <code>use_meteorjson</code> to select meteorjson. By default the
+formatter prefers orjson and falls back to meteorjson if orjson is unavailable.
+Attempting to use orjson emits a warning unless <code>suppress_orjson_warning</code> is set.</p>
 
 
 
@@ -1521,7 +1554,7 @@ environment variable <code>PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"</code>.<
               <td><code><a class="autorefs autorefs-internal" title="            jsonify_log_record (pythonjsonlogger.orjson.OrjsonFormatter.jsonify_log_record)" href="#pythonjsonlogger.orjson.OrjsonFormatter.jsonify_log_record">jsonify_log_record</a></code></td>
               <td class="doc-function-details">
                 <div class="doc-md-description">
-                  <p>Returns a json string of the log data.</p>
+                  <p>Returns a JSON string of the log data.</p>
                 </div>
               </td>
             </tr>
@@ -1707,8 +1740,10 @@ modify the caller's dict.</p>
           </tr>
       </tbody>
     </table>
-        <p><em>Changed in 4.2.0</em>: a <code>dict</code> <code>record.msg</code> is copied instead of modified
+        <p><em>Changed in 4.2</em>: a <code>dict</code> <code>record.msg</code> is copied instead of modified
 in place.</p>
+<p><em>Fixed in 4.3</em>: With <code>exc_info_as_array=True</code>, cached <code>exc_text</code> is also split
+into lines when the record has no <code>exc_info</code> tuple.</p>
 
 
     </div>
@@ -1729,7 +1764,7 @@ in place.</p>
     <div class="doc doc-contents ">
 
         <p>Format and return the specified exception information.</p>
-<p>If exc_info_as_array is set to True, This method returns an array of strings.</p>
+<p><em>Changed in 3.3</em>: Returns a list of lines when <code>exc_info_as_array=True</code>.</p>
 
 
     </div>
@@ -1750,7 +1785,7 @@ in place.</p>
     <div class="doc doc-contents ">
 
         <p>Format and return the specified stack information.</p>
-<p>If stack_info_as_array is set to True, This method returns an array of strings.</p>
+<p><em>Changed in 3.3</em>: Returns a list of lines when <code>stack_info_as_array=True</code>.</p>
 
 
     </div>
@@ -1775,7 +1810,8 @@ in place.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Returns a json string of the log data.</p>
+        <p>Returns a JSON string of the log data.</p>
+<p><em>Changed in 4.0</em>: Renamed <code>log_record</code> to <code>log_data</code>.</p>
 
 
     </div>
@@ -1996,7 +2032,10 @@ is serialized.</p>
 
     <div class="doc doc-contents ">
 
-        <p>orjson default encoder function for non-standard types</p>
+        <p>Encode types that the backend does not handle directly.</p>
+<p>The <a class="autorefs autorefs-internal" title="            pythonjsonlogger.defaults" href="../defaults/#pythonjsonlogger.defaults">default encoding functions</a> handle exceptions,
+tracebacks, bytes, enums, and classes. Other objects use
+<a class="autorefs autorefs-internal" title="            unknown_default" href="../defaults/#pythonjsonlogger.defaults.unknown_default">unknown_default</a>.</p>
 
 
     </div>

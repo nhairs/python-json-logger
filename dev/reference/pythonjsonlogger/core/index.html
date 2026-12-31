@@ -1282,7 +1282,8 @@
 
     <div class="doc doc-contents first">
 
-        <p>Core functionality shared by all JSON loggers</p>
+        <p>Core functionality shared by all JSON loggers.</p>
+<p><em>New in 3.1</em></p>
 
 
 
@@ -1354,7 +1355,7 @@
    (pythonjsonlogger.core.LogData)" href="#pythonjsonlogger.core.LogData">LogData</a></code></td>
             <td class="doc-attribute-details">
               <div class="doc-md-description">
-                <p>Type alias</p>
+                <p>Type alias for the dictionary of fields to serialise.</p>
               </div>
               <p>
                   <span class="doc-attribute-annotation">
@@ -1414,8 +1415,9 @@
 
     <div class="doc doc-contents ">
 
-        <p>Type alias</p>
-<p><em>Changed in 4.0</em>: renamed from <code>LogRecord</code> to <code>LogData</code></p>
+        <p>Type alias for the dictionary of fields to serialise.</p>
+<p><em>New in 3.1</em></p>
+<p><em>Changed in 4.0</em>: Renamed from <code>LogRecord</code> to <code>LogData</code>.</p>
 
     </div>
 
@@ -1464,13 +1466,9 @@
 
         <p>Default reserved attributes.</p>
 <p>These come from the <a href="http://docs.python.org/library/logging.html#logrecord-attributes">default attributes of <code>LogRecord</code> objects</a>.</p>
-
-
-<details class="note" open>
-  <summary>Note</summary>
-  <p>Although considered a constant, this list is dependent on the Python version due to
-different <code>LogRecord</code> objects having different attributes in different Python versions.</p>
-</details>        <p><em>Changed in 3.0</em>: <code>RESERVED_ATTRS</code> is now <code>list[str]</code> instead of <code>tuple[str, ...]</code>.</p>
+<p><em>Changed in 3.0</em>: <code>RESERVED_ATTRS</code> is now <code>list[str]</code> instead of <code>tuple[str, ...]</code>.
+Its contents depend on the Python version.</p>
+<p><em>Changed in 3.1</em>: Moved from <code>pythonjsonlogger.jsonlogger</code> to <code>pythonjsonlogger.core</code>.</p>
 
     </div>
 
@@ -1802,24 +1800,48 @@ including cached exception text in records received over a transport.</p>
           </tr>
       </tbody>
     </table>
+
+
+<table>
+      <thead>
+        <tr>
+          <th><span class="doc-section-title">RAISES</span></th>
+          <th><span>DESCRIPTION</span></th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+              <span class="doc-raises-annotation">
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError">TypeError</a></code>
+              </span>
+            </td>
+            <td class="doc-raises-details">
+              <div class="doc-md-description">
+                <p>If <code>reserved_attrs</code> is a string.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
         <p><em>Changed in 3.1</em>:</p>
 <ul>
-<li>you can now use custom values for style by setting validate to <code>False</code>.
-  The value is stored in <code>self._style</code> as a string. The <code>parse</code> method will need to be
-  overridden in order to support the new style.</li>
+<li>Set <code>validate=False</code> to skip standard format validation or use a custom style.
+  For a custom style, override <code>parse</code> to handle the style string in <code>self._style</code>.</li>
 <li>Renaming fields now preserves the order that fields were added in and avoids adding
   missing fields. The original behaviour, missing fields have a value of <code>None</code>, is still
   available by setting <code>rename_fields_keep_missing</code> to <code>True</code>.</li>
 </ul>
-<p><em>Changed in 3.2</em>: <code>defaults</code> argument is no longer ignored.</p>
-<p><em>Added in 3.3</em>: <code>exc_info_as_array</code> and <code>stack_info_as_array</code> options are added.</p>
-<p><em>Added in 4.0</em>:</p>
+<p><em>Changed in 3.2</em>: The formatter now adds <code>defaults</code> before other fields instead of ignoring it.</p>
+<p><em>New in 3.3</em>: <code>exc_info_as_array</code> and <code>stack_info_as_array</code>.</p>
+<p><em>Changed in 4.0</em>:</p>
 <ul>
-<li><code>fmt</code> now supports comma separated lists (<code>style=","</code>). Note that this style is specific
-  to <code>python-json-logger</code> and thus care should be taken to not to pass this format to other
-  logging Formatter implementations.</li>
+<li><code>fmt</code> now supports comma-separated lists (<code>style=","</code>). This style is specific
+  to <code>python-json-logger</code>.</li>
 <li><code>fmt</code> now supports sequences of strings (e.g. lists and tuples) of field names.</li>
+<li><code>rename_fields</code> and <code>static_fields</code> now resolve <code>dictConfig</code> prefixes such as <code>ext://</code>.</li>
 </ul>
+<p><em>Fixed in 4.3</em>: Passing a string as <code>reserved_attrs</code> now raises <code>TypeError</code>.</p>
 
 
 
@@ -2062,8 +2084,10 @@ modify the caller's dict.</p>
           </tr>
       </tbody>
     </table>
-        <p><em>Changed in 4.2.0</em>: a <code>dict</code> <code>record.msg</code> is copied instead of modified
+        <p><em>Changed in 4.2</em>: a <code>dict</code> <code>record.msg</code> is copied instead of modified
 in place.</p>
+<p><em>Fixed in 4.3</em>: With <code>exc_info_as_array=True</code>, cached <code>exc_text</code> is also split
+into lines when the record has no <code>exc_info</code> tuple.</p>
 
 
     </div>
@@ -2084,7 +2108,7 @@ in place.</p>
     <div class="doc doc-contents ">
 
         <p>Format and return the specified exception information.</p>
-<p>If exc_info_as_array is set to True, This method returns an array of strings.</p>
+<p><em>Changed in 3.3</em>: Returns a list of lines when <code>exc_info_as_array=True</code>.</p>
 
 
     </div>
@@ -2105,7 +2129,7 @@ in place.</p>
     <div class="doc doc-contents ">
 
         <p>Format and return the specified stack information.</p>
-<p>If stack_info_as_array is set to True, This method returns an array of strings.</p>
+<p><em>Changed in 3.3</em>: Returns a list of lines when <code>stack_info_as_array=True</code>.</p>
 
 
     </div>
@@ -2440,7 +2464,7 @@ is serialized.</p>
             </td>
             <td class="doc-param-details">
               <div class="doc-md-description">
-                <p>dict or list with reserved keys to skip</p>
+                <p>container of keys to skip</p>
               </div>
               <p>
                   <span class="doc-param-annotation">
@@ -2473,7 +2497,8 @@ e.g. Rename <code>levelname</code> to <code>log.level</code>: <code>{'levelname'
           </tr>
       </tbody>
     </table>
-        <p><em>Changed in 3.1</em>: <code>reserved</code> is now <code>Container[str]</code>.</p>
+        <p><em>Changed in 3.1</em>: Moved from <code>pythonjsonlogger.jsonlogger</code> to <code>pythonjsonlogger.core</code>.
+The <code>reserved</code> parameter now accepts any <code>Container[str]</code>.</p>
 
 
     </div>
