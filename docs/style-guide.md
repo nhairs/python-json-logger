@@ -49,31 +49,31 @@ While PEP 8 covers most naming, we emphasize:
 *   All public modules, classes, functions, and methods **must** have docstrings.
 *   We use `mkdocstrings` for generating API documentation, which defaults to the **Google Python Style Guide** for docstrings. Please adhere to this style. You can find the guide [here](https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings).
 *   Docstrings should clearly explain the purpose, arguments, return values, and any exceptions raised.
-*   **Project Convention:** Use the following markers to indicate changes over time:
-    *   `*New in version_number*`: For features added in a specific version.
-    *   `*Changed in version_number*`: For changes made in a specific version.
-    *   `*Deprecated in version_number*`: For features deprecated in a specific version.
+* **Project Convention:** Use the following markers to indicate changes over time:
+  * `*New in version_number*`: For features added in a specific version.
+  * `*Changed in version_number*`: For changes made in a specific version.
+  * `*Deprecated in version_number*`: For features deprecated in a specific version.
 
-    Example:
-    ```python
-    def my_function(param1: str, param2: int) -> bool:
-        """Does something interesting.
+  Example:
+  ```python
+  def my_function(param1: str, param2: int) -> bool:
+      """Does something interesting.
 
-        Args:
-            param1: The first parameter, a string.
-            param2: The second parameter, an integer.
+      Args:
+          param1: The first parameter, a string.
+          param2: The second parameter, an integer.
 
-        Returns:
-            True if successful, False otherwise.
+      Returns:
+          True if successful, False otherwise.
 
-        Raises:
-            ValueError: If param2 is negative.
+      Raises:
+          ValueError: If param2 is negative.
 
-        *New in 3.1*
-        """
-        # ... function logic ...
-        return True # See 'Return Statements'
-    ```
+      *New in 3.1*
+      """
+      # ... function logic ...
+      return True # See 'Return Statements'
+  ```
 
 ## Type Hinting
 
@@ -122,8 +122,8 @@ This project uses `pytest` for testing. Adherence to good testing practices is c
 
 *   **Test Location:** Tests are located in the `tests/` directory.
 *   **Test Naming:** Test files `test_*.py`; test functions `test_*`.
-*   **Fixtures:** Utilize `pytest` fixtures (`@pytest.fixture`) for setup.
-    *   **Project Pattern:** The `LoggingEnvironment` dataclass and `env` fixture in `tests/test_formatters.py` is a key pattern for testing logger behavior. Adapt this for similar scenarios.
+* **Fixtures:** Utilize `pytest` fixtures (`@pytest.fixture`) for setup.
+  * **Project Pattern:** The `LoggingEnvironment` dataclass and `env` fixture in `tests/test_formatters.py` is a key pattern for testing logger behavior. Adapt this for similar scenarios.
 *   **Parametrization:** Use `@pytest.mark.parametrize` extensively to cover multiple scenarios efficiently.
 *   **Clarity and Focus:** Each test should be focused and its name descriptive.
 *   **Assertions:** Use clear, specific `pytest` assertions.
