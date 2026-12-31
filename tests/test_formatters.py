@@ -1218,6 +1218,34 @@ def test_json_options_changed_after_first_record():
     return
 
 
+def test_json_options_changed_to_equal_value():
+    class AlwaysEqual:
+        def __init__(self, value: str) -> None:
+            self.value = value
+
+        def __call__(self, obj: Any) -> str:
+            return self.value
+
+        def __eq__(self, other: object) -> bool:
+            return True
+
+        __hash__ = object.__hash__
+
+    formatter = JsonFormatter(json_default=AlwaysEqual("first"))
+    record = logging.makeLogRecord({"msg": "hello", "extra": SomeClass(999)})
+    assert json.loads(formatter.format(record))["extra"] == "first"
+
+    formatter.json_default = AlwaysEqual("second")
+    assert json.loads(formatter.format(record))["extra"] == "second"
+
+    formatter.json_indent = 1
+    formatter.format(record)
+    formatter.json_indent = 1.0  # type: ignore[assignment]
+    with pytest.raises(TypeError):
+        formatter.format(record)
+    return
+
+
 def test_json_custom_encoder_created_for_each_record():
     class CountingEncoder(JsonEncoder):
         count = 0

@@ -95,7 +95,7 @@ class JsonFormatter(core.BaseJsonFormatter):
         self.json_ensure_ascii = json_ensure_ascii
         if not self.json_encoder and not self.json_default:
             self.json_encoder = JsonEncoder
-        self._cached_encoder: tuple[tuple, json.JSONEncoder] | None = None
+        self._cached_encoder: tuple[Any, Any, Any, Any, json.JSONEncoder] | None = None
         return
 
     def jsonify_log_record(self, log_data: core.LogData) -> str:
@@ -120,13 +120,19 @@ class JsonFormatter(core.BaseJsonFormatter):
         default = self.json_default
         indent = self.json_indent
         ensure_ascii = self.json_ensure_ascii
-        options = (encoder_class, default, indent, ensure_ascii)
 
         cached = self._cached_encoder
-        if cached is None or cached[0] != options:
+        # Compare by identity, as equal values such as 1 and 1.0 can give different encoders
+        if (
+            cached is None
+            or cached[0] is not encoder_class
+            or cached[1] is not default
+            or cached[2] is not indent
+            or cached[3] is not ensure_ascii
+        ):
             encoder = encoder_class(default=default, indent=indent, ensure_ascii=ensure_ascii)
-            cached = self._cached_encoder = (options, encoder)
-        return cached[1]
+            cached = self._cached_encoder = (encoder_class, default, indent, ensure_ascii, encoder)
+        return cached[4]
 
 
 ### DEPRECATED COMPATIBILITY
