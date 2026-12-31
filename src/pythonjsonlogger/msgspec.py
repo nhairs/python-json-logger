@@ -57,9 +57,9 @@ class MsgspecFormatter(core.BaseJsonFormatter):
 
     def __init__(
         self,
-        *args,
+        *args: Any,
         json_default: Callable | None = msgspec_default,
-        **kwargs,
+        **kwargs: Any,
     ) -> None:
         """
         Args:

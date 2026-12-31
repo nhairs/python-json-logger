@@ -73,7 +73,7 @@ def use_dataclass_default(obj: Any) -> bool:
     return dataclasses.is_dataclass(obj) and not isinstance(obj, type)
 
 
-def dataclass_default(obj) -> dict[str, Any]:
+def dataclass_default(obj: Any) -> dict[str, Any]:
     """Default function for dataclass instances
 
     Args:

@@ -68,12 +68,12 @@ class OrjsonFormatter(core.BaseJsonFormatter):
 
     def __init__(
         self,
-        *args,
+        *args: Any,
         json_default: Callable | None = orjson_default,
         json_indent: bool = False,
         use_meteorjson: bool = False,
         suppress_orjson_warning: bool = False,
-        **kwargs,
+        **kwargs: Any,
     ) -> None:
         """
         Args:

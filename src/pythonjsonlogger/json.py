@@ -81,13 +81,13 @@ class JsonFormatter(core.BaseJsonFormatter):
 
     def __init__(
         self,
-        *args,
+        *args: Any,
         json_default: Callable | None = None,
         json_encoder: Callable | None = None,
         json_serializer: Callable = json.dumps,
         json_indent: int | str | None = None,
         json_ensure_ascii: bool = True,
-        **kwargs,
+        **kwargs: Any,
     ) -> None:
         """
         Args:

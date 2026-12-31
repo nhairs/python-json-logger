@@ -23,6 +23,10 @@ jobs:
       - uses: astral-sh/setup-uv@v3
       - run: uv sync --python 3.12 --group dev
       - name: Build versioned documentation
+        # Hide migration notices while using MkDocs 1.x. Keep build warnings visible.
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+          DISABLE_MKDOCS_2_WARNING: "true"
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -21,8 +21,7 @@ nav:
     - contributing/index.md
     - style-guide.md
   - releasing.md
-  - API Reference:
-    - ... | reference/pythonjsonlogger/*
+  - API Reference: reference/
 
 theme:
   name: material
@@ -79,8 +78,6 @@ plugins:
   - autorefs
   - search:
       lang: en
-  - awesome-pages:
-      collapse_single_pages: true
   - gen-files:
       scripts:
         - scripts/gen_ref_nav.py
