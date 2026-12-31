@@ -18,13 +18,18 @@ Before writing Python, read the [style guide](docs/style-guide.md) and match loc
 
 ## Set up and check a change
 
-From the repository root with uv installed, sync the development dependencies
-and run focused tests in the local Python environment. This example runs only
-the formatter tests.
+Run these commands from the repository root with uv installed.
+For local development, sync the development dependencies.
 
 ```sh
 uv sync --group dev
-uv run pytest tests/test_formatters.py
+```
+
+For focused tests, pass a file or pytest node ID after `--`. This example
+runs only the formatter tests on Python 3.13.
+
+```sh
+uvx tox -e py313 -- tests/test_formatters.py
 ```
 
 Before submitting a pull request, run these checks and review any formatting changes.
