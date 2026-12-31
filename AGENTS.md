@@ -27,21 +27,12 @@ uv sync --group dev
 uv run pytest tests/test_formatters.py
 ```
 
-Before submitting a pull request, format the code, run lint checks, and run
-the test matrix defined in [tox.ini](tox.ini). Review any formatting changes.
+Before submitting a pull request, run these checks and review any formatting changes.
 
 ```sh
 uvx tox -e format
 uvx tox -e lint
 uvx tox
-```
-
-The default test matrix excludes benchmarks. Use a focused microbenchmark to
-evaluate a specific optimization. Run the full benchmark suite only on request
-or to regenerate results after a performance change.
-
-```sh
-uvx tox -m benchmark
 ```
 
 Before pushing, follow the [pull request checklist](docs/contributing.md#3-checklist)
