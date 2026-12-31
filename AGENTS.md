@@ -19,7 +19,8 @@ Before writing Python, read the [style guide](docs/style-guide.md) and match loc
 ## Set up and check a change
 
 From the repository root with uv installed, sync the development dependencies
-and run a focused test. This example checks the formatters.
+and run focused tests in the local Python environment. This example runs only
+the formatter tests.
 
 ```sh
 uv sync --group dev
@@ -35,7 +36,9 @@ uvx tox -e lint
 uvx tox
 ```
 
-The default test matrix excludes benchmarks. Run them separately when measuring performance.
+The default test matrix excludes benchmarks. Use a focused microbenchmark to
+evaluate a specific optimization. Run the full benchmark suite only on request
+or to regenerate results after a performance change.
 
 ```sh
 uvx tox -m benchmark
