@@ -1,1 +1,1 @@
-docs/contributing/index.md
+docs/contributing.md
