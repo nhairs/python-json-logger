@@ -11,10 +11,10 @@
         <link rel="canonical" href="https://nhairs.github.io/python-json-logger/latest/style-guide/">
       
       
-        <link rel="prev" href="../security/">
+        <link rel="prev" href="../contributing/">
       
       
-        <link rel="next" href="../time/">
+        <link rel="next" href="../releasing/">
       
       
         
@@ -450,11 +450,38 @@
       
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../contributing/" class="md-nav__link">
+  
+    
+    
+      
         
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../contributing/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -468,7 +495,227 @@
   
   
 
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Style Guide
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Style Guide
+  
+
+    
+  </span>
+  
+  
+
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#general-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General Principles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#formatting-and-linting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formatting and Linting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Imports
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#docstrings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docstrings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#type-hinting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type Hinting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#return-statements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Return Statements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#class-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-specific-code-patterns-and-idioms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project-Specific Code Patterns and Idioms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1090,28 +1337,45 @@
 <li>All public modules, classes, functions, and methods <strong>must</strong> have docstrings.</li>
 <li>We use <code>mkdocstrings</code> for generating API documentation, which defaults to the <strong>Google Python Style Guide</strong> for docstrings. Please adhere to this style. You can find the guide <a href="https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings">here</a>.</li>
 <li>Docstrings should clearly explain the purpose, arguments, return values, and any exceptions raised.</li>
-<li><strong>Project Convention:</strong> Use the following markers to indicate changes over time:
-    *   <code>*New in version_number*</code>: For features added in a specific version.
-    *   <code>*Changed in version_number*</code>: For changes made in a specific version.
-    *   <code>*Deprecated in version_number*</code>: For features deprecated in a specific version.<p>Example:
-  <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">my_function</span><span class="p">(</span><span class="n">param1</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">param2</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">"""Does something interesting.</span>
+<li>
+<p><strong>Project Convention:</strong> Use the following markers to indicate changes over time:</p>
+<ul>
+<li><code>*New in version_number*</code>: For features added in a specific version.</li>
+<li><code>*Changed in version_number*</code>: For intentional changes to existing public behavior.</li>
+<li><code>*Fixed in version_number*</code>: For bug fixes that restore expected public behavior.</li>
+<li><code>*Deprecated in version_number*</code>: For features deprecated in a specific version.</li>
+</ul>
+<p>For multiple changes or fixes in one release, put a colon after the closing
+asterisk, leave a blank line, and align the bullets with the marker.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">fits_limit</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">"""Check whether a message fits within a byte limit.</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="sd">    Args:</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="sd">        param1: The first parameter, a string.</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="sd">        param2: The second parameter, an integer.</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="sd">        message: The message to check.</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="sd">        limit: The maximum number of UTF-8 bytes.</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="sd">    Returns:</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="sd">        True if successful, False otherwise.</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="sd">        True if the encoded message fits within the limit.</span>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="sd">    Raises:</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="sd">        ValueError: If param2 is negative.</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="sd">        ValueError: If `limit` is negative.</span>
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="sd">    *New in 3.1*</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="sd">    """</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="c1"># ... function logic ...</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="k">return</span> <span class="kc">True</span> <span class="c1"># See 'Return Statements'</span>
-</code></pre></div></p>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="sd">    *Changed in 4.0*:</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="sd">    - Measure the message in UTF-8 bytes instead of characters.</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="sd">    - Raise `ValueError` for negative limits.</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="sd">    *Fixed in 4.0.1*:</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="sd">    - Accept messages that exactly match the limit.</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="sd">    - Count trailing whitespace toward the limit.</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="sd">    """</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    <span class="k">if</span> <span class="n">limit</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"limit must be nonnegative"</span><span class="p">)</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span> <span class="o">&lt;=</span> <span class="n">limit</span>
+</code></pre></div>
 </li>
 </ul>
 <h2 id="type-hinting">Type Hinting<a class="headerlink" href="#type-hinting" title="Permanent link">🔗</a></h2>
@@ -1156,8 +1420,10 @@
 <ul>
 <li><strong>Test Location:</strong> Tests are located in the <code>tests/</code> directory.</li>
 <li><strong>Test Naming:</strong> Test files <code>test_*.py</code>; test functions <code>test_*</code>.</li>
-<li><strong>Fixtures:</strong> Utilize <code>pytest</code> fixtures (<code>@pytest.fixture</code>) for setup.
-    *   <strong>Project Pattern:</strong> The <code>LoggingEnvironment</code> dataclass and <code>env</code> fixture in <code>tests/test_formatters.py</code> is a key pattern for testing logger behavior. Adapt this for similar scenarios.</li>
+<li><strong>Fixtures:</strong> Utilize <code>pytest</code> fixtures (<code>@pytest.fixture</code>) for setup.<ul>
+<li><strong>Project Pattern:</strong> The <code>LoggingEnvironment</code> dataclass and <code>env</code> fixture in <code>tests/test_formatters.py</code> is a key pattern for testing logger behavior. Adapt this for similar scenarios.</li>
+</ul>
+</li>
 <li><strong>Parametrization:</strong> Use <code>@pytest.mark.parametrize</code> extensively to cover multiple scenarios efficiently.</li>
 <li><strong>Clarity and Focus:</strong> Each test should be focused and its name descriptive.</li>
 <li><strong>Assertions:</strong> Use clear, specific <code>pytest</code> assertions.</li>
