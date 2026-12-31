@@ -121,7 +121,7 @@ def test_switching_to_custom_encoder_releases_old_json_default() -> None:
         (None, None, False),
         ("0", None, False),
         ("1", None, True),
-        ("1", False, False),
+        ("1", False, True),
         ("0", True, True),
     ],
 )
@@ -134,7 +134,7 @@ def test_cache_opt_in(
     else:
         monkeypatch.setenv(variable, environment)
 
-    formatter = JsonFormatter(json_enable_cache=option)
+    formatter = JsonFormatter() if option is None else JsonFormatter(json_enable_cache=option)
     monkeypatch.delenv(variable, raising=False)
     record = logging.makeLogRecord({"msg": "hello"})
     formatter.format(record)
