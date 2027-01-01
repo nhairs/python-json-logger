@@ -90,15 +90,16 @@ class JsonFormatter(core.BaseJsonFormatter):
         **kwargs,
     ) -> None:
         """
+        The formatter forwards `*args` and `**kwargs` to
+        [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter].
+
         Args:
-            args: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
             json_default: a function for encoding non-standard objects
             json_encoder: custom JSON encoder
             json_serializer: a [`json.dumps`](https://docs.python.org/3/library/json.html#json.dumps)-compatible callable
                 that will be used to serialize the log record.
             json_indent: indent parameter for the `json_serializer`
             json_ensure_ascii: `ensure_ascii` parameter for the `json_serializer`
-            kwargs: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
 
         *Fixed in 3.0.1*: Corrected `json_serialiser` to `json_serializer`.
 
