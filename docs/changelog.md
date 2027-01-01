@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [4.3.0](https://github.com/nhairs/python-json-logger/compare/v4.2.0...v4.3.0) - UNRELEASED
 
 ### Added
-- Enable optional JSON encoder reuse with `JsonFormatter(json_enable_cache=True)` or `PYTHONJSONLOGGER_JSON_ENABLE_CACHE=1`. An explicit `True` or `False` overrides the environment. Custom encoders, serializers and default callbacks bypass the cache.
+- Enable optional JSON encoder reuse with `JsonFormatter(json_enable_cache=True)` or `PYTHONJSONLOGGER_JSON_ENABLE_CACHE=1`. An explicit `True` or `False` overrides the environment. Cache invalidation is best effort. See [when to disable caching](quickstart.md#reuse-the-json-encoder).
 - Add support for Python 3.15, PyPy 3.12
 - CI: Use trusted publishing to create PyPI and GitHub releases.
 - Documentation: Quickstart examples are tested to ensure the sample output matches reality.

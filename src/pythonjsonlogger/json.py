@@ -107,6 +107,12 @@ class JsonFormatter(core.BaseJsonFormatter):
                 when `PYTHONJSONLOGGER_JSON_ENABLE_CACHE=1` at construction.
                 Custom encoders, serializers and default callbacks bypass the cache.
 
+        Warning:
+            Cache invalidation is best effort. Replacing `json.dumps` or `JsonEncoder`
+            at runtime can bypass a replacement serializer or reuse a stale encoder.
+            Set `json_enable_cache=False` if you patch these objects or use options
+            with custom behavior, such as an indent subclass.
+
         *Fixed in 3.0.1*: Corrected `json_serialiser` to `json_serializer`.
 
         *Changed in 4.0*: String import paths for `json_default`, `json_encoder`, and

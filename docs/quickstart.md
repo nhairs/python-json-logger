@@ -43,6 +43,24 @@ logHandler.setFormatter(formatter)
 logger.addHandler(logHandler)
 ```
 
+### Reuse the JSON encoder
+
+`JsonFormatter` creates a new encoder for each record by default. To reuse the
+default encoder, pass `json_enable_cache=True` or set
+`PYTHONJSONLOGGER_JSON_ENABLE_CACHE=1` before creating the formatter.
+An explicit `True` or `False` overrides the environment.
+
+For predictable results, use the default encoder and serializer, leave
+`json_default` unset, and use plain `int`, `str`, or `None` values for
+`json_indent` and a `bool` for `json_ensure_ascii`.
+
+!!! warning
+    Cache invalidation is best effort. Replacing `json.dumps` or `JsonEncoder`
+    at runtime can bypass a replacement serializer or reuse a stale encoder.
+    Options with custom behavior can also produce different output.
+    If your application relies on these behaviors, pass `json_enable_cache=False`
+    even when caching is enabled globally.
+
 ### Output fields
 
 #### Required Fields
