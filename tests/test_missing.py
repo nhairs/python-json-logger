@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 ## Standard Library
-import importlib
 import sys
 
 ## Installed
@@ -12,6 +11,7 @@ import pytest
 
 ## Application
 import pythonjsonlogger
+from pythonjsonlogger.orjson import OrjsonFormatter
 from pythonjsonlogger.utils import package_is_available
 from pythonjsonlogger.exception import MissingPackageError
 
@@ -53,32 +53,29 @@ def test_package_not_available_throw_extras():
 
 ## Python JSON Logger Specific
 ## -----------------------------------------------------------------------------
-if not pythonjsonlogger.ORJSON_AVAILABLE:
+def test_orjson_import_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(sys.modules, "orjson", None)
+    monkeypatch.setitem(sys.modules, "meteorjson", None)
+    monkeypatch.setenv("PYTHONJSONLOGGER_ORJSON_USE_METEORJSON", "1")
+    with pytest.raises(MissingPackageError, match="orjson"):
+        OrjsonFormatter(use_meteorjson=False, suppress_orjson_warning=True)
+    return
 
-    def test_orjson_import_error():
-        with pytest.raises(MissingPackageError, match="orjson"):
-            import pythonjsonlogger.orjson
 
-            pythonjsonlogger.orjson.OrjsonFormatter()
-        return
+def test_meteorjson_import_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(sys.modules, "meteorjson", None)
+    monkeypatch.delenv("PYTHONJSONLOGGER_ORJSON_USE_METEORJSON", raising=False)
+    with pytest.raises(MissingPackageError, match="meteorjson"):
+        OrjsonFormatter(use_meteorjson=True)
+    return
 
 
-if not pythonjsonlogger.METEORJSON_AVAILABLE:
-
-    def test_meteorjson_import_error():
-        with pytest.raises(MissingPackageError, match="meteorjson"):
-            import pythonjsonlogger.orjson
-
-            pythonjsonlogger.orjson.OrjsonFormatter(use_meteorjson=True)
-        return
-
-    def test_meteorjson_import_error_environment(monkeypatch: pytest.MonkeyPatch):
-        monkeypatch.setenv("PYTHONJSONLOGGER_ORJSON_USE_METEORJSON", "1")
-        with pytest.raises(MissingPackageError, match="meteorjson"):
-            import pythonjsonlogger.orjson
-
-            pythonjsonlogger.orjson.OrjsonFormatter(use_meteorjson=False)
-        return
+def test_meteorjson_import_error_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(sys.modules, "meteorjson", None)
+    monkeypatch.setenv("PYTHONJSONLOGGER_ORJSON_USE_METEORJSON", "1")
+    with pytest.raises(MissingPackageError, match="meteorjson"):
+        OrjsonFormatter()
+    return
 
 
 if not pythonjsonlogger.MSGSPEC_AVAILABLE:
