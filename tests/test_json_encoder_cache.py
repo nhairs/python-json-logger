@@ -8,6 +8,7 @@ import gc
 import json
 import logging
 import pickle
+from unittest.mock import Mock
 import weakref
 
 import pytest
@@ -80,6 +81,17 @@ def test_replacing_equal_indent_uses_new_whitespace() -> None:
     # A previous local indent class must not prevent pickling.
     pickle.dumps(formatter)
     assert formatter.format(record) == '{\n        "message": "hello"\n}'
+    return
+
+
+def test_pickle_after_replacing_ensure_ascii_proxy() -> None:
+    formatter = JsonFormatter(json_enable_cache=True, json_ensure_ascii=Mock(spec=bool))
+    record = logging.makeLogRecord({"msg": "é"})
+    assert r"\u00e9" in formatter.format(record)
+
+    formatter.json_ensure_ascii = False
+    restored = pickle.loads(pickle.dumps(formatter))
+    assert "é" in restored.format(record)
     return
 
 
