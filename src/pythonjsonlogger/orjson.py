@@ -80,8 +80,10 @@ class OrjsonFormatter(core.BaseJsonFormatter):
             args: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
             json_default: a function for encoding non-standard objects
             json_indent: indent output with 2 spaces.
-            use_meteorjson: Set to `True` to require meteorjson, set to `False` to require orjson.
-                If omitted or `None` require meteorjson if `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=1`.
+            use_meteorjson: Set to `True` to require meteorjson or `False` to require orjson.
+                If omitted or `None`, `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=1` requires
+                meteorjson. Otherwise, the formatter prefers orjson and falls back to
+                meteorjson if orjson is unavailable.
             suppress_orjson_warning: Set to `True` to suppress the orjson warning or `False`
                 to allow it.
                 If omitted or `None`, suppress when `PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING=1`.
@@ -109,7 +111,8 @@ class OrjsonFormatter(core.BaseJsonFormatter):
     ) -> ModuleType:
         """Select the orjson-compatible backend."""
         if use_meteorjson or (
-            use_meteorjson is None and os.environ.get("PYTHONJSONLOGGER_ORJSON_USE_METEORJSON") == "1"
+            use_meteorjson is None
+            and os.environ.get("PYTHONJSONLOGGER_ORJSON_USE_METEORJSON") == "1"
         ):
             package_is_available("meteorjson", throw_error=True)
             import meteorjson  # pylint: disable=import-outside-toplevel
@@ -122,8 +125,7 @@ class OrjsonFormatter(core.BaseJsonFormatter):
 
             return orjson
 
-        if package_is_available("meteorjson"):
-            # meteorjson is installed and orjson is not, assume the user wants to use meteorjson.
+        if use_meteorjson is None and package_is_available("meteorjson"):
             import meteorjson  # pylint: disable=import-outside-toplevel
 
             return meteorjson
@@ -133,8 +135,9 @@ class OrjsonFormatter(core.BaseJsonFormatter):
 
     @staticmethod
     def _orjson_warning(suppress_orjson_warning: bool | None) -> None:
-        if supress_orjson_warning or (
-            suppress_orjson_warning is None and os.environ.get("PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING") == "1"
+        if suppress_orjson_warning or (
+            suppress_orjson_warning is None
+            and os.environ.get("PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING") == "1"
         ):
             return
         warnings.warn(

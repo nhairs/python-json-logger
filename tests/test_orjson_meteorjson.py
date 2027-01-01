@@ -11,6 +11,7 @@ import pytest
 
 ## Application
 import pythonjsonlogger
+from pythonjsonlogger.exception import MissingPackageError
 from pythonjsonlogger.orjson import OrjsonFormatter
 
 
@@ -71,12 +72,26 @@ if pythonjsonlogger.ORJSON_AVAILABLE and pythonjsonlogger.METEORJSON_AVAILABLE:
 
 if pythonjsonlogger.METEORJSON_AVAILABLE:
 
+    @pytest.mark.parametrize("value", [None, "0", "true"])
     def test_meteorjson_fallback(
-        monkeypatch: pytest.MonkeyPatch, recwarn: pytest.WarningsRecorder
+        monkeypatch: pytest.MonkeyPatch, recwarn: pytest.WarningsRecorder, value: str | None
     ) -> None:
         monkeypatch.setitem(sys.modules, "orjson", None)
-        monkeypatch.setenv("PYTHONJSONLOGGER_ORJSON_USE_METEORJSON", "1")
-        formatter = OrjsonFormatter(use_meteorjson=False, suppress_orjson_warning=False)
-        assert formatter.orjson.__name__ == "meteorjson"
+        set_environment(monkeypatch, "PYTHONJSONLOGGER_ORJSON_USE_METEORJSON", value)
+        assert OrjsonFormatter(suppress_orjson_warning=False).orjson.__name__ == "meteorjson"
+        assert (
+            OrjsonFormatter(use_meteorjson=None, suppress_orjson_warning=False).orjson.__name__
+            == "meteorjson"
+        )
         assert len(recwarn) == 0
+        return
+
+    @pytest.mark.parametrize("value", [None, "0", "1"])
+    def test_explicit_orjson_disables_fallback(
+        monkeypatch: pytest.MonkeyPatch, value: str | None
+    ) -> None:
+        monkeypatch.setitem(sys.modules, "orjson", None)
+        set_environment(monkeypatch, "PYTHONJSONLOGGER_ORJSON_USE_METEORJSON", value)
+        with pytest.raises(MissingPackageError, match="orjson"):
+            OrjsonFormatter(use_meteorjson=False, suppress_orjson_warning=True)
         return
