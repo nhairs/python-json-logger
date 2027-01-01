@@ -88,7 +88,7 @@ class JsonFormatter(core.BaseJsonFormatter):
         json_serializer: Callable = json.dumps,
         json_indent: int | str | None = None,
         json_ensure_ascii: bool = True,
-        json_enable_cache: bool = False,
+        json_enable_cache: bool | None = None,
         **kwargs,
     ) -> None:
         """
@@ -102,8 +102,9 @@ class JsonFormatter(core.BaseJsonFormatter):
                 that will be used to serialize the log record.
             json_indent: indent parameter for the `json_serializer`
             json_ensure_ascii: `ensure_ascii` parameter for the `json_serializer`
-            json_enable_cache: Reuse the default `JsonEncoder` between records. Also enabled by the
-                environment variable `PYTHONJSONLOGGER_JSON_ENABLE_CACHE=1` at construction.
+            json_enable_cache: Set to `True` to reuse the default `JsonEncoder` between records
+                or `False` to disable caching. If omitted or `None`, caching is enabled only
+                when `PYTHONJSONLOGGER_JSON_ENABLE_CACHE=1` at construction.
                 Custom encoders, serializers and default callbacks bypass the cache.
 
         *Fixed in 3.0.1*: Corrected `json_serialiser` to `json_serializer`.
@@ -124,7 +125,9 @@ class JsonFormatter(core.BaseJsonFormatter):
         if not self.json_encoder and not self.json_default:
             self.json_encoder = JsonEncoder
         self.json_enable_cache = (
-            json_enable_cache or os.environ.get("PYTHONJSONLOGGER_JSON_ENABLE_CACHE") == "1"
+            json_enable_cache
+            if json_enable_cache is not None
+            else os.environ.get("PYTHONJSONLOGGER_JSON_ENABLE_CACHE") == "1"
         )
         self._cached_encoder: JsonEncoder | None = None
         return

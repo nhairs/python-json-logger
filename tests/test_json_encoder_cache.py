@@ -118,15 +118,20 @@ def test_switching_to_custom_encoder_releases_old_json_default() -> None:
 @pytest.mark.parametrize(
     "environment, option, enabled",
     [
+        (None, "omitted", False),
+        ("1", "omitted", True),
         (None, None, False),
         ("0", None, False),
         ("1", None, True),
-        ("1", False, True),
+        ("1", False, False),
         ("0", True, True),
     ],
 )
 def test_cache_opt_in(
-    monkeypatch: pytest.MonkeyPatch, environment: str | None, option: bool | None, enabled: bool
+    monkeypatch: pytest.MonkeyPatch,
+    environment: str | None,
+    option: bool | str | None,
+    enabled: bool,
 ) -> None:
     variable = "PYTHONJSONLOGGER_JSON_ENABLE_CACHE"
     if environment is None:
@@ -134,7 +139,9 @@ def test_cache_opt_in(
     else:
         monkeypatch.setenv(variable, environment)
 
-    formatter = JsonFormatter() if option is None else JsonFormatter(json_enable_cache=option)
+    formatter = (
+        JsonFormatter() if isinstance(option, str) else JsonFormatter(json_enable_cache=option)
+    )
     monkeypatch.delenv(variable, raising=False)
     record = logging.makeLogRecord({"msg": "hello"})
     formatter.format(record)
