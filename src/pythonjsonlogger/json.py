@@ -92,8 +92,10 @@ class JsonFormatter(core.BaseJsonFormatter):
         **kwargs,
     ) -> None:
         """
+        The formatter forwards `*args` and `**kwargs` to
+        [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter].
+
         Args:
-            args: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
             json_default: a function for encoding non-standard objects
             json_encoder: custom JSON encoder
             json_serializer: a [`json.dumps`](https://docs.python.org/3/library/json.html#json.dumps)-compatible callable
@@ -103,7 +105,6 @@ class JsonFormatter(core.BaseJsonFormatter):
             json_enable_cache: Reuse the default `JsonEncoder` between records. Also enabled by the
                 environment variable `PYTHONJSONLOGGER_JSON_ENABLE_CACHE=1` at construction.
                 Custom encoders, serializers and default callbacks bypass the cache.
-            kwargs: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
 
         *Fixed in 3.0.1*: Corrected `json_serialiser` to `json_serializer`.
 

@@ -5,6 +5,11 @@ from pathlib import Path
 
 import mkdocs_gen_files
 
+# Source distributions omit the benchmark page and its plots.
+config = mkdocs_gen_files.config
+if not (Path(config.docs_dir) / "benchmarking.md").is_file():
+    config.nav = [entry for entry in config.nav if entry != "benchmarking.md"]
+
 nav = mkdocs_gen_files.Nav()
 mod_symbol = '<code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>'
 

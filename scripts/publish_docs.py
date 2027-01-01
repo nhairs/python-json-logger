@@ -1,6 +1,7 @@
 """Build Mike history locally; the workflow pushes only after successful builds."""
 
 import json
+import os
 import subprocess
 import tomllib
 from pathlib import Path
@@ -24,7 +25,9 @@ def main() -> None:
     command = ["mike", "deploy", label]
     if stable:
         command += ["latest", "--update-aliases"]
-    subprocess.run(command, check=True)
+    # Hide only the Material and ProperDocs migration banners during the build.
+    env = dict(os.environ, NO_MKDOCS_2_WARNING="1", DISABLE_MKDOCS_2_WARNING="true")
+    subprocess.run(command, check=True, env=env)
     if stable:
         # Mike rejects deletion of a missing version, including on release reruns.
         versions = json.loads(subprocess.check_output(["mike", "list", "--json"]))

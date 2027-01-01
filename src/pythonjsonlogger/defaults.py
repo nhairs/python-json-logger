@@ -19,7 +19,7 @@ import dataclasses
 import datetime
 import enum
 from types import TracebackType
-from typing import Any, TypeGuard
+from typing import Any, ClassVar, Protocol, TypeGuard
 import traceback
 import uuid
 
@@ -68,16 +68,28 @@ def type_default(obj: type) -> str:
 
 ## Dataclasses
 ## -----------------------------------------------------------------------------
-def use_dataclass_default(obj: Any) -> bool:
-    """Default check function for dataclass instances"""
+class _DataclassInstance(Protocol):  # pylint: disable=too-few-public-methods
+    """Match the dataclass instance protocol used by dataclasses.asdict."""
+
+    __dataclass_fields__: ClassVar[dict[str, dataclasses.Field[Any]]]
+
+
+def use_dataclass_default(obj: Any) -> TypeGuard[_DataclassInstance]:
+    """Return `True` for dataclass instances and `False` for classes and other objects.
+
+    *Changed in 4.3*: This function now acts as a `TypeGuard`. When it returns
+    `True`, type checkers narrow `obj` to a dataclass instance.
+    """
     return dataclasses.is_dataclass(obj) and not isinstance(obj, type)
 
 
-def dataclass_default(obj) -> dict[str, Any]:
-    """Default function for dataclass instances
+def dataclass_default(obj: _DataclassInstance) -> dict[str, Any]:
+    """Convert a dataclass instance to a dictionary.
 
     Args:
-        obj: object to handle
+        obj: A dataclass instance.
+
+    *Changed in 4.3*: The `obj` annotation now specifies a dataclass instance.
     """
     return dataclasses.asdict(obj)
 

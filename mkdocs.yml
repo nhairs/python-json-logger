@@ -14,17 +14,14 @@ nav:
   - quickstart.md
   - time.md
   - cookbook.md
-  # The source distribution omits the benchmark page and plots.
-  # Match the page only when present so MkDocs doesn't create a broken link.
-  - ... | glob=benchmarking.md
+  - benchmarking.md
   - changelog.md
   - security.md
   - Contributing:
     - Contributing Guide: contributing.md
     - style-guide.md
     - Release Checklist: releasing.md
-  - API Reference:
-    - ... | reference/pythonjsonlogger/*
+  - API Reference: reference/
 
 theme:
   name: material
@@ -81,8 +78,6 @@ plugins:
   - autorefs
   - search:
       lang: en
-  - awesome-pages:
-      collapse_single_pages: true
   - gen-files:
       scripts:
         - scripts/gen_ref_nav.py
