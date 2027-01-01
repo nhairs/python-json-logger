@@ -1,5 +1,12 @@
 include LICENSE
 include README.md
 recursive-include tests *.py
+include mkdocs.yml
+include NOTICE
+include docs/*.md
+exclude docs/benchmarking.md
 include scripts/benchmark_report.py
 include scripts/benchmark_plots.py
+include scripts/check_python_support.py
+include scripts/gen_ref_nav.py
+include scripts/publish_docs.py
