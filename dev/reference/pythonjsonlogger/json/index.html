@@ -1608,6 +1608,8 @@ internals of the default method.</p>
 
         <p>JSON formatter using the standard library's <a href="https://docs.python.org/3/library/json.html"><code>json</code></a> for encoding</p>
 
+        <p>The formatter forwards <code>*args</code> and <code>**kwargs</code> to
+<a class="autorefs autorefs-internal" title="            BaseJsonFormatter" href="../core/#pythonjsonlogger.core.BaseJsonFormatter">BaseJsonFormatter</a>.</p>
 
 
 <table>
@@ -1618,22 +1620,6 @@ internals of the default method.</p>
         </tr>
       </thead>
       <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>args</code>
-            </td>
-            <td class="doc-param-details">
-              <div class="doc-md-description">
-                <p>see <a class="autorefs autorefs-internal" title="            BaseJsonFormatter" href="../core/#pythonjsonlogger.core.BaseJsonFormatter">BaseJsonFormatter</a></p>
-              </div>
-              <p>
-                  <span class="doc-param-default">
-                    <b>DEFAULT:</b>
-                      <code>()</code>
-                  </span>
-              </p>
-            </td>
-          </tr>
           <tr class="doc-section-item">
             <td>
                 <code>json_default</code>
@@ -1731,22 +1717,6 @@ that will be used to serialize the log record.</p>
                   <span class="doc-param-default">
                     <b>DEFAULT:</b>
                       <code>True</code>
-                  </span>
-              </p>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>kwargs</code>
-            </td>
-            <td class="doc-param-details">
-              <div class="doc-md-description">
-                <p>see <a class="autorefs autorefs-internal" title="            BaseJsonFormatter" href="../core/#pythonjsonlogger.core.BaseJsonFormatter">BaseJsonFormatter</a></p>
-              </div>
-              <p>
-                  <span class="doc-param-default">
-                    <b>DEFAULT:</b>
-                      <code>{}</code>
                   </span>
               </p>
             </td>

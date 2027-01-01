@@ -1528,6 +1528,9 @@ local runs and CI.</p>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c1"># For README preview (after installing grip):</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># grip</span>
 </code></pre></div>
+<p>To check the documentation locally with the same migration notices hidden as in <code>scripts/publish_docs.py</code>, run the following command. Strict mode still fails on build warnings.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">NO_MKDOCS_2_WARNING</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">DISABLE_MKDOCS_2_WARNING</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
+</code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>In general we will always squash merge pull requests so you do not need to worry about a "clean" commit history.</p>

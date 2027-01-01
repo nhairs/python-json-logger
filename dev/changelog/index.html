@@ -2534,6 +2534,8 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 </ul>
 </li>
 <li>Performance: <code>merge_record_extra</code> only reads the values of fields it keeps and checks <code>str</code> keys faster, so formatting a record is ~5-10% faster. <a href="https://github.com/nhairs/python-json-logger/pull/113">#113</a></li>
+<li>Typing: <code>pythonjsonlogger.defaults.use_dataclass_default</code> now acts as a <code>TypeGuard</code> for dataclass instances. After a successful check, you can pass the value to <code>dataclass_default</code> without a cast. Runtime behavior is unchanged.</li>
+<li>Documentation: Use the generated API navigation directly and fix strict build warnings for forwarded formatter arguments.</li>
 <li>Development: Constrain the documentation dependency to <code>mkdocs&lt;2</code>. <a href="https://github.com/nhairs/python-json-logger/issues/80">#80</a></li>
 <li>Development: Replaced MyPy with Pyrefly for type checking</li>
 <li>CI: Use the published <code>nopt</code> package to build and publish releases. <a href="https://github.com/nhairs/python-json-logger/pull/114">#114</a></li>

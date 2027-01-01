@@ -1626,7 +1626,7 @@ to determine if you should call the latter.</p>
               <td><code><a class="autorefs autorefs-internal" title="            dataclass_default (pythonjsonlogger.defaults.dataclass_default)" href="#pythonjsonlogger.defaults.dataclass_default">dataclass_default</a></code></td>
               <td class="doc-function-details">
                 <div class="doc-md-description">
-                  <p>Default function for dataclass instances</p>
+                  <p>Convert a dataclass instance to a dictionary.</p>
                 </div>
               </td>
             </tr>
@@ -1714,7 +1714,7 @@ to determine if you should call the latter.</p>
               <td><code><a class="autorefs autorefs-internal" title="            use_dataclass_default (pythonjsonlogger.defaults.use_dataclass_default)" href="#pythonjsonlogger.defaults.use_dataclass_default">use_dataclass_default</a></code></td>
               <td class="doc-function-details">
                 <div class="doc-md-description">
-                  <p>Default check function for dataclass instances</p>
+                  <p>Return <code>True</code> for dataclass instances and <code>False</code> for classes and other objects.</p>
                 </div>
               </td>
             </tr>
@@ -1918,12 +1918,14 @@ to determine if you should call the latter.</p>
 
 
 <a href="#pythonjsonlogger.defaults.dataclass_default" class="headerlink" title="Permanent link">🔗</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">dataclass_default</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">]</span>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">dataclass_default</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">obj</span><span class="p">:</span> <span class="n"><span title="pythonjsonlogger.defaults._DataclassInstance">_DataclassInstance</span></span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">]</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Default function for dataclass instances</p>
+        <p>Convert a dataclass instance to a dictionary.</p>
 
 
 <table>
@@ -1940,14 +1942,19 @@ to determine if you should call the latter.</p>
             </td>
             <td class="doc-param-details">
               <div class="doc-md-description">
-                <p>object to handle</p>
+                <p>A dataclass instance.</p>
               </div>
               <p>
+                  <span class="doc-param-annotation">
+                    <b>TYPE:</b>
+                      <code><span title="pythonjsonlogger.defaults._DataclassInstance">_DataclassInstance</span></code>
+                  </span>
               </p>
             </td>
           </tr>
       </tbody>
     </table>
+        <p><em>Changed in 4.3</em>: The <code>obj</code> annotation now specifies a dataclass instance.</p>
 
 
     </div>
@@ -2420,12 +2427,16 @@ the string <code>"__could_not_encode__"</code>.</p>
 
 
 <a href="#pythonjsonlogger.defaults.use_dataclass_default" class="headerlink" title="Permanent link">🔗</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">use_dataclass_default</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">use_dataclass_default</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">obj</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" title="typing.TypeGuard" href="https://docs.python.org/3/library/typing.html#typing.TypeGuard">TypeGuard</a></span><span class="p">[</span><span class="n"><span title="pythonjsonlogger.defaults._DataclassInstance">_DataclassInstance</span></span><span class="p">]</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Default check function for dataclass instances</p>
+        <p>Return <code>True</code> for dataclass instances and <code>False</code> for classes and other objects.</p>
+<p><em>Changed in 4.3</em>: This function now acts as a <code>TypeGuard</code>. When it returns
+<code>True</code>, type checkers narrow <code>obj</code> to a dataclass instance.</p>
 
 
     </div>
