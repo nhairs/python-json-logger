@@ -15,6 +15,7 @@ nav:
   - time.md
   - cookbook.md
   # The source distribution omits the benchmark page and plots.
+  # Match the page only when present so MkDocs doesn't create a broken link.
   - ... | glob=benchmarking.md
   - changelog.md
   - security.md
