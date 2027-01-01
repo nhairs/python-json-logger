@@ -17,6 +17,7 @@ from __future__ import annotations
 ## Standard Library
 import datetime
 import json
+import os
 from typing import Any
 from collections.abc import Callable
 import warnings
@@ -87,6 +88,7 @@ class JsonFormatter(core.BaseJsonFormatter):
         json_serializer: Callable = json.dumps,
         json_indent: int | str | None = None,
         json_ensure_ascii: bool = True,
+        json_enable_cache: bool | None = None,
         **kwargs,
     ) -> None:
         """
@@ -100,12 +102,24 @@ class JsonFormatter(core.BaseJsonFormatter):
                 that will be used to serialize the log record.
             json_indent: indent parameter for the `json_serializer`
             json_ensure_ascii: `ensure_ascii` parameter for the `json_serializer`
+            json_enable_cache: Set to `True` to reuse the default `JsonEncoder` between records
+                or `False` to disable caching. If omitted or `None`, caching is enabled only
+                when `PYTHONJSONLOGGER_JSON_ENABLE_CACHE=1` at construction.
+                Custom encoders, serializers and default callbacks bypass the cache.
+
+        Warning:
+            Cache invalidation is best effort. Replacing `json.dumps` or `JsonEncoder`
+            at runtime can bypass a replacement serializer or reuse a stale encoder.
+            Set `json_enable_cache=False` if you patch these objects or use options
+            with custom behavior, such as an indent subclass.
 
         *Fixed in 3.0.1*: Corrected `json_serialiser` to `json_serializer`.
 
         *Changed in 4.0*: String import paths for `json_default`, `json_encoder`, and
         `json_serializer` are no longer resolved. Pass callables directly or use
         `ext://` references in `dictConfig`.
+
+        *Changed in 4.3*: Added `json_enable_cache`.
         """
         super().__init__(*args, **kwargs)
 
@@ -116,6 +130,12 @@ class JsonFormatter(core.BaseJsonFormatter):
         self.json_ensure_ascii = json_ensure_ascii
         if not self.json_encoder and not self.json_default:
             self.json_encoder = JsonEncoder
+        self.json_enable_cache = (
+            json_enable_cache
+            if json_enable_cache is not None
+            else os.environ.get("PYTHONJSONLOGGER_JSON_ENABLE_CACHE") == "1"
+        )
+        self._cached_encoder: JsonEncoder | None = None
         return
 
     def jsonify_log_record(self, log_data: core.LogData) -> str:
@@ -123,10 +143,43 @@ class JsonFormatter(core.BaseJsonFormatter):
 
         *Changed in 4.0*: Renamed `log_record` to `log_data`.
         """
-        return self.json_serializer(
+        # Read each option once because a subclass may supply it through a property.
+        serializer = self.json_serializer
+        default = self.json_default
+        encoder_class = self.json_encoder
+
+        # Use the cache only for the default serialization path. Custom encoders
+        # can be stateful, and a cached encoder would keep old callbacks alive.
+        if (
+            self.json_enable_cache
+            and encoder_class is JsonEncoder
+            and serializer is json.dumps
+            and default is None
+        ):
+            indent = self.json_indent
+            ensure_ascii = self.json_ensure_ascii
+            encoder = self._cached_encoder
+            # Rebuild on first use or when options change. Compare by identity
+            # to avoid calling user-defined equality methods.
+            if (
+                encoder is None
+                or encoder.indent is not indent
+                or encoder.ensure_ascii is not ensure_ascii
+            ):
+                encoder = JsonEncoder(indent=indent, ensure_ascii=ensure_ascii)
+                # On a miss, use the new encoder for this record even if we cannot keep it.
+                # Check exact types because subclasses and proxies can prevent pickling.
+                indent_type = type(indent)
+                cacheable_indent = indent is None or indent_type is str or indent_type is int
+                ensure_ascii_type = type(ensure_ascii)
+                if cacheable_indent and ensure_ascii_type is bool:
+                    self._cached_encoder = encoder
+            return encoder.encode(log_data)
+
+        return serializer(
             log_data,
-            default=self.json_default,
-            cls=self.json_encoder,
+            default=default,
+            cls=encoder_class,
             indent=self.json_indent,
             ensure_ascii=self.json_ensure_ascii,
         )
