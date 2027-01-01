@@ -155,9 +155,8 @@ class JsonFormatter(core.BaseJsonFormatter):
                 # On a miss, use the new encoder for this record even if we cannot keep it.
                 # An indent subclass can hold application state and prevent pickling.
                 indent_type = type(indent)
-                if (indent is None or indent_type is str or indent_type is int) and isinstance(
-                    ensure_ascii, bool
-                ):
+                cacheable_indent = indent is None or indent_type is str or indent_type is int
+                if cacheable_indent and isinstance(ensure_ascii, bool):
                     self._cached_encoder = encoder
             return encoder.encode(log_data)
 
