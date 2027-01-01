@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation: Use the generated API navigation directly and fix strict build warnings for forwarded formatter arguments.
 - Development: Constrain the documentation dependency to `mkdocs<2`. [#80](https://github.com/nhairs/python-json-logger/issues/80)
 - Development: Replaced MyPy with Pyrefly for type checking
+- Development: Run Pylint with one worker so linting works in sandboxes that restrict access to CPU limits.
 - CI: Use the published `nopt` package to build and publish releases. [#114](https://github.com/nhairs/python-json-logger/pull/114)
 
 ### Fixed
