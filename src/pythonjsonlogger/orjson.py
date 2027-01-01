@@ -80,12 +80,11 @@ class OrjsonFormatter(core.BaseJsonFormatter):
             args: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
             json_default: a function for encoding non-standard objects
             json_indent: indent output with 2 spaces.
-            use_meteorjson: Set to `True` to require meteorjson or `False` to prefer orjson
-                and fall back to meteorjson if orjson is unavailable. If omitted or `None`,
-                only `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=1` requires meteorjson.
+            use_meteorjson: Set to `True` to require meteorjson, set to `False` to require orjson.
+                If omitted or `None` require meteorjson if `PYTHONJSONLOGGER_ORJSON_USE_METEORJSON=1`.
             suppress_orjson_warning: Set to `True` to suppress the orjson warning or `False`
-                to allow it. If omitted or `None`, only
-                `PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING=1` suppresses the warning.
+                to allow it.
+                If omitted or `None`, suppress when `PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING=1`.
             kwargs: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
 
         Raises:
@@ -102,20 +101,16 @@ class OrjsonFormatter(core.BaseJsonFormatter):
 
         self.json_default = json_default
         self.json_indent = json_indent
-        if use_meteorjson is None:
-            use_meteorjson = os.environ.get("PYTHONJSONLOGGER_ORJSON_USE_METEORJSON") == "1"
-        if suppress_orjson_warning is None:
-            suppress_orjson_warning = (
-                os.environ.get("PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING") == "1"
-            )
         self.orjson = self._select_orjson_module(use_meteorjson, suppress_orjson_warning)
         return
 
     def _select_orjson_module(
-        self, use_meteorjson: bool, suppress_orjson_warning: bool
+        self, use_meteorjson: bool | None, suppress_orjson_warning: bool | None
     ) -> ModuleType:
         """Select the orjson-compatible backend."""
-        if use_meteorjson:
+        if use_meteorjson or (
+            use_meteorjson is None and os.environ.get("PYTHONJSONLOGGER_ORJSON_USE_METEORJSON") == "1"
+        ):
             package_is_available("meteorjson", throw_error=True)
             import meteorjson  # pylint: disable=import-outside-toplevel
 
@@ -137,12 +132,15 @@ class OrjsonFormatter(core.BaseJsonFormatter):
         raise MissingPackageError("orjson")
 
     @staticmethod
-    def _orjson_warning(suppress_orjson_warning: bool) -> None:
-        if not suppress_orjson_warning:
-            warnings.warn(
-                'orjson has unpatched security vulnerbilities. It is recommended to use meteorjson instead. See https://nhairs.github.io/python-json-logger/latest/changelog for details. Supress this warning by setting `OrjsonFormatter(suppress_orjson_warning=True)` or environment `PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"`.',
-                stacklevel=4,
-            )
+    def _orjson_warning(suppress_orjson_warning: bool | None) -> None:
+        if supress_orjson_warning or (
+            suppress_orjson_warning is None and os.environ.get("PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING") == "1"
+        ):
+            return
+        warnings.warn(
+            'orjson has unpatched security vulnerbilities. It is recommended to use meteorjson instead. See https://nhairs.github.io/python-json-logger/latest/changelog for details. Supress this warning by setting `OrjsonFormatter(suppress_orjson_warning=True)` or environment `PYTHONJSONLOGGER_ORJSON_SUPPRESS_WARNING="1"`.',
+            stacklevel=4,
+        )
         return
 
     def jsonify_log_record(self, log_data: core.LogData) -> str:
