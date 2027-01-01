@@ -34,9 +34,19 @@ if pythonjsonlogger.ORJSON_AVAILABLE:
 if pythonjsonlogger.MSGSPEC_AVAILABLE:
     from pythonjsonlogger.msgspec import MsgspecFormatter
 
+
 ### SETUP
 ### ============================================================================
-ALL_FORMATTERS: list[type[BaseJsonFormatter]] = [JsonFormatter]
+class CachedJsonFormatter(JsonFormatter):
+    """Run the shared formatter tests with encoder caching enabled."""
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        kwargs["json_enable_cache"] = True
+        super().__init__(*args, **kwargs)
+        return
+
+
+ALL_FORMATTERS: list[type[BaseJsonFormatter]] = [JsonFormatter, CachedJsonFormatter]
 if pythonjsonlogger.ORJSON_AVAILABLE:
     ALL_FORMATTERS.append(OrjsonFormatter)  # type: ignore[unbound-name]
 if pythonjsonlogger.MSGSPEC_AVAILABLE:
