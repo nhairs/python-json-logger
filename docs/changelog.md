@@ -26,13 +26,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI: Use the published `nopt` package to build and publish releases. [#114](https://github.com/nhairs/python-json-logger/pull/114)
 
 ### Fixed
-- Include the scripts and documentation examples that the test suite needs in the source distribution.
 - `exc_info_as_array=True` now splits cached exception text into lines when a transported log record has no `exc_info` tuple. [#89](https://github.com/nhairs/python-json-logger/issues/89)
 - `BaseJsonFormatter.usesTime()` now handles comma-separated and sequence formats, honors custom field parsing, and ignores escaped literal `asctime` fields. [#91](https://github.com/nhairs/python-json-logger/issues/91)
 - `%` style formats no longer treat the escaped literal `%%` as the start of a field, so `"%%(notafield)s"` is correctly read as literal text. [#75](https://github.com/nhairs/python-json-logger/pull/75)
 - `{` style formats now use `string.Formatter` (as `logging.StrFormatStyle.validate` does) to find fields, so escaped literal braces (`{{`/`}}`) are skipped and a conversion (`{message!r}`) or format spec (`{levelname:>8}`) is no longer treated as part of the field name. [#75](https://github.com/nhairs/python-json-logger/pull/75)
 - `defaults` is copied on construction like `rename_fields` and `static_fields`, so DictConfigurator `ext://` prefixes are converted and mutating the caller's dict cannot change formatter state. [#82](https://github.com/nhairs/python-json-logger/pull/82)
 - A string passed as `reserved_attrs` raises `TypeError` instead of being iterated as characters; use a list or tuple of field names. [#82](https://github.com/nhairs/python-json-logger/pull/82)
+- Packaging: Include the scripts and documentation examples that the test suite needs in the source distribution.
 
 Thanks @dylanpulver, @Gonghan-Princess, @JackyHsu-X, @00200200, @SAY-5, @AryanRG, @g4lb, @Reskov
 
