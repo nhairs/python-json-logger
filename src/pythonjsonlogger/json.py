@@ -137,13 +137,18 @@ class JsonFormatter(core.BaseJsonFormatter):
 
         *Changed in 4.0*: Renamed `log_record` to `log_data`.
         """
+        # Read each option once because a subclass may supply it through a property.
+        serializer = self.json_serializer
+        default = self.json_default
+        encoder_class = self.json_encoder
+
         # Use the cache only for the default serialization path. Custom encoders
         # can be stateful, and a cached encoder would keep old callbacks alive.
         if (
             self.json_enable_cache
-            and self.json_encoder is JsonEncoder
-            and self.json_serializer is json.dumps
-            and self.json_default is None
+            and encoder_class is JsonEncoder
+            and serializer is json.dumps
+            and default is None
         ):
             indent = self.json_indent
             ensure_ascii = self.json_ensure_ascii
@@ -165,10 +170,10 @@ class JsonFormatter(core.BaseJsonFormatter):
                     self._cached_encoder = encoder
             return encoder.encode(log_data)
 
-        return self.json_serializer(
+        return serializer(
             log_data,
-            default=self.json_default,
-            cls=self.json_encoder,
+            default=default,
+            cls=encoder_class,
             indent=self.json_indent,
             ensure_ascii=self.json_ensure_ascii,
         )

@@ -8,7 +8,7 @@ import gc
 import json
 import logging
 import pickle
-from unittest.mock import Mock
+from unittest.mock import Mock, patch, PropertyMock
 import weakref
 
 import pytest
@@ -202,4 +202,19 @@ def test_json_custom_encoder_created_for_each_record() -> None:
 
     for _ in range(2):
         assert json.loads(formatter.format(record))["extra"] == 1
+    return
+
+
+@pytest.mark.parametrize("enabled", [False, True])
+def test_dynamic_default_is_read_once(enabled: bool) -> None:
+    class Formatter(JsonFormatter):
+        pass
+
+    formatter = Formatter(json_enable_cache=enabled)
+    policy = PropertyMock(side_effect=[lambda obj: "[redacted]", None])
+    with patch.object(Formatter, "json_default", policy, create=True):
+        result = formatter.jsonify_log_record({"token": b"secret"})
+
+    assert json.loads(result)["token"] == "[redacted]"
+    policy.assert_called_once_with()
     return
