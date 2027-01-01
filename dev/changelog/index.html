@@ -2516,6 +2516,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <h2 id="430-unreleased"><a href="https://github.com/nhairs/python-json-logger/compare/v4.2.0...v4.3.0">4.3.0</a> - UNRELEASED<a class="headerlink" href="#430-unreleased" title="Permanent link">🔗</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">🔗</a></h3>
 <ul>
+<li>Enable optional JSON encoder reuse with <code>JsonFormatter(json_enable_cache=True)</code> or <code>PYTHONJSONLOGGER_JSON_ENABLE_CACHE=1</code>. An explicit <code>True</code> or <code>False</code> overrides the environment. Cache invalidation is best effort. See <a href="../quickstart/#reuse-the-json-encoder">when to disable caching</a>.</li>
 <li>Add support for Python 3.15, PyPy 3.12</li>
 <li>CI: Use trusted publishing to create PyPI and GitHub releases.</li>
 <li>Documentation: Quickstart examples are tested to ensure the sample output matches reality.</li>

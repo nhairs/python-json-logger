@@ -1596,8 +1596,9 @@ internals of the default method.</p>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">json_serializer</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Callable" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable">Callable</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-external" title="json.dumps" href="https://docs.python.org/3/library/json.html#json.dumps">dumps</a></span><span class="p">,</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">json_indent</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">json_ensure_ascii</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="o">**</span><span class="n">kwargs</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">json_enable_cache</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="o">**</span><span class="n">kwargs</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1721,12 +1722,44 @@ that will be used to serialize the log record.</p>
               </p>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>json_enable_cache</code>
+            </td>
+            <td class="doc-param-details">
+              <div class="doc-md-description">
+                <p>Set to <code>True</code> to reuse the default <code>JsonEncoder</code> between records
+or <code>False</code> to disable caching. If omitted or <code>None</code>, caching is enabled only
+when <code>PYTHONJSONLOGGER_JSON_ENABLE_CACHE=1</code> at construction.
+Custom encoders, serializers and default callbacks bypass the cache.</p>
+              </div>
+              <p>
+                  <span class="doc-param-annotation">
+                    <b>TYPE:</b>
+                      <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#bool">bool</a> | None</code>
+                  </span>
+                  <span class="doc-param-default">
+                    <b>DEFAULT:</b>
+                      <code>None</code>
+                  </span>
+              </p>
+            </td>
+          </tr>
       </tbody>
     </table>
-        <p><em>Fixed in 3.0.1</em>: Corrected <code>json_serialiser</code> to <code>json_serializer</code>.</p>
+
+
+<details class="warning" open>
+  <summary>Warning</summary>
+  <p>Cache invalidation is best effort. Replacing <code>json.dumps</code> or <code>JsonEncoder</code>
+at runtime can bypass a replacement serializer or reuse a stale encoder.
+Set <code>json_enable_cache=False</code> if you patch these objects or use options
+with custom behavior, such as an indent subclass.</p>
+</details>        <p><em>Fixed in 3.0.1</em>: Corrected <code>json_serialiser</code> to <code>json_serializer</code>.</p>
 <p><em>Changed in 4.0</em>: String import paths for <code>json_default</code>, <code>json_encoder</code>, and
 <code>json_serializer</code> are no longer resolved. Pass callables directly or use
 <code>ext://</code> references in <code>dictConfig</code>.</p>
+<p><em>Changed in 4.3</em>: Added <code>json_enable_cache</code>.</p>
 
 
 
