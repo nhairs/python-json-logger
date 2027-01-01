@@ -14,7 +14,8 @@ nav:
   - quickstart.md
   - time.md
   - cookbook.md
-  - benchmarking.md
+  # The source distribution omits the benchmark page and plots.
+  - ... | glob=benchmarking.md
   - changelog.md
   - security.md
   - Contributing:
