@@ -133,8 +133,8 @@ class JsonFormatter(core.BaseJsonFormatter):
 
         *Changed in 4.0*: Renamed `log_record` to `log_data`.
         """
-        # Cache only built-in options. Callbacks and indent subclasses can retain
-        # application state after reconfiguration and prevent pickling the formatter.
+        # Use the cache only for the default serialization path. Custom encoders
+        # can be stateful, and a cached encoder would keep old callbacks alive.
         if (
             self.json_enable_cache
             and self.json_encoder is JsonEncoder
@@ -144,13 +144,16 @@ class JsonFormatter(core.BaseJsonFormatter):
             indent = self.json_indent
             ensure_ascii = self.json_ensure_ascii
             encoder = self._cached_encoder
+            # Rebuild on first use or when options change. Compare by identity
+            # to avoid calling user-defined equality methods.
             if (
                 encoder is None
                 or encoder.indent is not indent
                 or encoder.ensure_ascii is not ensure_ascii
             ):
                 encoder = JsonEncoder(indent=indent, ensure_ascii=ensure_ascii)
-                # Exclude subclasses without invoking their equality methods.
+                # On a miss, use the new encoder for this record even if we cannot keep it.
+                # An indent subclass can hold application state and prevent pickling.
                 indent_type = type(indent)
                 if (indent is None or indent_type is str or indent_type is int) and isinstance(
                     ensure_ascii, bool
